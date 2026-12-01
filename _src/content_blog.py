@@ -1,13 +1,13 @@
 # English blog posts for rytdocs.com. Practical, no invented statistics or client stories. Voice: "we". Dates are publication dates (ISO).
 POSTS = [
 dict(slug='documentation-for-startups-without-a-technical-writer', date='2026-12-01', mins=5,
- title='How to Get Documentation for Your Startup Without a Technical Writer',
- seo='Startup Documentation Without a Technical Writer',
- h1='How to get documentation for your startup without a technical writer',
- desc='A five-step plan for startups with no technical writer: collect real questions, write a getting-started guide, pick a home, assign owners and add release notes.',
- kw='documentation for startups',
+ title='How to Get Software Documentation for Your Startup Without a Technical Writer',
+ seo='Software Documentation for Startups Without a Writer',
+ h1='How to get software documentation for your startup without a technical writer',
+ desc='Five steps to software documentation for startups with no technical writer: real questions, a getting-started guide, a simple home, owners and release notes.',
+ kw='software documentation for startups',
  body='''
-<p>Most startups do not have a technical writer, and most do not need a full-time one yet. What they do need is documentation that stops the founders and engineers from answering the same ten questions every week. Here is a plan that fits a small team.</p>
+<p>Most software startups do not have a technical writer, and most do not need a full-time one yet. What they do need is software documentation that stops the founders and engineers from answering the same ten questions every week. Here is a plan that fits a small team, and a look at when it is worth bringing in a technical writer.</p>
 
 <h2>1. Start from real questions, not from features</h2>
 <p>Open your support inbox, your chat history and your sales-call notes. Write down every question a customer has asked in the last month, then group them. The ten biggest groups are your first ten articles. This is more useful than documenting every menu and button, because it targets the questions that cost you time.</p>
@@ -32,23 +32,23 @@ dict(slug='documentation-for-startups-without-a-technical-writer', date='2026-12
 <h2>Where AI helps, and where it does not</h2>
 <p>AI is excellent for turning rough engineering notes into a clean first draft and for checking that terminology is consistent. It cannot test your product, and it will confidently describe features that do not exist. Have someone follow every step in the product before publishing.</p>
 
-<div class="callout"><strong>When to bring in help.</strong> If you want a solid foundation built once and then maintained lightly, a short documentation project followed by occasional updates is usually the most economical route. See <a href="/for/startups/">documentation for startups</a> and <a href="/services/ongoing-documentation-support/">extra capacity and ongoing support</a>.</div>
+<div class="callout"><strong>When to bring in a technical writer.</strong> If you want a solid foundation built once and then maintained lightly, a short technical writing project followed by occasional updates is usually the most economical route. See <a href="/for/startups/">documentation for startups</a>, <a href="/services/technical-writing/">technical writing services</a> and <a href="/services/ongoing-documentation-support/">extra capacity and ongoing support</a>.</div>
 '''),
 
 dict(slug='docs-as-code-or-help-center', date='2026-12-01', mins=6,
  title='Docs-as-Code or a Help Center Platform? How to Choose',
  seo='Docs-as-Code or a Help Center? How to Choose',
  h1='Docs-as-code or a help center platform? How to choose',
- desc='Docs-as-code and hosted help center platforms both work. See how to choose based on who writes your docs, how you release and what customers expect.',
- kw='docs as code',
+ desc='Docs-as-code or a help center for your software documentation? How to choose based on who writes it, how you release and what technical writers prefer.',
+ kw='docs as code vs help center',
  body='''
-<p>There are two common ways to publish software documentation. In <strong>docs-as-code</strong>, the content lives as Markdown (or similar) files in a Git repository and a static site generator builds the website. In a <strong>help center platform</strong>, writers work in a hosted editor and the platform publishes the site. Neither is better in general. The right choice depends on your team.</p>
+<p>There are two common ways to publish software documentation. In <strong>docs-as-code</strong>, the content lives as Markdown (or similar) files in a Git repository and a static site generator builds the website. In a <strong>help center platform</strong>, writers work in a hosted editor and the platform publishes the site. Neither is better in general. The right choice depends on your team: your technical writers, your developers and how often you ship software.</p>
 
 <h2>Quick comparison</h2>
 <table>
 <thead><tr><th></th><th>Docs-as-code</th><th>Hosted help center platform</th></tr></thead>
 <tbody>
-<tr><td><strong>Who writes</strong></td><td>Developers and writers comfortable with Git</td><td>Writers, support staff, product managers</td></tr>
+<tr><td><strong>Who writes</strong></td><td>Developers and technical writers comfortable with Git</td><td>Technical writers, support staff, product managers</td></tr>
 <tr><td><strong>Review process</strong></td><td>Pull requests, the same as code</td><td>Built-in drafts, approvals and roles</td></tr>
 <tr><td><strong>Versioning</strong></td><td>Natural: branches and tags follow your releases</td><td>Supported, with the platform\'s own versioning tools</td></tr>
 <tr><td><strong>Customisation</strong></td><td>Almost unlimited, but you maintain it</td><td>Themes and settings, within the platform\'s limits</td></tr>
@@ -79,17 +79,17 @@ dict(slug='docs-as-code-or-help-center', date='2026-12-01', mins=6,
 <li>Give every page a clear title, a short description and a clean URL. <a href="/blog/make-documentation-ready-for-ai/">Both people and AI assistants rely on them.</a></li>
 <li>Write down who owns what, and how a release updates the docs.</li>
 </ul>
-<div class="callout"><strong>Not sure which fits you?</strong> A short <a href="/services/documentation-audit-strategy/">documentation audit</a> will answer that for your team, content and budget. We also build both kinds of <a href="/services/documentation-websites/">documentation website</a>.</div>
+<div class="callout"><strong>Not sure which fits you?</strong> A short <a href="/services/documentation-audit-strategy/">documentation audit</a> will answer that for your team, content and budget. We also build both kinds of <a href="/services/documentation-websites/">documentation website</a>, and our technical writing covers both.</div>
 '''),
 
 dict(slug='end-user-documentation-checklist', date='2026-12-01', mins=5,
- title='End-User Documentation: A Checklist of What to Include',
- seo='End-User Documentation Checklist: What to Include',
- h1='End-user documentation: a checklist of what to include',
- desc='A practical checklist for end-user documentation: getting started, task guides, FAQs, troubleshooting and release notes. Use it to find the gaps in your docs.',
- kw='end user documentation',
+ title='End-User Documentation for Software: A Checklist of What to Include',
+ seo='End-User Documentation Checklist for Software',
+ h1='End-user documentation for software: a checklist of what to include',
+ desc='A checklist for software end-user documentation: getting started, task guides, FAQs, troubleshooting and release notes. A starting point for technical writers.',
+ kw='end user documentation for software',
  body='''
-<p>End-user documentation is the content your customers read to use your product successfully. Use this checklist to see what you have, and what is missing.</p>
+<p>End-user documentation is the content your customers read to use your software successfully. Use this checklist to see what you have, and what is missing. It is the same kind of list a technical writer works through when reviewing the documentation of a software product.</p>
 
 <h2>Getting started</h2>
 <ul>
@@ -133,17 +133,17 @@ dict(slug='end-user-documentation-checklist', date='2026-12-01', mins=5,
 </ul>
 
 <h2>How to use this list</h2>
-<p>Go through it with a printed copy and mark each line as done, partly done or missing. The missing items that match your most common support questions are your first priorities. If you would like a second pair of eyes, that is exactly what a <a href="/services/documentation-audit-strategy/">documentation audit</a> is. And if you need the content written, see <a href="/services/user-guides-help-content/">user guides, manuals and in-app help</a>.</p>
+<p>Go through it with a printed copy and mark each line as done, partly done or missing. The missing items that match your most common support questions are your first priorities. If you would like a second pair of eyes, that is exactly what a <a href="/services/documentation-audit-strategy/">documentation audit</a> is. And if you need the content written by technical writers, see <a href="/services/user-guides-help-content/">user guides, manuals and in-app help</a> and our <a href="/services/technical-writing/">technical writing services</a>.</p>
 '''),
 
 dict(slug='make-documentation-ready-for-ai', date='2026-12-01', mins=6,
- title='How to Make Your Documentation Ready for AI Assistants and Chatbots',
- seo='Make Your Docs Ready for AI Assistants & Chatbots',
- h1='How to make your documentation ready for AI assistants and chatbots',
- desc='AI assistants and chatbots are only as accurate as the documentation behind them. Learn how to structure content, add llms.txt and prepare a knowledge base.',
- kw='AI documentation',
+ title='How to Make Your Software Documentation Ready for AI Assistants and Chatbots',
+ seo='Make Software Docs Ready for AI Assistants & Chatbots',
+ h1='How to make your software documentation ready for AI assistants and chatbots',
+ desc='AI assistants are only as accurate as the software documentation behind them. How technical writers structure content, add llms.txt and prepare a knowledge base.',
+ kw='AI software documentation',
  body='''
-<p>More and more of your customers ask an AI assistant before they open your help center. If your own support chatbot is built on your documentation, its answers can be no better than that content. The good news: the same habits that make documentation good for people also make it good for AI.</p>
+<p>More and more of your customers ask an AI assistant before they open your help center. If your own support chatbot is built on your software documentation, its answers can be no better than that content. The good news: the same habits that make documentation good for people also make it good for AI.</p>
 
 <h2>1. Write small, self-contained topics</h2>
 <p>AI systems usually retrieve a short passage of text, not a whole manual. A topic that depends on three earlier pages to make sense will be misunderstood out of context. Give each article one clear purpose, a specific title and enough context in its first paragraph to stand alone.</p>
@@ -168,25 +168,25 @@ dict(slug='make-documentation-ready-for-ai', date='2026-12-01', mins=6,
 <p>If you run a chatbot, ask it your top 30 support questions and compare the answers with the documentation. Every wrong answer is either a gap in the content or a page that is too vague. Fix the source, not just the prompt.</p>
 
 <h2>7. Keep a human in the loop</h2>
-<p>AI can help draft and restructure documentation, but it cannot test your product. Someone needs to verify that every step works. That is what makes the documentation trustworthy to people and to machines.</p>
+<p>AI can help technical writers draft and restructure software documentation, but it cannot test your software. Someone needs to verify that every step works. That is what makes the documentation trustworthy to people and to machines.</p>
 
 <div class="callout">We help companies prepare documentation for AI assistants and search, and we build the assistants and integrations as well. See <a href="/services/ai-ready-documentation/">AI-ready documentation</a>.</div>
 '''),
 
 dict(slug='in-house-outsourced-and-ai', date='2026-12-01', mins=5,
- title='In-House, Outsourced and AI: How They Work Together on Documentation',
- seo='In-House, Outsourced and AI for Documentation',
- h1='In-house, outsourced and AI: how they work together on documentation',
- desc='A good documentation setup is rarely either/or. See what an in-house team, outside support and AI tools each do best, and how to combine them.',
- kw='outsourced documentation support',
+ title='In-House Technical Writers, Outsourcing and AI: How They Work Together on Software Documentation',
+ seo='In-House Technical Writers, Outsourcing and AI',
+ h1='In-house technical writers, outsourcing and AI: how they work together on software documentation',
+ desc='Good software documentation is rarely either/or. See what in-house technical writers, outside support and AI tools do best, and how to combine them.',
+ kw='outsourced technical writer',
  body='''
-<p>"Should we hire, outsource or use AI?" is a common question, and the honest answer is usually "a bit of each". Each one is good at different things. The best results come when they work together, with the in-house team at the center.</p>
+<p>"Should we hire a technical writer, outsource or use AI?" is a common question, and the honest answer is usually "a bit of each". Each one is good at different things. The best results come when they work together, with the in-house team at the center.</p>
 
-<h2>An in-house documentation team</h2>
+<h2>In-house technical writers</h2>
 <p><strong>Best at</strong> product knowledge, ownership and standards. They know the product, the readers and the history behind every decision, they sit close to engineering, and they decide what good looks like.</p>
 <p><strong>Typical pressure points:</strong> peak release weeks, a backlog nobody has time for, an open role, and development work (tooling, automation, site changes) that the team cannot get to.</p>
 
-<h2>Outside support</h2>
+<h2>Outside technical writing support</h2>
 <p><strong>Best at</strong> adding capacity and specialist skills exactly when needed: extra writers for a launch, someone to clear a backlog, an audit with fresh eyes, or developers who build the documentation tooling and sites. It scales up for a release and back down afterwards.</p>
 <p><strong>What to ask for:</strong> that the outside team works in your tools and style, and leaves written hand-over notes, so nothing depends on them.</p>
 
@@ -212,13 +212,13 @@ dict(slug='in-house-outsourced-and-ai', date='2026-12-01', mins=5,
 '''),
 
 dict(slug='choosing-a-documentation-platform', date='2026-12-01', mins=6,
- title='How to Choose a Documentation Platform: MadCap Flare, Document360, ClickHelp and Others',
- seo='How to Choose a Documentation Platform',
- h1='How to choose a documentation platform',
- desc='A practical guide to choosing a documentation platform. Compare MadCap Flare, Document360, ClickHelp and docs-as-code by team, content reuse and budget.',
- kw='help authoring tool',
+ title='How to Choose a Documentation Platform for Software: MadCap Flare, Document360, ClickHelp and Others',
+ seo='Software Documentation Tools: How to Choose a Platform',
+ h1='How to choose a software documentation platform',
+ desc='How to choose a documentation platform for software. Compare MadCap Flare, Document360, ClickHelp and docs-as-code, for technical writers and developers.',
+ kw='software documentation tools',
  body='''
-<p>The best documentation platform is the one your team will actually keep using. This guide helps you choose between the main types, with MadCap Flare, Document360 and ClickHelp as typical examples. Check each vendor\'s current features and pricing before deciding.</p>
+<p>The best documentation platform for your software is the one your technical writers and developers will actually keep using. This guide helps you choose between the main types, with MadCap Flare, Document360 and ClickHelp as typical examples. Check each vendor\'s current features and pricing before deciding.</p>
 
 <h2>Start with five questions</h2>
 <ol>
@@ -249,13 +249,13 @@ dict(slug='choosing-a-documentation-platform', date='2026-12-01', mins=6,
 '''),
 
 dict(slug='automation-for-documentation-teams', date='2026-12-01', mins=6,
- title='Documentation Automation: Seven Checks and Workflows Worth Building',
- seo='Documentation Automation Ideas for Docs Teams',
- h1='Documentation automation: seven checks and workflows worth building',
- desc='Seven practical automations for documentation teams: link checks, style rules, publishing pipelines, release-note helpers and AI-assisted drafts that writers review.',
- kw='documentation automation',
+ title='Documentation Automation for Technical Writers: Seven Checks and Workflows Worth Building',
+ seo='Documentation Automation for Technical Writers',
+ h1='Documentation automation for technical writers: seven checks and workflows worth building',
+ desc='Seven practical automations for technical writers on software teams: link checks, style rules, publishing pipelines, release-note helpers and AI drafts.',
+ kw='documentation automation for technical writers',
  body='''
-<p>Documentation teams spend a lot of time on work that a script could do: checking links, applying the same style rule for the hundredth time, publishing a build. Automating the routine frees writers for the part only people can do. Here are seven automations worth considering, roughly in order of effort.</p>
+<p>Technical writers and documentation teams on software products spend a lot of time on work that a script could do: checking links, applying the same style rule for the hundredth time, publishing a build. Automating the routine frees writers for the part only people can do. Here are seven automations worth considering, roughly in order of effort.</p>
 
 <h2>1. Broken-link checking</h2>
 <p>Run a link checker on every build, and fail the build (or open a ticket) when a link breaks. This is quick to set up and pays off immediately, because broken links are the most visible sign of neglected documentation.</p>
@@ -284,3 +284,6 @@ dict(slug='automation-for-documentation-teams', date='2026-12-01', mins=6,
 <div class="callout"><strong>Short on development time?</strong> This is exactly what we do for documentation teams: we build the tooling, document it, and hand it to your writers. See <a href="/services/documentation-development/">documentation development and tooling</a>.</div>
 '''),
 ]
+
+from content_blog_new import NEW_POSTS as _NEW
+POSTS = _NEW + POSTS      # the two newest articles come first (they appear first on the home page and in the footer)

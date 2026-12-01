@@ -289,6 +289,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/blog/"/>
   </url>
   <url>
+    <loc>https://rytdocs.com/blog/what-does-a-technical-writer-do/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/blog/what-does-a-technical-writer-do/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/blog/what-does-a-technical-writer-do/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/blog/what-does-a-technical-writer-do/"/>
+  </url>
+  <url>
+    <loc>https://rytdocs.com/he/blog/what-does-a-technical-writer-do/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/blog/what-does-a-technical-writer-do/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/blog/what-does-a-technical-writer-do/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/blog/what-does-a-technical-writer-do/"/>
+  </url>
+  <url>
+    <loc>https://rytdocs.com/blog/types-of-software-documentation/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/blog/types-of-software-documentation/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/blog/types-of-software-documentation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/blog/types-of-software-documentation/"/>
+  </url>
+  <url>
+    <loc>https://rytdocs.com/he/blog/types-of-software-documentation/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/blog/types-of-software-documentation/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/blog/types-of-software-documentation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/blog/types-of-software-documentation/"/>
+  </url>
+  <url>
     <loc>https://rytdocs.com/blog/documentation-for-startups-without-a-technical-writer/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>

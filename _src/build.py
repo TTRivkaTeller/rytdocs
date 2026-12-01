@@ -161,14 +161,14 @@ def cards(lang, items, base):
 def steps(lst): return '<ol class="steps">' + ''.join(f'<li><strong>{a}</strong><span>{b}</span></li>' for a, b in lst) + '</ol>'
 
 
-GUIDES = {'technical-writing': ['documentation-for-startups-without-a-technical-writer', 'end-user-documentation-checklist'],
+GUIDES = {'technical-writing': ['what-does-a-technical-writer-do', 'types-of-software-documentation'],
           'documentation-websites': ['docs-as-code-or-help-center', 'choosing-a-documentation-platform'],
           'documentation-development': ['automation-for-documentation-teams', 'in-house-outsourced-and-ai'],
-          'api-developer-documentation': ['docs-as-code-or-help-center', 'make-documentation-ready-for-ai'],
-          'user-guides-help-content': ['end-user-documentation-checklist', 'documentation-for-startups-without-a-technical-writer'],
+          'api-developer-documentation': ['types-of-software-documentation', 'docs-as-code-or-help-center'],
+          'user-guides-help-content': ['end-user-documentation-checklist', 'types-of-software-documentation'],
           'documentation-audit-strategy': ['end-user-documentation-checklist', 'in-house-outsourced-and-ai'],
           'ai-ready-documentation': ['make-documentation-ready-for-ai', 'automation-for-documentation-teams'],
-          'ongoing-documentation-support': ['in-house-outsourced-and-ai', 'automation-for-documentation-teams'],
+          'ongoing-documentation-support': ['what-does-a-technical-writer-do', 'in-house-outsourced-and-ai'],
           'authoring-tool-support': ['choosing-a-documentation-platform', 'docs-as-code-or-help-center'],
           'web-and-app-development': ['make-documentation-ready-for-ai', 'choosing-a-documentation-platform']}
 
