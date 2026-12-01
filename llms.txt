@@ -30,31 +30,31 @@
 - [Documentation Automation: Seven Checks and Workflows Worth Building](https://rytdocs.com/blog/automation-for-documentation-teams/): Seven practical automations for documentation teams: link checks, style rules, publishing pipelines, release-note helpers and AI-assisted drafts that writers review.
 
 ## Services (Hebrew (עברית))
-- [שירותי כתיבה טכנית לחברות תוכנה](https://rytdocs.com/he/services/technical-writing/): כתיבה טכנית ברורה ומדויקת למוצרי תוכנה: מדריכי משתמש, מדריכים מעשיים, הערות גרסה ועזרה מקוונת. מהירות של AI ובדיקה של מומחה אנושי.
-- [פיתוח אתר תיעוד ומרכז עזרה](https://rytdocs.com/he/services/documentation-websites/): אתרי תיעוד ומרכזי עזרה מהירים וניתנים לחיפוש, שמעוצבים ונבנים בהתאם למותג שלכם וקלים לעדכון בידי הצוות.
+- [שירותי כתיבה טכנית לחברות תוכנה](https://rytdocs.com/he/services/technical-writing/): כתיבה טכנית ברורה ומדויקת למוצרי תוכנה: מדריכי משתמש, מדריכים מעשיים, Release Notes ועזרה מקוונת. מהירות של AI ובדיקה של מומחה אנושי.
+- [פיתוח אתר תיעוד ו-Help Center](https://rytdocs.com/he/services/documentation-websites/): אתרי תיעוד ו-Help Centers מהירים וניתנים לחיפוש, שמעוצבים ונבנים בהתאם למותג שלכם וקלים לעדכון בידי הצוות.
 - [פיתוח תיעוד וכלים לצוותי תיעוד](https://rytdocs.com/he/services/documentation-development/): פיתוח לצוותי תיעוד: תהליכי פרסום, אוטומציה, ערכות נושא מותאמות, סקריפטים להעברת תוכן, אינטגרציות ותהליכי AI שנותנים לכותבים יותר זמן.
-- [שירותי תיעוד API ותיעוד למפתחים](https://rytdocs.com/he/services/api-developer-documentation/): מסמכי עזר ל-API, התחלה מהירה, מדריכי SDK ומדריכים מעשיים שמפתחים יכולים ליישם כבר בניסיון הראשון. נבנים מהמפרט שלכם ונבדקים בהרצת הקוד.
+- [שירותי תיעוד API ותיעוד למפתחים](https://rytdocs.com/he/services/api-developer-documentation/): API Reference, התחלה מהירה, מדריכי SDK ומדריכים מעשיים שמפתחים יכולים ליישם כבר בניסיון הראשון. נבנים מהמפרט שלכם ונבדקים בהרצת הקוד.
 - [כתיבת מדריכי משתמש ותיעוד למשתמשי קצה](https://rytdocs.com/he/services/user-guides-help-content/): תיעוד למשתמשי קצה שלקוחות באמת קוראים: מדריכי משתמש, שאלות ותשובות, עזרה בתוך המוצר ותוכן היכרות למוצרי תוכנה.
 - [ביקורת תיעוד ואסטרטגיית תוכן](https://rytdocs.com/he/services/documentation-audit-strategy/): סקירה ברורה של התיעוד הקיים שלכם: מה חסר, מה מיושן, ותוכנית מעשית לתקן, לפי סדר עדיפויות.
-- [תיעוד מוכן ל-AI לצ'אטבוטים ולחיפוש](https://rytdocs.com/he/services/ai-ready-documentation/): תיעוד שבנוי כך שעוזרי AI, צ'אטבוטים וחיפוש יוכלו להשתמש בו בדיוק: מבנה נקי, מינוח עקבי, llms.txt ותוכן למאגר ידע.
-- [קיבולת נוספת ותמיכה שוטפת בתיעוד](https://rytdocs.com/he/services/ongoing-documentation-support/): קיבולת תיעוד נוספת לפי הצורך: תמיכה שוטפת לצוותי תיעוד בגרסאות עמוסות, וכיסוי לצוותים עם משרה פנויה או בלי כותב עדיין.
+- [תיעוד מוכן ל-AI לצ'אטבוטים ולחיפוש](https://rytdocs.com/he/services/ai-ready-documentation/): תיעוד שבנוי כך שעוזרי AI, צ'אטבוטים וחיפוש יוכלו להשתמש בו בדיוק: מבנה נקי, מינוח עקבי, llms.txt ותוכן ל-Knowledge Base.
+- [משאבים נוספים ותמיכה שוטפת בתיעוד](https://rytdocs.com/he/services/ongoing-documentation-support/): משאבי תיעוד נוספים לפי הצורך: תמיכה שוטפת לצוותי תיעוד בגרסאות עמוסות, וכיסוי לצוותים עם משרה פנויה או בלי כותב עדיין.
 - [תמיכה ב-MadCap Flare, ב-Document360 וב-ClickHelp](https://rytdocs.com/he/services/authoring-tool-support/): עזרה מומחית בכלי כתיבת תיעוד: MadCap Flare, Document360, ClickHelp ועוד. הקמה, תבניות, העברה, פתרון תקלות והדרכה.
 - [פיתוח אתרים ואפליקציות בהתאמה אישית](https://rytdocs.com/he/services/web-and-app-development/): אתרים, אפליקציות ווב ואפליקציות מובייל בהתאמה אישית, מתוכננים, נבנים ומפורסמים מקצה לקצה, במהירות של AI ובבדיקה אנושית.
 
 ## Who it is for (Hebrew (עברית))
-- [תמיכה ופיתוח לצוותי תיעוד](https://rytdocs.com/he/for/documentation-teams/): אנחנו עובדים עם צוותי תיעוד: קיבולת נוספת לגרסאות עמוסות, פיתוח ואוטומציה, תהליכי AI ואתרי תיעוד, תמיד לצד הכותבים שלכם.
+- [תמיכה ופיתוח לצוותי תיעוד](https://rytdocs.com/he/for/documentation-teams/): אנחנו עובדים עם צוותי תיעוד: משאבים נוספים לגרסאות עמוסות, פיתוח ואוטומציה, תהליכי AI ואתרי תיעוד, תמיד לצד הכותבים שלכם.
 - [תיעוד לסטארטאפים שאין להם כותב טכני](https://rytdocs.com/he/for/startups/): תיעוד לסטארטאפים שאין להם: חבילה רזה ומעשית של מדריכי משתמש, תוכן עזרה ותיעוד API, שנבנית מהר ונועדה לגדול עם המוצר.
 - [תמיכה בתיעוד לצוותים שחסרים להם כותבים](https://rytdocs.com/he/for/teams-short-on-writers/): חסרים כותבים? משרה פנויה, כותב בחופשה או צוות שנמתח בין גרסאות: אנחנו מכסים את הפער ושומרים על תיעוד מדויק ועדכני.
 - [כתיבה טכנית לחברות הייטק ישראליות](https://rytdocs.com/he/for/israeli-tech-companies/): כתיבה טכנית ופיתוח תיעוד לחברות הייטק ישראליות: תיעוד באנגלית ללקוחות גלובליים, מצוות מקומי.
 
 ## Articles (Hebrew (עברית))
-- [איך מקבלים תיעוד לסטארטאפ בלי כותב טכני](https://rytdocs.com/he/blog/documentation-for-startups-without-a-technical-writer/): תוכנית בחמישה שלבים לסטארטאפים בלי כותב טכני: אוספים שאלות אמיתיות, כותבים מדריך התחלה, בוחרים בית, מקצים אחראים ומוסיפים הערות גרסה.
-- [docs-as-code או פלטפורמת מרכז עזרה? איך בוחרים](https://rytdocs.com/he/blog/docs-as-code-or-help-center/): docs-as-code ופלטפורמות מרכז עזרה מתארחות שתיהן עובדות. כך בוחרים לפי מי שכותב את התיעוד, איך אתם משחררים גרסאות ומה הלקוחות מצפים לו.
-- [תיעוד למשתמשי קצה: רשימת בדיקה למה לכלול](https://rytdocs.com/he/blog/end-user-documentation-checklist/): רשימת בדיקה מעשית לתיעוד למשתמשי קצה: התחלה, מדריכי משימות, שאלות ותשובות, פתרון תקלות והערות גרסה. כך מוצאים את הפערים בתיעוד.
-- [איך מכינים את התיעוד לעוזרי AI ולצ'אטבוטים](https://rytdocs.com/he/blog/make-documentation-ready-for-ai/): עוזרי AI וצ'אטבוטים מדויקים רק כמו התיעוד שמאחוריהם. כך מארגנים תוכן, מוסיפים llms.txt ומכינים מאגר ידע.
+- [איך מקבלים תיעוד לסטארטאפ בלי כותב טכני](https://rytdocs.com/he/blog/documentation-for-startups-without-a-technical-writer/): תוכנית בחמישה שלבים לסטארטאפים בלי כותב טכני: אוספים שאלות אמיתיות, כותבים מדריך התחלה, בוחרים בית, מקצים אחראים ומוסיפים Release Notes.
+- [docs-as-code או פלטפורמת Help Center? איך בוחרים](https://rytdocs.com/he/blog/docs-as-code-or-help-center/): docs-as-code ופלטפורמות Help Center מתארחות שתיהן עובדות. כך בוחרים לפי מי שכותב את התיעוד, איך אתם משחררים גרסאות ומה הלקוחות מצפים לו.
+- [תיעוד למשתמשי קצה: רשימת בדיקה למה לכלול](https://rytdocs.com/he/blog/end-user-documentation-checklist/): רשימת בדיקה מעשית לתיעוד למשתמשי קצה: התחלה, מדריכי משימות, שאלות ותשובות, פתרון תקלות ו-Release Notes. כך מוצאים את הפערים בתיעוד.
+- [איך מכינים את התיעוד לעוזרי AI ולצ'אטבוטים](https://rytdocs.com/he/blog/make-documentation-ready-for-ai/): עוזרי AI וצ'אטבוטים מדויקים רק כמו התיעוד שמאחוריהם. כך מארגנים תוכן, מוסיפים llms.txt ומכינים Knowledge Base.
 - [צוות פנימי, תמיכה חיצונית ו-AI: איך הם עובדים יחד על תיעוד](https://rytdocs.com/he/blog/in-house-outsourced-and-ai/): מערך תיעוד טוב הוא לעיתים רחוקות “או-או”. כך תראו מה צוות פנימי, תמיכה חיצונית וכלי AI עושים הכי טוב, ואיך משלבים אותם.
 - [איך בוחרים פלטפורמת תיעוד: MadCap Flare, Document360, ClickHelp ואחרות](https://rytdocs.com/he/blog/choosing-a-documentation-platform/): מדריך מעשי לבחירת פלטפורמת תיעוד. השוואה בין MadCap Flare, Document360, ClickHelp ו-docs-as-code לפי צוות, שימוש חוזר בתוכן ותקציב.
-- [אוטומציה בתיעוד: שבע בדיקות ותהליכים שכדאי לבנות](https://rytdocs.com/he/blog/automation-for-documentation-teams/): שבע אוטומציות מעשיות לצוותי תיעוד: בדיקת קישורים, כללי סגנון, תהליכי פרסום, עוזרים להערות גרסה וטיוטות בעזרת AI שהכותבים בודקים.
+- [אוטומציה בתיעוד: שבע בדיקות ותהליכים שכדאי לבנות](https://rytdocs.com/he/blog/automation-for-documentation-teams/): שבע אוטומציות מעשיות לצוותי תיעוד: בדיקת קישורים, כללי סגנון, תהליכי פרסום, עוזרים ל-Release Notes וטיוטות בעזרת AI שהכותבים בודקים.
 
 ## Contact
 - [Contact form (English)](https://rytdocs.com/contact/)
