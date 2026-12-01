@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#070B16">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#070B16">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <script>try{var t=localStorage.getItem("ryt-landing-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <title>Test builds</title><style>
@@ -82,13 +82,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);lette
 footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between}
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-/* light theme: follows the device unless the visitor chose */
-@media (prefers-color-scheme:light){
- :root:not([data-theme=dark]){--bg:#F2F5FC;--ink:#16203A;--muted:#566280;--line:rgba(22,32,58,.13);--glass:rgba(255,255,255,.72);--hover:rgba(255,255,255,.95);--chip:rgba(255,255,255,.78);--c1:rgba(255,255,255,.95);--c2:rgba(255,255,255,.55);--frame:linear-gradient(150deg,#FFFFFF,#C9D2E8 70%);--rim:rgba(22,32,58,.14);--shadow:rgba(52,78,150,.5);--em:linear-gradient(120deg,#3F63E0 0%,#7C4FD8 55%,#C04FC0 100%);--grainop:.03;--bgfx:radial-gradient(900px 620px at 8% -8%,rgba(91,125,250,.26),transparent 62%),radial-gradient(820px 720px at 98% 90%,rgba(167,120,245,.22),transparent 62%),radial-gradient(640px 420px at 60% 40%,rgba(62,195,200,.12),transparent 70%),#F2F5FC;--a1b:#3A5BDB;--a1c:#7A4FDB;--tagpanel:rgba(91,125,250,.12);--tagpanel2:rgba(138,108,245,.09);}
- :root:not([data-theme=dark]) .dk{display:none!important}:root:not([data-theme=dark]) .lt{display:block!important}
- :root:not([data-theme=dark]) .tgl .moon{display:none}:root:not([data-theme=dark]) .tgl .sun{display:block}
- :root:not([data-theme=dark]) .card::before{opacity:.35}:root:not([data-theme=dark]) .btn.ghost{background:rgba(255,255,255,.8)}
-}
+/* light theme: only when the visitor switches to it (dark is always the default, no device detection) */
 :root[data-theme=light]{--bg:#F2F5FC;--ink:#16203A;--muted:#566280;--line:rgba(22,32,58,.13);--glass:rgba(255,255,255,.72);--hover:rgba(255,255,255,.95);--chip:rgba(255,255,255,.78);--c1:rgba(255,255,255,.95);--c2:rgba(255,255,255,.55);--frame:linear-gradient(150deg,#FFFFFF,#C9D2E8 70%);--rim:rgba(22,32,58,.14);--shadow:rgba(52,78,150,.5);--em:linear-gradient(120deg,#3F63E0 0%,#7C4FD8 55%,#C04FC0 100%);--grainop:.03;--bgfx:radial-gradient(900px 620px at 8% -8%,rgba(91,125,250,.26),transparent 62%),radial-gradient(820px 720px at 98% 90%,rgba(167,120,245,.22),transparent 62%),radial-gradient(640px 420px at 60% 40%,rgba(62,195,200,.12),transparent 70%),#F2F5FC;--a1b:#3A5BDB;--a1c:#7A4FDB;--tagpanel:rgba(91,125,250,.12);--tagpanel2:rgba(138,108,245,.09);}
 :root[data-theme=light] .dk{display:none!important}:root[data-theme=light] .lt{display:block!important}
 :root[data-theme=light] .tgl .moon{display:none}:root[data-theme=light] .tgl .sun{display:block}
@@ -168,7 +162,7 @@ footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.9rem;border-top:1px
 </main>
 <footer><span>Private test copies. Not the released apps.</span><span>&copy; 2026 rytdocs</span></footer>
 </div>
-<script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement,m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)');
-function cur(){var t=r.getAttribute('data-theme');return t||(m&&m.matches?'light':'dark')}
+<script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;
+function cur(){var t=r.getAttribute('data-theme');return t||'dark'}
 function meta(){var c=cur()==='light'?'#F2F5FC':'#070B16',e=document.querySelector('meta[name=theme-color]');if(e)e.setAttribute('content',c)}
 b.addEventListener('click',function(){var n=cur()==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('ryt-landing-theme',n)}catch(e){}meta()});meta()})()</script></body></html>
