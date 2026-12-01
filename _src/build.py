@@ -252,7 +252,7 @@ def build_lang(lang):
 
     # ---------------- blog
     crh, crld = cr([(t['nav_blog'], '/blog/')])
-    items = ''.join(f'<a class="card" href="{u(lang, "/blog/" + p["slug"] + "/")}"><div class="tag"><bdi>{p["date"]}</bdi> &middot; <bdi>{p["mins"]}</bdi> {t["min_read"]}</div><h3>{esc(p["title"])}</h3><p>{esc(p["desc"])}</p><span class="more">{t["read"]} {arr(lang)}</span></a>' for p in c['P'])
+    items = ''.join(f'<a class="card" href="{u(lang, "/blog/" + p["slug"] + "/")}"><div class="tag"><bdi>{p["mins"]}</bdi> {t["min_read"]}</div><h3>{esc(p["title"])}</h3><p>{esc(p["desc"])}</p><span class="more">{t["read"]} {arr(lang)}</span></a>' for p in c['P'])
     body = f'''<div class="container page-hero">{crh}<h1>{t['blog_idx_h1']}</h1><p class="lead">{t['blog_idx_lead']}</p></div>
 <section class="block"><div class="container"><div class="grid">{items}</div>{band(lang)}</div></section>'''
     page(lang, '/blog/', t['blog_idx_title'], t['blog_idx_desc'], body, current='blog', ld=[crld], priority='0.8')
@@ -264,7 +264,7 @@ def build_lang(lang):
                'mainEntityOfPage': BASE + u(lang, f'/blog/{p["slug"]}/'), 'image': OG, 'keywords': p['kw']}
         more = ''.join(f'<a class="card" href="{u(lang, "/blog/" + q["slug"] + "/")}"><h3>{esc(q["title"])}</h3><span class="more">{t["read"]} {arr(lang)}</span></a>' for q in [q for q in c['P'] if q['slug'] != p['slug']][:3])
         body = f'''<article><div class="narrow page-hero" style="padding-bottom:0">{crh}<h1>{esc(h1)}</h1>
-<p class="meta" style="color:var(--muted)">{t['by']} <bdi>rytdocs</bdi> &middot; <bdi>{p['date']}</bdi> &middot; <bdi>{p['mins']}</bdi> {t['min_read']}</p></div>
+<p class="meta" style="color:var(--muted)">{t['by']} <bdi>rytdocs</bdi> &middot; <bdi>{p['mins']}</bdi> {t['min_read']}</p></div>
 <div class="narrow prose">{p['body']}</div></article>
 <section class="block alt"><div class="container"><h2 class="title centered">{t['more_guides']}</h2><div class="grid">{more}</div></div></section>
 <div class="container">{band(lang)}</div>'''
