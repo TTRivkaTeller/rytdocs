@@ -4,7 +4,7 @@
   var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
   var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   var toggle = document.getElementById('themeToggle');
-  function apply(on) { body.classList.toggle('dark', on); if (toggle) toggle.checked = on; }
+  function apply(on) { document.documentElement.classList.remove('pre-dark'); body.classList.toggle('dark', on); if (toggle) toggle.checked = on; }      // pre-dark only avoids a white flash while loading; once the page controls the theme it must go, or it overrides the switch
   apply(dark);
   if (toggle) toggle.addEventListener('change', function () { apply(toggle.checked); try { localStorage.setItem('theme', toggle.checked ? 'dark' : 'light'); } catch (e) {} });
 
