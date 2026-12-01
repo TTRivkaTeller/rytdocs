@@ -35,7 +35,7 @@
       var send = form.querySelector('button[type=submit]'); send.disabled = true; var label = send.textContent; send.textContent = form.dataset.sending || 'Sending…';
       fetch(form.action, {method: 'POST', body: new FormData(form), headers: {'Accept': 'application/json'}}).then(function (r) {
         if (!r.ok) throw new Error('bad status');
-        form.reset(); status.className = 'form-status ok'; status.textContent = form.dataset.ok || 'Thank you! Your message is on its way.';
+        form.reset(); document.dispatchEvent(new Event('ryt:form-sent')); status.className = 'form-status ok'; status.textContent = form.dataset.ok || 'Thank you! Your message is on its way.';
       }).catch(function () {
         status.className = 'form-status err'; status.textContent = form.dataset.err || 'Sorry, that did not send. Please try again in a moment.';
       }).then(function () { send.disabled = false; send.textContent = label; });

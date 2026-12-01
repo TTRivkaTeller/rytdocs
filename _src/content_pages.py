@@ -146,6 +146,6 @@ AUDIENCES = [
   sections=[('Why it matters',['Documentation is the first thing global customers and integrators read','Clear English documentation shortens sales cycles and integrations','Documentation written close to the engineering team is more accurate']),
             ('What we offer',['User guides, API docs and release notes in clear, natural English','Documentation sites and help centers, built and branded to match your product','Support for the tools your team uses, such as MadCap Flare, Document360 and ClickHelp','A working rhythm that fits Israeli time zones and release cycles'])],
   faq=[('Do you work with companies outside Israel?','Yes. We work with software companies anywhere, remotely.'),
-       ('Do you write in Hebrew as well?','Yes. We work in English and Hebrew. Tell us about your project and we will suggest the right approach.')],
+       ('Which language is the documentation written in?','English. We write documentation for global customers in clear, natural English. This website is also available in Hebrew for your convenience.')],
   related=['technical-writing','api-developer-documentation','documentation-websites']),
 ]

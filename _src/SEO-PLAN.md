@@ -91,7 +91,7 @@ Rebuild the site with `python _src/build.py`, check it with `python _src/check.p
 
 ## 7. Facts assumed (please confirm; edit in `_src/i18n.py`, `content_pages.py`, `content_pages_he.py`)
 
-- The practice is based in Israel and works in English and Hebrew.
+- The practice is based in Israel and writes documentation in English (it does not offer Hebrew documentation; the website itself is available in Hebrew).
 - It works with MadCap Flare, Document360, ClickHelp and docs-as-code (Markdown, Git, static site generators, Docusaurus, MkDocs).
 - It builds documentation tooling and automation, websites, web apps and Android apps.
 - It works remotely with companies anywhere.

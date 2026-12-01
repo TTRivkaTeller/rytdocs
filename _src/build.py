@@ -98,6 +98,7 @@ def page(lang, path, title, desc, body, current='', ld=None, noindex=False, og_t
 <meta name="twitter:image" content="{OG}">
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="alternate" type="application/atom+xml" title="rytdocs" href="{t['pfx']}/feed.xml">
 <link rel="stylesheet" href="/assets/site.css">
 <script>try{{if((localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')document.documentElement.className='pre-dark'}}catch(e){{}}</script>
 <style>html.pre-dark body{{background:#0f172a;color:#e2e8f0}}</style>
@@ -110,6 +111,7 @@ def page(lang, path, title, desc, body, current='', ld=None, noindex=False, og_t
 </main>
 {footer(lang)}
 <script src="/assets/site.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
 </body>
 </html>
 '''
@@ -152,9 +154,29 @@ def cards(lang, items, base):
 def steps(lst): return '<ol class="steps">' + ''.join(f'<li><strong>{a}</strong><span>{b}</span></li>' for a, b in lst) + '</ol>'
 
 
+GUIDES = {'technical-writing': ['documentation-for-startups-without-a-technical-writer', 'end-user-documentation-checklist'],
+          'documentation-websites': ['docs-as-code-or-help-center', 'choosing-a-documentation-platform'],
+          'documentation-development': ['automation-for-documentation-teams', 'in-house-outsourced-and-ai'],
+          'api-developer-documentation': ['docs-as-code-or-help-center', 'make-documentation-ready-for-ai'],
+          'user-guides-help-content': ['end-user-documentation-checklist', 'documentation-for-startups-without-a-technical-writer'],
+          'documentation-audit-strategy': ['end-user-documentation-checklist', 'in-house-outsourced-and-ai'],
+          'ai-ready-documentation': ['make-documentation-ready-for-ai', 'automation-for-documentation-teams'],
+          'ongoing-documentation-support': ['in-house-outsourced-and-ai', 'automation-for-documentation-teams'],
+          'authoring-tool-support': ['choosing-a-documentation-platform', 'docs-as-code-or-help-center'],
+          'web-and-app-development': ['make-documentation-ready-for-ai', 'choosing-a-documentation-platform']}
+
+
+def guides_block(lang, slug):
+    t = T[lang]; by = {p['slug']: p for p in C[lang]['P']}
+    items = [by[g] for g in GUIDES.get(slug, []) if g in by]
+    if not items: return ''
+    cards_ = ''.join(f'<a class="card" href="{u(lang, "/blog/" + p["slug"] + "/")}"><h3>{esc(p["title"])}</h3><span class="more">{t["read"]} {arr(lang)}</span></a>' for p in items)
+    return f'<section class="block"><div class="container"><h2 class="title centered">{t["more_guides"]}</h2><div class="grid">{cards_}</div></div></section>\n'
+
+
 def org(lang):
     c = C[lang]; t = T[lang]
-    return {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'rytdocs', 'url': BASE + u(lang, '/'), 'image': OG, 'logo': OG, 'inLanguage': lang,
+    return {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'rytdocs', 'url': BASE + u(lang, '/'), 'image': OG, 'logo': BASE + '/logo.png', 'inLanguage': lang,
             'description': t['home_desc'], 'founder': {'@type': 'Person', 'name': 'Yaacov Teller'}, 'areaServed': ['Israel', 'Worldwide'],
             'knowsAbout': ['Technical writing', 'Software documentation', 'API documentation', 'Documentation websites', 'Documentation tooling and automation', 'MadCap Flare', 'Document360', 'ClickHelp', 'AI-ready documentation', 'Web and app development'],
             'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': s['title'], 'url': BASE + u(lang, f'/services/{s["slug"]}/')}} for s in c['S']]}
@@ -182,7 +204,8 @@ def build_lang(lang):
 <p class="centered" style="margin-top:1.4rem"><a href="{u(lang, '/blog/')}">{t['all_articles']} {arr(lang)}</a></p></div></section>
 <section class="block alt" id="faq"><div class="container narrow"><h2 class="title">{t['faq_t']}</h2>{fh}</div></section>
 <section class="block" id="contact"><div class="container"><h2 class="title centered">{t['contact_t']}</h2><p class="subtitle centered">{t['contact_s']}</p>{contact_form(lang)}</div></section>'''
-    page(lang, '/', t['home_title'], t['home_desc'], body, ld=[org(lang), fld], priority='1.0', full_title=True)
+    site = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'rytdocs', 'url': BASE + u(lang, '/'), 'inLanguage': lang}
+    page(lang, '/', t['home_title'], t['home_desc'], body, ld=[org(lang), site, fld], priority='1.0', full_title=True)
 
     # ---------------- services
     crh, crld = cr([(t['nav_services'], '/services/')])
@@ -200,7 +223,7 @@ def build_lang(lang):
 <section class="block alt"><div class="container"><h2 class="title centered">{t['how_works']}</h2>{steps(t['steps'])}</div></section>
 <section class="block"><div class="container narrow"><h2 class="title">{t['questions']}</h2>{fh}</div></section>
 <section class="block alt"><div class="container"><h2 class="title centered">{t['related']}</h2>{rel}</div></section>
-<div class="container">{band(lang)}</div>'''
+{guides_block(lang, s['slug'])}<div class="container">{band(lang)}</div>'''
         page(lang, f'/services/{s["slug"]}/', s['title'], s['desc'], body, current='services', ld=[crld, svc, fld], priority='0.8')
 
     # ---------------- audiences
@@ -278,8 +301,18 @@ def extras():
         return f'<url><loc>{loc}</loc>{alts}<lastmod>{lm}</lastmod><priority>{pr}</priority></url>\n'
     urls = ''.join(entry(BASE + p, p, pr, lm) + entry(BASE + '/he' + p, p, pr, lm) for p, pr, lm in PATHS)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n')
+    for lang in ('en', 'he'):                    # Atom feeds of the guides, one per language
+        t = T[lang]; c = C[lang]
+        entries = ''.join(f'<entry><title>{esc(p["title"])}</title><link href="{BASE}{u(lang, "/blog/" + p["slug"] + "/")}"/><id>{BASE}{u(lang, "/blog/" + p["slug"] + "/")}</id><updated>{p["date"]}T00:00:00Z</updated><summary>{esc(p["desc"])}</summary></entry>\n' for p in c['P'])
+        fs = os.path.join(ROOT, t['pfx'].strip('/'), 'feed.xml'); os.makedirs(os.path.dirname(fs), exist_ok=True)
+        open(fs, 'w', encoding='utf-8').write(f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{lang}"><title>rytdocs</title><link href="{BASE}{u(lang, "/blog/")}"/><link rel="self" href="{BASE}{u(lang, "/feed.xml")}"/><id>{BASE}{u(lang, "/")}</id><updated>{TODAY}T00:00:00Z</updated>\n{entries}</feed>\n')
+    au = os.path.join(H, 'analytics-url.txt')      # the Google Apps Script address (not a secret: it is visible in the published script); no file = no counter
+    url = open(au, encoding='utf-8').read().strip() if os.path.exists(au) else ''
+    tpl = open(os.path.join(H, 'analytics.template.js'), encoding='utf-8').read()
+    os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
+    open(os.path.join(ROOT, 'assets', 'analytics.js'), 'w', encoding='utf-8').write(tpl.replace('__URL__', url))
     open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
-    L = ['# rytdocs', '', '> rytdocs is an AI-native documentation and development practice run by Yaacov Teller. End-to-end documentation for software companies, startups and documentation teams: user guides, help centers, API docs, documentation tooling and websites, AI-ready documentation, and custom websites and apps. AI speeds up the work and human experts verify it. We work alongside documentation teams, not instead of them. English and Hebrew.', '']
+    L = ['# rytdocs', '', '> rytdocs is an AI-native documentation and development practice run by Yaacov Teller. End-to-end documentation for software companies, startups and documentation teams: user guides, help centers, API docs, documentation tooling and websites, AI-ready documentation, and custom websites and apps. AI speeds up the work and human experts verify it. We work alongside documentation teams, not instead of them. Our documentation work is in English; this website is also available in Hebrew.', '']
     for lang, name in (('en', 'English'), ('he', 'Hebrew (עברית)')):
         c = C[lang]
         L += [f'## Services ({name})'] + [f'- [{s["title"]}]({BASE}{u(lang, "/services/" + s["slug"] + "/")}): {s["desc"]}' for s in c['S']]

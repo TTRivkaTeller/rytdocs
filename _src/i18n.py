@@ -46,21 +46,22 @@ T = {
   about_p='rytdocs is run by Yaacov Teller. We work with software companies, startups and documentation teams that need their product explained clearly, whether that is a first set of user guides, API documentation, a help center, tooling for a documentation team, or the website or app that goes with it.',
   about_how='How we work', about_bul=['<strong>AI-native.</strong> AI is part of our daily workflow for drafting, restructuring and consistency. That makes the work faster, and it should make it less expensive for you.', '<strong>Human-checked.</strong> We use the product, test every step and check every claim. AI does not do that, and it is the part that earns your customers\' trust.', '<strong>Alongside your team.</strong> We work with documentation teams, not instead of them: in your tools, to your standards, with your writers in control of the content.', '<strong>Built for the long run.</strong> You get structured content, clear hand-over notes and a simple routine, so your documentation does not depend on us.', '<strong>Writers and developers.</strong> We can build the documentation site, the tooling, the website or the app, and write the documentation alongside it.'],
   about_tools='Tools we work with', about_tools_p='MadCap Flare, Document360 and ClickHelp, plus docs-as-code setups with Markdown, Git and static site generators. If you use something else, ask.',
-  about_where='Where we work', about_where_p='We are based in Israel and work with software companies remotely, in English and Hebrew.',
+  about_where='Where we work', about_where_p='We are based in Israel and work with software companies remotely, writing documentation in English.',
   about_band_h='Want to work together?', about_band_p='Tell us about your product and what you need from your documentation.', about_band_b='Contact us',
   contact_title='Contact: Start Your Documentation Project', contact_desc='Contact rytdocs to discuss documentation, a documentation website, tooling for your documentation team, or a custom website or app. Get a suggested next step.',
   contact_h1='Tell us about your project', contact_lead='Describe your product and what you need. We will reply with questions or a suggested next step.',
   contact_steps=[('You write', 'A few lines about your product and what you need.'), ('We reply', 'With questions or a suggested next step.'), ('We agree a scope', 'Price and timeline before any work starts.')],
-  priv_title='Privacy Policy', priv_desc='How rytdocs.com handles your data: contact form messages only, no cookies, no advertising trackers.', priv_h1='Privacy policy', updated='Last updated: 1 December 2026',
+  priv_title='Privacy Policy', priv_desc='How rytdocs.com handles your data: contact form messages and anonymous visit counts only, no cookies, no advertising trackers.', priv_h1='Privacy policy', updated='Last updated: 1 December 2026',
   priv_body='''<h2>Who we are</h2><p>This website is run by rytdocs. You can contact us through the <a href="{contact}">contact form</a>.</p>
 <h2>What we collect</h2><p>If you use the contact form, we receive the name, email address, company (optional) and message you type. We use them only to reply to you and to discuss work with you. We do not sell them or share them for advertising.</p>
-<h2>Cookies and tracking</h2><p>This website does not use cookies, advertising trackers or analytics at the moment. If you pick dark or light mode, your choice is saved in your own browser (local storage) so the site remembers it. It is never sent to us.</p>
+<h2>Cookies and visit counting</h2><p>This website does not use cookies or advertising trackers. It counts visits anonymously: when a page loads we record the page, the language, the website you came from (if any), campaign tags in the address, a rough device type and operating system, and a random visit number that your browser forgets when you close the tab. We do not record your name, email, IP address or any permanent identifier. We skip counting if your browser sends Do Not Track, and you can opt out by opening any page of this site with <code>?notrack</code> added to the address. If you pick dark or light mode, your choice is saved in your own browser (local storage) so the site remembers it. That choice is never sent to us.</p>
 <h2>Services that handle data for this site</h2><ul>
 <li><strong>Formspree</strong> delivers contact form messages to our email. Messages pass through their service.</li>
-<li><strong>GitHub Pages</strong> hosts the website and may keep standard server logs, such as IP addresses, as part of running the service.</li></ul>
+<li><strong>GitHub Pages</strong> hosts the website and may keep standard server logs, such as IP addresses, as part of running the service.</li>
+<li><strong>Google Sheets</strong> stores the anonymous visit counts described above, in a spreadsheet that only we can open.</li></ul>
 <h2>Your choices</h2><p>You can ask us to show you, correct or delete anything you sent us by writing through the contact form.</p>
 <h2>Other privacy policies</h2><p>Apps published by rytdocs have their own <a href="/app-privacy-policy/">app privacy policy</a>.</p>
-<h2>Changes</h2><p>If this policy changes, for example if analytics are added, we will update this page and its date.</p>''',
+<h2>Changes</h2><p>If this policy changes, we will update this page and its date.</p>''',
   terms_title='Terms of Use', terms_desc='Terms of use for rytdocs.com: how you may use the website, content and copyright, and how services are agreed in writing.', terms_h1='Terms of use',
   terms_body='''<h2>Using this website</h2><p>You are welcome to read and share this website. The content is provided for general information about rytdocs\' services and is not professional advice for your specific situation.</p>
 <h2>Content and copyright</h2><p>The text, design and code of this website belong to rytdocs unless stated otherwise. You may quote short extracts with a link back to the page. Please ask before copying larger parts.</p>
@@ -113,21 +114,22 @@ T = {
   about_p='rytdocs מנוהלת בידי יעקב טלר. אנחנו עובדים עם חברות תוכנה, סטארטאפים וצוותי תיעוד שצריכים שהמוצר שלהם יוסבר בבהירות, בין אם זו חבילה ראשונה של מדריכי משתמש, תיעוד API, מרכז עזרה, כלים לצוות תיעוד, או האתר או האפליקציה שמתלווים לכך.',
   about_how='איך אנחנו עובדים', about_bul=['<strong>מבוססי AI.</strong> AI הוא חלק מתהליך העבודה היומיומי שלנו בניסוח, בארגון מחדש ובעקביות. זה מזרז את העבודה, וזה אמור להוזיל אותה עבורכם.', '<strong>נבדק בידי אדם.</strong> אנחנו משתמשים במוצר, בודקים כל שלב ובודקים כל טענה. AI לא עושה את זה, וזה החלק שמרוויח את אמון הלקוחות שלכם.', '<strong>לצד הצוות שלכם.</strong> אנחנו עובדים עם צוותי תיעוד, לא במקומם: בכלים שלכם, לפי הסטנדרטים שלכם, כשהכותבים שלכם שולטים בתוכן.', '<strong>בנוי לטווח ארוך.</strong> אתם מקבלים תוכן מובנה, הערות מסירה ברורות ושגרה פשוטה, כך שהתיעוד שלכם לא תלוי בנו.', '<strong>כותבים ומפתחים.</strong> אנחנו יכולים לבנות את אתר התיעוד, את הכלים, את האתר או את האפליקציה, ולכתוב את התיעוד לצדם.'],
   about_tools='כלים שאנחנו עובדים איתם', about_tools_p='MadCap Flare, Document360 ו-ClickHelp, וגם מערכי docs-as-code עם Markdown, Git ומחוללי אתרים סטטיים. אם אתם משתמשים במשהו אחר, שאלו.',
-  about_where='איפה אנחנו עובדים', about_where_p='אנחנו יושבים בישראל ועובדים עם חברות תוכנה מרחוק, באנגלית ובעברית.',
+  about_where='איפה אנחנו עובדים', about_where_p='אנחנו יושבים בישראל ועובדים עם חברות תוכנה מרחוק, וכותבים תיעוד באנגלית.',
   about_band_h='רוצים לעבוד יחד?', about_band_p='ספרו לנו על המוצר שלכם ועל מה שאתם צריכים מהתיעוד.', about_band_b='צרו קשר',
   contact_title='צור קשר: מתחילים פרויקט תיעוד', contact_desc='צרו קשר עם rytdocs כדי לדבר על תיעוד, אתר תיעוד, כלים לצוות התיעוד שלכם, או אתר ואפליקציה בהתאמה אישית. קבלו הצעה לצעד הבא.',
   contact_h1='ספרו לנו על הפרויקט', contact_lead='תארו את המוצר שלכם ומה שאתם צריכים. נחזור אליכם עם שאלות או עם הצעה לצעד הבא.',
   contact_steps=[('אתם כותבים', 'כמה שורות על המוצר ועל מה שאתם צריכים.'), ('אנחנו עונים', 'עם שאלות או עם הצעה לצעד הבא.'), ('מסכמים היקף', 'מחיר ולוח זמנים לפני שמתחילה עבודה.')],
-  priv_title='מדיניות פרטיות', priv_desc='איך rytdocs.com מטפל במידע שלכם: הודעות מטופס יצירת קשר בלבד, בלי עוגיות ובלי מעקב פרסומי.', priv_h1='מדיניות פרטיות', updated='עודכן לאחרונה: 1 בדצמבר 2026',
+  priv_title='מדיניות פרטיות', priv_desc='איך rytdocs.com מטפל במידע שלכם: הודעות מטופס יצירת קשר וספירת ביקורים אנונימית בלבד, בלי עוגיות ובלי מעקב פרסומי.', priv_h1='מדיניות פרטיות', updated='עודכן לאחרונה: 1 בדצמבר 2026',
   priv_body='''<h2>מי אנחנו</h2><p>האתר הזה מנוהל בידי rytdocs. אפשר ליצור איתנו קשר דרך <a href="{contact}">טופס יצירת הקשר</a>.</p>
 <h2>מה אנחנו אוספים</h2><p>אם אתם משתמשים בטופס יצירת הקשר, אנחנו מקבלים את השם, כתובת האימייל, החברה (לא חובה) וההודעה שהקלדתם. אנחנו משתמשים בהם רק כדי להשיב לכם ולדון איתכם בעבודה. אנחנו לא מוכרים אותם ולא משתפים אותם לצורכי פרסום.</p>
-<h2>עוגיות ומעקב</h2><p>האתר הזה אינו משתמש כרגע בעוגיות, במעקב פרסומי או באנליטיקה. אם תבחרו מצב כהה או בהיר, הבחירה נשמרת בדפדפן שלכם (אחסון מקומי) כדי שהאתר יזכור אותה. היא אינה נשלחת אלינו.</p>
+<h2>עוגיות וספירת ביקורים</h2><p>האתר הזה אינו משתמש בעוגיות או במעקב פרסומי. הוא סופר ביקורים באופן אנונימי: כשעמוד נטען אנחנו רושמים את העמוד, את השפה, את האתר שממנו הגעתם (אם יש), תגיות קמפיין שבכתובת, סוג מכשיר ומערכת הפעלה בקירוב, ומספר ביקור אקראי שהדפדפן שוכח כשסוגרים את הלשונית. אנחנו לא רושמים שם, אימייל, כתובת IP או מזהה קבוע. אנחנו לא סופרים אם הדפדפן שלכם שולח Do Not Track, ואפשר לבטל את הספירה על ידי פתיחת כל עמוד באתר עם <code>?notrack</code> בסוף הכתובת. אם תבחרו מצב כהה או בהיר, הבחירה נשמרת בדפדפן שלכם (אחסון מקומי) כדי שהאתר יזכור אותה, והיא אינה נשלחת אלינו.</p>
 <h2>שירותים שמטפלים במידע עבור האתר</h2><ul>
 <li><strong>Formspree</strong> מעבירה את הודעות הטופס לאימייל שלנו. ההודעות עוברות דרך השירות שלהם.</li>
-<li><strong>GitHub Pages</strong> מארחת את האתר ועשויה לשמור יומני שרת רגילים, כגון כתובות IP, כחלק מהפעלת השירות.</li></ul>
+<li><strong>GitHub Pages</strong> מארחת את האתר ועשויה לשמור יומני שרת רגילים, כגון כתובות IP, כחלק מהפעלת השירות.</li>
+<li><strong>Google Sheets</strong> שומר את ספירות הביקורים האנונימיות שתוארו למעלה, בגיליון שרק אנחנו יכולים לפתוח.</li></ul>
 <h2>הבחירות שלכם</h2><p>אפשר לבקש מאיתנו להציג, לתקן או למחוק כל דבר ששלחתם לנו, בכתיבה דרך טופס יצירת הקשר.</p>
 <h2>מדיניות פרטיות אחרות</h2><p>לאפליקציות שמפרסמת rytdocs יש <a href="/app-privacy-policy/">מדיניות פרטיות משלהן</a> (באנגלית).</p>
-<h2>שינויים</h2><p>אם המדיניות תשתנה, למשל אם תתווסף אנליטיקה, נעדכן את העמוד הזה ואת התאריך שלו.</p>''',
+<h2>שינויים</h2><p>אם המדיניות תשתנה, נעדכן את העמוד הזה ואת התאריך שלו.</p>''',
   terms_title='תנאי שימוש', terms_desc='תנאי השימוש של rytdocs.com: איך מותר להשתמש באתר, בתוכן ובזכויות היוצרים, ואיך מסכמים שירותים בכתב.', terms_h1='תנאי שימוש',
   terms_body='''<h2>שימוש באתר</h2><p>אתם מוזמנים לקרוא ולשתף את האתר הזה. התוכן מסופק למידע כללי על השירותים של rytdocs, ואינו ייעוץ מקצועי למצב הספציפי שלכם.</p>
 <h2>תוכן וזכויות יוצרים</h2><p>הטקסט, העיצוב והקוד של האתר שייכים ל-rytdocs אלא אם צוין אחרת. מותר לצטט קטעים קצרים עם קישור חזרה לעמוד. נא לבקש רשות לפני העתקת חלקים גדולים.</p>

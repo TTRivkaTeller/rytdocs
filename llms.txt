@@ -1,6 +1,6 @@
 # rytdocs
 
-> rytdocs is an AI-native documentation and development practice run by Yaacov Teller. End-to-end documentation for software companies, startups and documentation teams: user guides, help centers, API docs, documentation tooling and websites, AI-ready documentation, and custom websites and apps. AI speeds up the work and human experts verify it. We work alongside documentation teams, not instead of them. English and Hebrew.
+> rytdocs is an AI-native documentation and development practice run by Yaacov Teller. End-to-end documentation for software companies, startups and documentation teams: user guides, help centers, API docs, documentation tooling and websites, AI-ready documentation, and custom websites and apps. AI speeds up the work and human experts verify it. We work alongside documentation teams, not instead of them. Our documentation work is in English; this website is also available in Hebrew.
 
 ## Services (English)
 - [Technical Writing Services for Software Companies](https://rytdocs.com/services/technical-writing/): Clear, accurate technical writing for software products: user guides, tutorials, release notes and online help. AI-native speed, human expert review.
