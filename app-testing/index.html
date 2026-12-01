@@ -46,8 +46,8 @@ h1 em{font-style:italic;background:var(--em);-webkit-background-clip:text;backgr
 .phone{position:absolute;width:256px;aspect-ratio:780/1600;padding:9px;border-radius:42px;background:var(--frame);box-shadow:0 50px 90px -24px var(--shadow),0 0 0 1.5px var(--rim) inset,0 0 80px -20px var(--glow);transform:rotate(var(--r));animation:float 8s ease-in-out infinite}
 .phone img{width:100%;height:100%;object-fit:cover;border-radius:34px;display:block;background:#0C1220}
 .phone::after{content:"";position:absolute;inset:9px;border-radius:34px;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 32%);pointer-events:none}
-.p1{--r:-7deg;--glow:rgba(62,195,200,.6);left:3%;top:84px}
-.p2{--r:6deg;--glow:rgba(199,125,240,.6);right:3%;top:0;animation-delay:-4s}
+.p1{--r:-7deg;--glow:rgba(199,125,240,.6);left:3%;top:84px}
+.p2{--r:6deg;--glow:rgba(62,195,200,.6);right:3%;top:0;animation-delay:-4s}
 @keyframes float{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-10px)}}
 .c1{left:-1%;top:36px}.c2{right:-2%;bottom:60px}.c3{left:6%;bottom:28px;font-family:var(--serif);font-size:1.05rem;direction:rtl}
 .badge{position:absolute;right:-1%;bottom:-34px;left:auto;top:auto;width:128px;height:128px;z-index:3}
@@ -110,12 +110,12 @@ footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.9rem;border-top:1px
   <p class="eyebrow rise d1">Private test builds</p>
   <h1 class="rise d2">Hebrew reading,<br><em>one passuk at a time.</em></h1>
   <p class="lead rise d3">Two calm reading apps, built for focus. Try them here in your browser or on your phone, and tell us what you think.</p>
-  <div class="cta rise d3"><a class="btn primary" href="#apps">Try the apps <span class="arr">&darr;</span></a><a class="btn ghost" href="#android">Join Android testing</a></div>
+  <div class="cta rise d3"><a class="btn primary" href="#apps">Try in your browser <span class="arr">&darr;</span></a><a class="btn ghost" href="#android">Join Android testing</a></div>
   <ul class="facts rise d4"><li>No ads</li><li>Works offline</li><li>Your place is saved</li></ul>
  </div>
  <div class="stage rise d2" aria-hidden="true">
-  <div class="phone p1"><img class="dk" src="landing/leiner.jpg" alt="" width="780" height="1600"><img class="lt" src="landing/leiner-light.jpg" alt="" aria-hidden="true" loading="lazy" width="780" height="1600"></div>
-  <div class="phone p2"><img class="dk" src="landing/tehillim.jpg" alt="" width="780" height="1600"><img class="lt" src="landing/tehillim-light.jpg" alt="" aria-hidden="true" loading="lazy" width="780" height="1600"></div>
+  <div class="phone p1"><img class="dk" src="landing/tehillim.jpg" alt="" width="780" height="1600"><img class="lt" src="landing/tehillim-light.jpg" alt="" aria-hidden="true" loading="lazy" width="780" height="1600"></div>
+  <div class="phone p2"><img class="dk" src="landing/leiner.jpg" alt="" width="780" height="1600"><img class="lt" src="landing/leiner-light.jpg" alt="" aria-hidden="true" loading="lazy" width="780" height="1600"></div>
   <div class="badge"><svg viewBox="0 0 140 140"><defs><path id="circ" d="M70,70 m-53,0 a53,53 0 1,1 106,0 a53,53 0 1,1 -106,0"/></defs><text><textPath href="#circ" textLength="326" lengthAdjust="spacing">TEST BUILDS &bull; TEST BUILDS &bull; </textPath></text></svg><a href="#apps" tabindex="-1">&darr;</a></div>
  </div>
 </section>
@@ -125,14 +125,6 @@ footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.9rem;border-top:1px
  <h2>Choose an app to try</h2>
  <p class="sub">Each one opens right here, with everything unlocked. Your place and settings are saved on your device.</p>
  <div class="cards">
-  <article class="card leiner">
-   <p class="tag">Torah reading practice</p>
-   <h3>Leiner Trainer</h3>
-   <p>Practise the weekly parsha, one passuk at a time.</p>
-   <ul><li>Taamim and nikud on or off</li><li>Ketiv and kri marked</li><li>Record yourself and listen back</li></ul>
-   <a class="btn primary" href="leiner-trainer/">Open Leiner Trainer <span class="arr">&rarr;</span></a>
-   <div class="peek"><img class="dk" src="landing/leiner.jpg" alt="Leiner Trainer on a phone" loading="lazy" width="780" height="1600"><img class="lt" src="landing/leiner-light.jpg" alt="" aria-hidden="true" loading="lazy" width="780" height="1600"></div>
-  </article>
   <article class="card tehillim">
    <p class="tag">Complete the Tehillim</p>
    <h3>Simple Tehillim</h3>
@@ -140,6 +132,14 @@ footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.9rem;border-top:1px
    <ul><li>Mark each perek as you finish it</li><li>Weekly and monthly sets</li><li>Never lose your place</li></ul>
    <a class="btn primary" href="minimalist-tehillim/">Open Simple Tehillim <span class="arr">&rarr;</span></a>
    <div class="peek"><img class="dk" src="landing/tehillim.jpg" alt="Simple Tehillim on a phone" loading="lazy" width="780" height="1600"><img class="lt" src="landing/tehillim-light.jpg" alt="" aria-hidden="true" loading="lazy" width="780" height="1600"></div>
+  </article>
+  <article class="card leiner">
+   <p class="tag">Torah reading practice</p>
+   <h3>Leiner Trainer</h3>
+   <p>Practise the weekly parsha, one passuk at a time.</p>
+   <ul><li>Taamim and nikud on or off</li><li>Ketiv and kri marked</li><li>Record yourself and listen back</li></ul>
+   <a class="btn primary" href="leiner-trainer/">Open Leiner Trainer <span class="arr">&rarr;</span></a>
+   <div class="peek"><img class="dk" src="landing/leiner.jpg" alt="Leiner Trainer on a phone" loading="lazy" width="780" height="1600"><img class="lt" src="landing/leiner-light.jpg" alt="" aria-hidden="true" loading="lazy" width="780" height="1600"></div>
   </article>
  </div>
  <p class="hint"><b>On your phone:</b> open an app, then use your browser's menu and choose <b>Add to Home screen</b>. Inside each app, the round <b>Feedback</b> button is the quickest way to tell us what you think.</p>
