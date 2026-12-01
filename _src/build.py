@@ -297,8 +297,9 @@ def not_found():
 
 def extras():
     def entry(loc, path, pr, lm):
-        alts = f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}{path}"/><xhtml:link rel="alternate" hreflang="he" href="{BASE}/he{path}"/><xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{path}"/>'
-        return f'<url><loc>{loc}</loc>{alts}<lastmod>{lm}</lastmod><priority>{pr}</priority></url>\n'
+        # order follows the sitemap standard: loc, lastmod, priority, then the language alternates; one item per line so it is readable
+        alts = ''.join('    <xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>\n' % (h, BASE, pp) for h, pp in (('en', path), ('he', '/he' + path), ('x-default', path)))
+        return '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <priority>%s</priority>\n%s  </url>\n' % (loc, lm, pr, alts)
     urls = ''.join(entry(BASE + p, p, pr, lm) + entry(BASE + '/he' + p, p, pr, lm) for p, pr, lm in PATHS)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n')
     for lang in ('en', 'he'):                    # Atom feeds of the guides, one per language
