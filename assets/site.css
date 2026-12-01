@@ -95,7 +95,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
 .band h2{font-size:1.7rem;margin-bottom:.6rem}.band p{color:var(--muted);max-width:620px;margin:0 auto 1.4rem}
 
 /* article / prose */
-.prose{padding:1rem 0 3rem}
+.prose{padding-block:1rem 3rem}      /* vertical only: .narrow supplies the side padding */
 .prose h2{font-size:1.6rem;margin:2.2rem 0 .7rem;letter-spacing:-.3px}
 .prose h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
 .prose p,.prose li{font-size:1.06rem}
@@ -115,6 +115,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
 .faq details p{color:var(--muted);padding:0 0 1rem}
 /* form */
 .contact-form{max-width:620px;margin:0 auto}
+.narrow .contact-form{max-width:none}      /* on the contact page the form fills the same column as the heading */
 .form-group{margin-bottom:1rem}
 .form-group label{display:block;margin-bottom:.4rem;font-weight:500}
 .form-group input,.form-group textarea{width:100%;padding:.9rem 1rem;border-radius:12px;border:2px solid var(--border);background:var(--card);color:inherit;font:inherit}

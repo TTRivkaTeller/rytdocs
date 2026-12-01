@@ -225,7 +225,7 @@ def build_lang(lang):
         rel = cards(lang, [SERV[r] for r in s['related']], '/services/')
         svc = {'@context': 'https://schema.org', '@type': 'Service', 'name': s['title'], 'description': s['desc'], 'url': BASE + u(lang, f'/services/{s["slug"]}/'), 'serviceType': s['kw'], 'inLanguage': lang,
                'provider': {'@type': 'ProfessionalService', 'name': 'rytdocs', 'url': BASE + '/'}, 'areaServed': 'Worldwide'}
-        body = f'''<div class="container page-hero">{crh}<h1>{esc(s['h1'])}</h1><p class="lead">{esc(s['lead'])}</p><a class="btn" href="{u(lang, '/contact/')}">{t['cta_discuss']}</a></div>
+        body = f'''<div class="narrow page-hero">{crh}<h1>{esc(s['h1'])}</h1><p class="lead">{esc(s['lead'])}</p><a class="btn" href="{u(lang, '/contact/')}">{t['cta_discuss']}</a></div>
 <section class="block"><div class="container narrow"><h2 class="title">{t['included']}</h2>{checks(s['includes'])}<h2 class="title" style="margin-top:2rem">{t['who_for']}</h2><p>{esc(s['who'])}</p></div></section>
 <section class="block alt"><div class="container"><h2 class="title centered">{t['how_works']}</h2>{steps(t['steps'])}</div></section>
 <section class="block"><div class="container narrow"><h2 class="title">{t['questions']}</h2>{fh}</div></section>
@@ -243,7 +243,7 @@ def build_lang(lang):
         fh, fld = faq_html(a['faq'], lang)
         secs = ''.join(f'<h2 class="title" style="margin-top:1.6rem">{esc(h)}</h2>{checks(items)}' for h, items in a['sections'])
         rel = cards(lang, [SERV[r] for r in a['related']], '/services/')
-        body = f'''<div class="container page-hero">{crh}<h1>{esc(a['h1'])}</h1><p class="lead">{esc(a['lead'])}</p><a class="btn" href="{u(lang, '/contact/')}">{t['for_cta']}</a></div>
+        body = f'''<div class="narrow page-hero">{crh}<h1>{esc(a['h1'])}</h1><p class="lead">{esc(a['lead'])}</p><a class="btn" href="{u(lang, '/contact/')}">{t['for_cta']}</a></div>
 <section class="block"><div class="container narrow">{secs}</div></section>
 <section class="block alt"><div class="container"><h2 class="title centered">{t['fit']}</h2>{rel}</div></section>
 <section class="block"><div class="container narrow"><h2 class="title">{t['questions']}</h2>{fh}</div></section>
@@ -273,22 +273,22 @@ def build_lang(lang):
     # ---------------- about, contact, legal
     crh, crld = cr([(t['nav_about'], '/about/')])
     bul = ''.join(f'<li>{b}</li>' for b in t['about_bul'])
-    body = f'''<div class="container page-hero">{crh}<h1>{t['about_h1']}</h1><p class="lead">{t['about_lead']}</p></div>
+    body = f'''<div class="narrow page-hero">{crh}<h1>{t['about_h1']}</h1><p class="lead">{t['about_lead']}</p></div>
 <section class="block"><div class="container narrow prose"><p>{t['about_p']}</p><h2>{t['about_how']}</h2><ul>{bul}</ul>
 <h2>{t['about_tools']}</h2><p>{t['about_tools_p']}</p><h2>{t['about_where']}</h2><p>{t['about_where_p']}</p></div>
 <div class="container">{band(lang, t['about_band_h'], t['about_band_p'], t['about_band_b'])}</div></section>'''
     page(lang, '/about/', t['about_title'], t['about_desc'], body, current='about', ld=[crld, {'@context': 'https://schema.org', '@type': 'AboutPage', 'name': t['about_h1'], 'url': BASE + u(lang, '/about/'), 'inLanguage': lang}], priority='0.6', full_title=True)
 
     crh, crld = cr([(t['nav_contact'], '/contact/')])
-    body = f'''<div class="container page-hero">{crh}<h1>{t['contact_h1']}</h1><p class="lead">{t['contact_lead']}</p></div>
-<section class="block"><div class="container">{contact_form(lang)}<div style="max-width:900px;margin:2.4rem auto 0">{steps(t['contact_steps'])}</div></div></section>'''
+    body = f'''<div class="narrow page-hero">{crh}<h1>{t['contact_h1']}</h1><p class="lead">{t['contact_lead']}</p></div>
+<section class="block"><div class="narrow">{contact_form(lang)}<div style="margin:2.4rem 0 0">{steps(t['contact_steps'])}</div></div></section>'''
     page(lang, '/contact/', t['contact_title'], t['contact_desc'], body, current='contact', ld=[crld, {'@context': 'https://schema.org', '@type': 'ContactPage', 'name': t['contact_h1'], 'url': BASE + u(lang, '/contact/'), 'inLanguage': lang}], priority='0.6')
 
     crh, crld = cr([(t['f_privacy'], '/privacy/')])
-    body = f'''<div class="container page-hero">{crh}<h1>{t['priv_h1']}</h1><p class="lead">{t['updated']}</p></div><div class="narrow prose">{t['priv_body'].format(contact=u(lang, '/contact/'))}</div>'''
+    body = f'''<div class="narrow page-hero">{crh}<h1>{t['priv_h1']}</h1><p class="lead">{t['updated']}</p></div><div class="narrow prose">{t['priv_body'].format(contact=u(lang, '/contact/'))}</div>'''
     page(lang, '/privacy/', t['priv_title'], t['priv_desc'], body, ld=[crld], priority='0.3')
     crh, crld = cr([(t['f_terms'], '/terms/')])
-    body = f'''<div class="container page-hero">{crh}<h1>{t['terms_h1']}</h1><p class="lead">{t['updated']}</p></div><div class="narrow prose">{t['terms_body'].format(contact=u(lang, '/contact/'))}</div>'''
+    body = f'''<div class="narrow page-hero">{crh}<h1>{t['terms_h1']}</h1><p class="lead">{t['updated']}</p></div><div class="narrow prose">{t['terms_body'].format(contact=u(lang, '/contact/'))}</div>'''
     page(lang, '/terms/', t['terms_title'], t['terms_desc'], body, ld=[crld], priority='0.3')
 
 
