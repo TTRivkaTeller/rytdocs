@@ -1,0 +1,44 @@
+/* rytdocs site script: theme toggle, mobile menu, smooth anchors, contact form. No cookies, no tracking. */
+(function () {
+  var body = document.body;
+  var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+  var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  var toggle = document.getElementById('themeToggle');
+  function apply(on) { body.classList.toggle('dark', on); if (toggle) toggle.checked = on; }
+  apply(dark);
+  if (toggle) toggle.addEventListener('change', function () { apply(toggle.checked); try { localStorage.setItem('theme', toggle.checked ? 'dark' : 'light'); } catch (e) {} });
+
+  var btn = document.getElementById('menuBtn'), nav = document.getElementById('mainNav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () { var open = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(open)); });
+    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
+  }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var t = document.querySelector(a.getAttribute('href')); if (!t) return;
+      e.preventDefault(); t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+      if (history.pushState) history.pushState(null, '', a.getAttribute('href'));
+    });
+  });
+
+  // Contact form: validates, sends in the background (Formspree), shows a message; falls back to a normal submit if scripting fails.
+  document.querySelectorAll('form.contact-form').forEach(function (form) {
+    var status = form.querySelector('.form-status');
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch) return;
+      e.preventDefault();
+      var email = form.querySelector('[name=email]'), msg = form.querySelector('[name=message]');
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (form.querySelector('[name=_gotcha]').value) return;                       // spam trap: a real person never fills this in
+      var send = form.querySelector('button[type=submit]'); send.disabled = true; var label = send.textContent; send.textContent = form.dataset.sending || 'Sending…';
+      fetch(form.action, {method: 'POST', body: new FormData(form), headers: {'Accept': 'application/json'}}).then(function (r) {
+        if (!r.ok) throw new Error('bad status');
+        form.reset(); status.className = 'form-status ok'; status.textContent = form.dataset.ok || 'Thank you! Your message is on its way.';
+      }).catch(function () {
+        status.className = 'form-status err'; status.textContent = form.dataset.err || 'Sorry, that did not send. Please try again in a moment.';
+      }).then(function () { send.disabled = false; send.textContent = label; });
+    });
+  });
+})();
