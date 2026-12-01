@@ -13,6 +13,13 @@ TODAY = '2026-12-01'
 FORM = 'https://formspree.io/f/xeovjypz'          # the contact form endpoint that was already on the site
 OG = BASE + '/og-image.png'
 esc = html.escape
+import hashlib
+def _ver():
+    h = hashlib.md5()
+    for f in (os.path.join(ROOT, 'assets', 'site.css'), os.path.join(ROOT, 'assets', 'site.js'), os.path.join(H, 'analytics.template.js'), os.path.join(H, 'analytics-url.txt')):
+        if os.path.exists(f): h.update(open(f, 'rb').read())
+    return h.hexdigest()[:8]
+VER = _ver()      # changes whenever the stylesheet or scripts change
 C = {'en': dict(S=CPE.SERVICES, A=CPE.AUDIENCES, P=CBE.POSTS), 'he': dict(S=CPH.SERVICES, A=CPH.AUDIENCES, P=CBH.POSTS)}
 PATHS = []                                          # (neutral path, priority, lastmod) for the sitemap; every page exists in both languages
 
@@ -99,7 +106,7 @@ def page(lang, path, title, desc, body, current='', ld=None, noindex=False, og_t
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="alternate" type="application/atom+xml" title="rytdocs" href="{t['pfx']}/feed.xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={VER}">
 <script>try{{if((localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')document.documentElement.className='pre-dark'}}catch(e){{}}</script>
 <style>html.pre-dark body{{background:#0f172a;color:#e2e8f0}}</style>
 {ldt}
@@ -110,8 +117,8 @@ def page(lang, path, title, desc, body, current='', ld=None, noindex=False, og_t
 {body}
 </main>
 {footer(lang)}
-<script src="/assets/site.js" defer></script>
-<script src="/assets/analytics.js" defer></script>
+<script src="/assets/site.js?v={VER}" defer></script>
+<script src="/assets/analytics.js?v={VER}" defer></script>
 </body>
 </html>
 '''
@@ -148,7 +155,7 @@ def checks(items): return '<ul class="checks">' + ''.join(f'<li>{esc(i)}</li>' f
 
 def cards(lang, items, base):
     t = T[lang]
-    return '<div class="grid">' + ''.join(f'<a class="card" href="{u(lang, base + i["slug"] + "/")}"><h3>{esc(i["short"])}</h3><p>{esc(i["card"])}</p><span class="more">{t["learn_more"]} {arr(lang)}</span></a>' for i in items) + '</div>'
+    return f'<div class="grid{" four" if len(items) == 4 else ""}">' + ''.join(f'<a class="card" href="{u(lang, base + i["slug"] + "/")}"><h3>{esc(i["short"])}</h3><p>{esc(i["card"])}</p><span class="more">{t["learn_more"]} {arr(lang)}</span></a>' for i in items) + '</div>'
 
 
 def steps(lst): return '<ol class="steps">' + ''.join(f'<li><strong>{a}</strong><span>{b}</span></li>' for a, b in lst) + '</ol>'
