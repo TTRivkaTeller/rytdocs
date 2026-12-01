@@ -287,7 +287,7 @@ def build_lang(lang):
 
 def not_found():
     e, h = T['en'], T['he']
-    body = f'''<div class="container page-hero" style="text-align:center;padding:5rem 0"><h1>{e['nf_h1']}</h1>
+    body = f'''<div class="container page-hero" style="text-align:center;padding-block:5rem"><h1>{e['nf_h1']}</h1>
 <p class="lead" style="margin:0 auto 1.4rem">{e['nf_p']}</p><a class="btn" href="/">{e['nf_btn']}</a>
 <p style="margin-top:1.6rem"><a href="/services/">{e['nav_services']}</a> &middot; <a href="/blog/">{e['nav_blog']}</a> &middot; <a href="/contact/">{e['nav_contact']}</a></p>
 <hr style="margin:2.4rem auto;max-width:360px;border:0;border-top:1px solid var(--border)">

@@ -49,7 +49,7 @@ body.dark .theme .knob::before{content:"\263E"}
 .hero h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:300;line-height:1.12;letter-spacing:-1.2px;max-width:900px;margin:0 auto 1.2rem}
 .hero h1 strong{font-weight:700}
 .hero .lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:760px;margin:0 auto 2.2rem}
-.page-hero{padding:3.5rem 0 2rem;text-align:start}
+.page-hero{padding-block:3.5rem 2rem;text-align:start}      /* vertical only: the side padding comes from .container / .narrow */
 .page-hero h1{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:600;line-height:1.15;letter-spacing:-.8px;margin-bottom:1rem}
 .page-hero .lead{font-size:1.2rem;color:var(--muted);max-width:760px}
 .page-hero .btn{margin-top:1.6rem}
