@@ -33,7 +33,7 @@ class P(HTMLParser):
 
 pages = {}
 for dp, dn, fn in os.walk(ROOT):
-    if any(x in dp for x in ('.git', '_src', 'assets')): continue
+    if any(x in dp for x in ('.git', '_src', 'assets', 'app-testing')): continue      # app-testing is a private, unlisted folder of test builds, not part of the marketing site
     for f in fn:
         if f.endswith('.html'):
             p = os.path.join(dp, f); rel = os.path.relpath(p, ROOT).replace('\\', '/')
