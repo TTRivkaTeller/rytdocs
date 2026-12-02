@@ -38,7 +38,7 @@
         form.reset(); document.dispatchEvent(new Event('ryt:form-sent')); status.className = 'form-status ok'; status.textContent = form.dataset.ok || 'Thank you! Your message is on its way.';
       }).catch(function () {
         status.className = 'form-status err'; status.textContent = form.dataset.err || 'Sorry, that did not send. Please try again in a moment.';
-      }).then(function () { send.disabled = false; send.textContent = label; });
+      }).then(function () { send.disabled = false; send.textContent = label; if (window.turnstile) window.turnstile.reset(); });
     });
   });
 })();

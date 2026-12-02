@@ -11,6 +11,7 @@ import content_pages as CPE, content_pages_he as CPH, content_blog as CBE, conte
 BASE = 'https://rytdocs.com'
 TODAY = '2026-12-01'
 FORM = 'https://formspree.io/f/xeovjypz'          # the contact form endpoint that was already on the site
+TURNSTILE_SITE_KEY = '0x4AAAAAAGcm2Oub48qxPNXY'                         # Cloudflare Turnstile site key (public). Empty = captcha off.
 OG = BASE + '/og-image.png'
 esc = html.escape
 import hashlib
@@ -62,7 +63,7 @@ def header(lang, current, path):
 
 def footer(lang):
     t = T[lang]; c = C[lang]
-    sv = ''.join(f'<a href="{u(lang, "/services/" + s["slug"] + "/")}">{esc(s["short"])}</a>' for s in c['S'])
+    sv = ''.join(f'<a href="{u(lang, "/services/" + s["slug"] + "/")}">{esc(s["short"])}</a>' for s in c['S'] if not s.get('tool'))
     au = ''.join(f'<a href="{u(lang, "/for/" + a["slug"] + "/")}">{esc(a["short"])}</a>' for a in c['A'])
     bl = ''.join(f'<a href="{u(lang, "/blog/" + p["slug"] + "/")}">{esc(cap(lang, p["h1"]))}</a>' for p in c['P'][:4])
     return f'''<footer class="site"><div class="container"><div class="cols">
@@ -117,6 +118,7 @@ def page(lang, path, title, desc, body, current='', ld=None, noindex=False, og_t
 {body}
 </main>
 {footer(lang)}
+{'<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' if TURNSTILE_SITE_KEY and 'cf-turnstile' in body else ''}
 <script src="/assets/site.js?v={VER}" defer></script>
 <script src="/assets/analytics.js?v={VER}" defer></script>
 </body>
@@ -139,10 +141,16 @@ def contact_form(lang):
 <div class="form-group"><label for="company">{t['form_company']} <span style="opacity:.7">{t['form_optional']}</span></label><input type="text" id="company" name="company" autocomplete="organization"></div>
 <div class="form-group"><label for="message">{t['form_message']}</label><textarea id="message" name="message" required placeholder="{esc(t['form_ph'])}"></textarea></div>
 <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+{turnstile_widget()}
 <button type="submit" class="btn">{t['form_send']}</button>
 <div class="form-status" role="status" aria-live="polite"></div>
 <p class="form-note">{t['form_note'].format(privacy=u(lang, '/privacy/'))}</p>
 </form>'''
+
+
+def turnstile_widget():
+    if not TURNSTILE_SITE_KEY: return ''
+    return f'<div class="cf-turnstile" data-sitekey="{esc(TURNSTILE_SITE_KEY)}" data-theme="auto"></div>'
 
 
 def band(lang, h=None, p=None, b=None):
@@ -203,7 +211,7 @@ def build_lang(lang):
 </div></section>
 <section class="block" id="who"><div class="container"><h2 class="title centered">{t['who_t']}</h2><p class="subtitle centered">{t['who_s']}</p>{cards(lang, c['A'], '/for/')}</div></section>
 <section class="block alt" id="process"><div class="container"><h2 class="title centered">{t['proc_t']}</h2><p class="subtitle centered">{t['proc_s']}</p>{steps(t['proc'])}</div></section>
-<section class="block" id="services"><div class="container"><h2 class="title centered">{t['svc_t']}</h2><p class="subtitle centered">{t['svc_s']}</p>{cards(lang, c['S'], '/services/')}</div></section>
+<section class="block" id="services"><div class="container"><h2 class="title centered">{t['svc_t']}</h2><p class="subtitle centered">{t['svc_s']}</p>{cards(lang, [x for x in c['S'] if not x.get('tool')], '/services/')}</div></section>
 <section class="block alt" id="teams"><div class="container narrow"><h2 class="title">{t['teams_t']}</h2><p>{t['teams_p']}</p><a class="textlink" href="{u(lang, '/for/documentation-teams/')}">{t['teams_link']}</a></div></section>
 <section class="block" id="ai"><div class="container narrow"><h2 class="title">{t['ai_t']}</h2><p>{t['ai_p']}</p>{checks(t['ai_b'])}<a class="textlink" href="{u(lang, '/services/ai-ready-documentation/')}">{t['ai_link']}</a></div></section>
 <section class="block alt" id="build"><div class="container narrow"><h2 class="title">{t['build_t']}</h2><p>{t['build_p']}</p><a class="textlink" href="{u(lang, '/services/web-and-app-development/')}">{t['build_link']}</a></div></section>
@@ -217,14 +225,14 @@ def build_lang(lang):
     # ---------------- services
     crh, crld = cr([(t['nav_services'], '/services/')])
     body = f'''<div class="container page-hero">{crh}<h1>{t['svc_idx_h1']}</h1><p class="lead">{t['svc_idx_lead']}</p></div>
-<section class="block"><div class="container">{cards(lang, c['S'], '/services/')}{band(lang)}</div></section>'''
+<section class="block"><div class="container">{cards(lang, [x for x in c['S'] if not x.get('tool')], '/services/')}{band(lang)}</div></section>'''
     page(lang, '/services/', t['svc_idx_title'], t['svc_idx_desc'], body, current='services', ld=[crld], priority='0.9')
     for s in c['S']:
         crh, crld = cr([(t['nav_services'], '/services/'), (s['short'], f'/services/{s["slug"]}/')])
         fh, fld = faq_html(s['faq'], lang)
         rel = cards(lang, [SERV[r] for r in s['related']], '/services/')
         svc = {'@context': 'https://schema.org', '@type': 'Service', 'name': s['title'], 'description': s['desc'], 'url': BASE + u(lang, f'/services/{s["slug"]}/'), 'serviceType': s['kw'], 'inLanguage': lang,
-               'provider': {'@type': 'ProfessionalService', 'name': 'rytdocs', 'url': BASE + '/'}, 'areaServed': 'Worldwide'}
+               'provider': {'@type': 'ProfessionalService', 'name': 'rytdocs', 'url': BASE + '/'}, 'areaServed': ['Israel', 'Worldwide']}
         body = f'''<div class="narrow page-hero">{crh}<h1>{esc(s['h1'])}</h1><p class="lead">{esc(s['lead'])}</p><a class="btn" href="{u(lang, '/contact/')}">{t['cta_discuss']}</a></div>
 <section class="block"><div class="container narrow"><h2 class="title">{t['included']}</h2>{checks(s['includes'])}<h2 class="title" style="margin-top:2rem">{t['who_for']}</h2><p>{esc(s['who'])}</p></div></section>
 <section class="block alt"><div class="container"><h2 class="title centered">{t['how_works']}</h2>{steps(t['steps'])}</div></section>
