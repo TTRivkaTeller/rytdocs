@@ -127,6 +127,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
 .form-status.ok{display:block;background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.4)}
 .form-status.err{display:block;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.4)}
 .contact-form .btn{width:100%;justify-content:center}
+.ts-box{margin-bottom:.6rem}
 /* footer */
 footer.site{border-top:1px solid var(--border);padding:2.6rem 0;margin-top:2rem;color:var(--muted);font-size:.95rem}
 footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.6rem;margin-bottom:1.6rem}
