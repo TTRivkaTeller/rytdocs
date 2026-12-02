@@ -779,7 +779,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
       <button class="btn" id="licBtn" data-i="enterCode"></button>
     </div>
     <p class="about" id="about"></p>
-    <p class="about build" id="buildTxt">Build 2026-12-01 19:56 UTC</p>
+    <p class="about build" id="buildTxt">Build 2026-12-02 08:50 UTC</p>
   </div>
 </section>
 
@@ -2210,6 +2210,18 @@ function bind(){
       e.preventDefault(); back();
     }
   });
+  /* mouse wheel / trackpad: a long passuk scrolls first; at its end (or when it fits) one swipe moves one passuk. Touch never fires wheel events, so phones are unaffected. */
+  var wheelAt = 0, wheelAcc = 0;
+  document.addEventListener('wheel', function(e){
+    if (e.ctrlKey || e.metaKey || openId || e.deltaY === 0) return;
+    var st = $('#stage'); if (!st || !st.contains(e.target) || $('#verse').hidden) return;
+    var down = e.deltaY > 0, room = down ? st.scrollHeight - st.clientHeight - st.scrollTop > 2 : st.scrollTop > 2;
+    if (room) { wheelAcc = 0; return; }                                  /* part of the passuk is still out of view that way: let it scroll */
+    e.preventDefault();
+    var now = Date.now(); if (now - wheelAt < 500) { wheelAt = now; return; }   /* one step per swipe: a trackpad fires many events and its momentum tail keeps the timer alive */
+    wheelAcc += e.deltaY; if (Math.abs(wheelAcc) < 20) return;
+    wheelAcc = 0; wheelAt = now; if (down) next(); else back();
+  }, { passive: false });
   document.addEventListener('visibilitychange', updateWake);
 }
 
@@ -2267,7 +2279,7 @@ storeStart();
    no reading history, no cookies. Skipped if the browser says Do Not Track, on localhost, or after visiting any page of the site once with ?notrack. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-01 19:56 UTC';
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-02 08:50 UTC';
     if (!U || U.indexOf('__') === 0) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
@@ -2302,7 +2314,7 @@ storeStart();
    platform, browser family, installed-or-tab, language, build. Nothing else, and only when the tester presses Send. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-01 19:56 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-02 08:50 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
     if (!U || U.indexOf('__') === 0) return;
     if (!BUNDLE && /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
     var T = {
