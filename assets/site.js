@@ -6,7 +6,20 @@
   var toggle = document.getElementById('themeToggle');
   function apply(on) { document.documentElement.classList.remove('pre-dark'); body.classList.toggle('dark', on); if (toggle) toggle.checked = on; }      // pre-dark only avoids a white flash while loading; once the page controls the theme it must go, or it overrides the switch
   apply(dark);
-  if (toggle) toggle.addEventListener('change', function () { apply(toggle.checked); try { localStorage.setItem('theme', toggle.checked ? 'dark' : 'light'); } catch (e) {} });
+  // Captcha: Turnstile is rendered by script so its theme follows the site's own light/dark switch, not the device setting.
+  function renderTurnstile() {
+    if (!window.turnstile) return;
+    document.querySelectorAll('.ts-box').forEach(function (el) {
+      if (el.dataset.widgetId) window.turnstile.remove(el.dataset.widgetId);
+      el.dataset.widgetId = window.turnstile.render(el, { sitekey: el.dataset.sitekey, size: 'flexible', theme:body.classList.contains('dark') ? 'dark' : 'light' });
+    });
+  }
+  function resetTurnstile() {
+    if (!window.turnstile) return;
+    document.querySelectorAll('.ts-box').forEach(function (el) { if (el.dataset.widgetId) window.turnstile.reset(el.dataset.widgetId); });
+  }
+  renderTurnstile();
+  if (toggle) toggle.addEventListener('change', function () { apply(toggle.checked); try { localStorage.setItem('theme', toggle.checked ? 'dark' : 'light'); } catch (e) {} renderTurnstile(); });
 
   var btn = document.getElementById('menuBtn'), nav = document.getElementById('mainNav');
   if (btn && nav) {
@@ -38,7 +51,7 @@
         form.reset(); document.dispatchEvent(new Event('ryt:form-sent')); status.className = 'form-status ok'; status.textContent = form.dataset.ok || 'Thank you! Your message is on its way.';
       }).catch(function () {
         status.className = 'form-status err'; status.textContent = form.dataset.err || 'Sorry, that did not send. Please try again in a moment.';
-      }).then(function () { send.disabled = false; send.textContent = label; if (window.turnstile) window.turnstile.reset(); });
+      }).then(function () { send.disabled = false; send.textContent = label; resetTurnstile(); });
     });
   });
 })();
