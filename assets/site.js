@@ -73,4 +73,31 @@
       }).then(function () { send.disabled = false; send.textContent = label; resetTurnstile(); });
     });
   });
+  // Analytics: Google Tag Manager loads only after the visitor accepts. Refusing (or doing nothing) sets no Google cookies.
+  var GTM_ID = 'GTM-N7H2JQHM';
+  var gtmLoaded = false;
+  function loadGTM() {
+    if (gtmLoaded) return; gtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(s);
+  }
+  var cookieBanner = document.getElementById('cookieBanner');
+  var choice = null; try { choice = localStorage.getItem('cookies'); } catch (e) {}
+  if (choice === 'yes') { loadGTM(); }
+  else if (choice !== 'no' && cookieBanner) { cookieBanner.hidden = false; }
+  if (cookieBanner) {
+    cookieBanner.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-cookie]'); if (!b) return;
+      var yes = b.dataset.cookie === 'yes';
+      try { localStorage.setItem('cookies', yes ? 'yes' : 'no'); } catch (err) {}
+      cookieBanner.hidden = true;
+      if (yes) loadGTM();
+    });
+  }
 })();

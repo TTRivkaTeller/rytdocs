@@ -122,6 +122,7 @@ def page(lang, path, title, desc, body, current='', ld=None, noindex=False, og_t
 {footer(lang)}
 <script src="/assets/site.js?v={VER}" defer></script>
 <script src="/assets/analytics.js?v={VER}" defer></script>
+{cookie_banner(lang)}
 </body>
 </html>
 '''
@@ -148,6 +149,13 @@ def contact_form(lang):
 <p class="form-note">{t['form_note'].format(privacy=u(lang, '/privacy/'))}</p>
 </form>'''
 
+
+def cookie_banner(lang):
+    t = T[lang]
+    return (f'<div class="cookie-banner" id="cookieBanner" hidden role="region" aria-label="{esc(t["cookie_text"])}">'
+            f'<p>{esc(t["cookie_text"])} <a href="{u(lang, "/privacy/")}">{esc(t["cookie_more"])}</a></p>'
+            f'<div class="cb-actions"><button type="button" data-cookie="no">{esc(t["cookie_reject"])}</button>'
+            f'<button type="button" class="primary" data-cookie="yes">{esc(t["cookie_accept"])}</button></div></div>')
 
 def turnstile_widget():
     if not TURNSTILE_SITE_KEY: return ''
