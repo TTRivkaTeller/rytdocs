@@ -3,22 +3,25 @@
 > rytdocs is an AI-native documentation and development practice run by Yaacov Teller. End-to-end documentation for software companies, startups and documentation teams: user guides, help centers, API docs, documentation tooling and websites, AI-ready documentation, and custom websites and apps. AI speeds up the work and human experts verify it. We work alongside documentation teams, not instead of them. Our documentation work is in English; this website is also available in Hebrew.
 
 ## Services (English)
-- [Technical Writing Services for Software Companies](https://rytdocs.com/services/technical-writing/): Clear, accurate technical writing for software products: user guides, tutorials, release notes and online help. AI-native speed, human expert review.
-- [Documentation Website & Help Center Development](https://rytdocs.com/services/documentation-websites/): Fast, searchable documentation websites and help centers, designed and built to match your brand and easy for your team to update.
+- [Technical Writing Services in Israel for Software Companies](https://rytdocs.com/services/technical-writing/): Technical writing in Israel for software products: user guides, tutorials, release notes and online help. AI-native speed, human expert review.
+- [Documentation Website & Help Center Development](https://rytdocs.com/services/documentation-websites/): Fast, searchable documentation websites and help centers, designed and built to match your brand and easy for your team to update. Built in Israel.
 - [Documentation Development & Tooling for Documentation Teams](https://rytdocs.com/services/documentation-development/): Development for documentation teams: publishing pipelines, automation, custom themes, migration scripts and AI workflows that give your writers more time.
-- [API & Developer Documentation Services](https://rytdocs.com/services/api-developer-documentation/): API reference, quickstarts, SDK guides and tutorials that developers can follow on the first try. Built from your OpenAPI spec and tested by running the code.
+- [API & Developer Documentation Services](https://rytdocs.com/services/api-developer-documentation/): API documentation in Israel: reference, quickstarts and SDK guides developers can follow on the first try, built from your OpenAPI spec and tested.
 - [User Guide & End-User Documentation Writing](https://rytdocs.com/services/user-guides-help-content/): End-user documentation that customers read: user guides, manuals, FAQs, in-app help and onboarding content for software products.
 - [Documentation Audit & Content Strategy](https://rytdocs.com/services/documentation-audit-strategy/): A clear review of your current documentation: what is missing, what is outdated, and a practical plan to fix it, in priority order.
 - [AI-Ready Documentation for Chatbots & Search](https://rytdocs.com/services/ai-ready-documentation/): Documentation structured so AI assistants, chatbots and search can use it accurately: clean structure, consistent terminology, llms.txt and knowledge-base content.
 - [Extra Capacity & Ongoing Documentation Support](https://rytdocs.com/services/ongoing-documentation-support/): Extra documentation capacity on call: ongoing support for documentation teams during busy releases, and coverage for teams with an open role or no writer yet.
-- [MadCap Flare, Document360 & ClickHelp Support](https://rytdocs.com/services/authoring-tool-support/): Expert help with documentation authoring tools: MadCap Flare, Document360, ClickHelp and more. Setup, templates, migration, troubleshooting and training.
+- [MadCap Flare, Document360 & ClickHelp Support in Israel](https://rytdocs.com/services/authoring-tool-support/): Documentation tool support in Israel: MadCap Flare, Document360, ClickHelp and more. Setup, templates, migration, troubleshooting and training.
+- [MadCap Flare Consultant & Support in Israel](https://rytdocs.com/services/madcap-flare-israel/): MadCap Flare help for teams in Israel: setup, templates, migration, troubleshooting and training. Expert, practical and available in your time zone.
+- [ClickHelp Consultant & Support in Israel](https://rytdocs.com/services/clickhelp-israel/): ClickHelp help for teams in Israel: setup, templates, migration, troubleshooting and training. Expert, practical and available in your time zone.
+- [Document360 Consultant & Support in Israel](https://rytdocs.com/services/document360-israel/): Document360 help for teams in Israel: setup, templates, migration, troubleshooting and training. Expert, practical and available in your time zone.
 - [Custom Website & App Development](https://rytdocs.com/services/web-and-app-development/): Custom websites, web apps and mobile apps, designed, built and published end to end, with AI-assisted speed and human review.
 
 ## Who it is for (English)
 - [Support & Development for Documentation Teams](https://rytdocs.com/for/documentation-teams/): We work with documentation teams: extra capacity for busy releases, development and automation, AI workflows and documentation sites, always alongside your writers.
 - [Documentation for Startups With No Technical Writer](https://rytdocs.com/for/startups/): Documentation for startups that have none: a lean, practical set of user guides, help content and API docs, built fast and designed to grow with your product.
 - [Documentation Support for Teams Short on Writers](https://rytdocs.com/for/teams-short-on-writers/): Short on writers? An open role, a writer on leave or a team stretched across releases: we cover the gap and keep your documentation accurate and up to date.
-- [Technical Writing for Israeli Tech Companies](https://rytdocs.com/for/israeli-tech-companies/): Technical writing and documentation development for Israeli high-tech companies: English documentation for global customers, delivered by a local team.
+- [Technical Writer in Israel for Israeli Tech Companies](https://rytdocs.com/for/israeli-tech-companies/): A technical writing and documentation team in Israel for Israeli high-tech companies: English documentation for global customers, written close to your team.
 
 ## Articles (English)
 - [What Does a Technical Writer Do? A Guide for Software Companies](https://rytdocs.com/blog/what-does-a-technical-writer-do/): What technical writers do for software companies: user guides, API docs, release notes and more, how they work with developers, and when your team needs one.
@@ -32,7 +35,7 @@
 - [Documentation Automation for Technical Writers: Seven Checks and Workflows Worth Building](https://rytdocs.com/blog/automation-for-documentation-teams/): Seven practical automations for technical writers on software teams: link checks, style rules, publishing pipelines, release-note helpers and AI drafts.
 
 ## Services (Hebrew (עברית))
-- [שירותי כתיבה טכנית לחברות תוכנה](https://rytdocs.com/he/services/technical-writing/): כתיבה טכנית ברורה ומדויקת למוצרי תוכנה: מדריכי משתמש, מדריכים מעשיים, Release Notes ועזרה מקוונת. מהירות של AI ובדיקה של מומחה אנושי.
+- [שירותי כתיבה טכנית בישראל לחברות תוכנה](https://rytdocs.com/he/services/technical-writing/): כתיבה טכנית ברורה ומדויקת למוצרי תוכנה: מדריכי משתמש, מדריכים מעשיים, Release Notes ועזרה מקוונת. מהירות של AI ובדיקה של מומחה אנושי.
 - [פיתוח אתר תיעוד ו-Help Center](https://rytdocs.com/he/services/documentation-websites/): אתרי תיעוד ו-Help Centers מהירים וניתנים לחיפוש, שמעוצבים ונבנים בהתאם למותג שלכם וקלים לעדכון בידי הצוות.
 - [פיתוח תיעוד וכלים לצוותי תיעוד](https://rytdocs.com/he/services/documentation-development/): פיתוח לצוותי תיעוד: תהליכי פרסום, אוטומציה, ערכות נושא מותאמות, סקריפטים להעברת תוכן, אינטגרציות ותהליכי AI שנותנים לכותבים יותר זמן.
 - [שירותי תיעוד API ותיעוד למפתחים](https://rytdocs.com/he/services/api-developer-documentation/): API Reference, התחלה מהירה, מדריכי SDK ומדריכים מעשיים שמפתחים יכולים ליישם כבר בניסיון הראשון. נבנים מהמפרט שלכם ונבדקים בהרצת הקוד.
@@ -40,14 +43,17 @@
 - [ביקורת תיעוד ואסטרטגיית תוכן](https://rytdocs.com/he/services/documentation-audit-strategy/): סקירה ברורה של התיעוד הקיים שלכם: מה חסר, מה מיושן, ותוכנית מעשית לתקן, לפי סדר עדיפויות.
 - [תיעוד מוכן ל-AI לצ'אטבוטים ולחיפוש](https://rytdocs.com/he/services/ai-ready-documentation/): תיעוד שבנוי כך שעוזרי AI, צ'אטבוטים וחיפוש יוכלו להשתמש בו בדיוק: מבנה נקי, מינוח עקבי, llms.txt ותוכן ל-Knowledge Base.
 - [משאבים נוספים ותמיכה שוטפת בתיעוד](https://rytdocs.com/he/services/ongoing-documentation-support/): משאבי תיעוד נוספים לפי הצורך: תמיכה שוטפת לצוותי תיעוד בגרסאות עמוסות, וכיסוי לצוותים עם משרה פנויה או בלי כותב עדיין.
-- [תמיכה ב-MadCap Flare, ב-Document360 וב-ClickHelp](https://rytdocs.com/he/services/authoring-tool-support/): עזרה מומחית בכלי כתיבת תיעוד: MadCap Flare, Document360, ClickHelp ועוד. הקמה, תבניות, העברה, פתרון תקלות והדרכה.
+- [תמיכה ב-MadCap Flare, ב-Document360 וב-ClickHelp בישראל](https://rytdocs.com/he/services/authoring-tool-support/): תמיכה בכלי תיעוד בישראל: MadCap Flare, Document360, ClickHelp ועוד. הקמה, תבניות, העברה, פתרון תקלות והדרכה.
+- [יועץ MadCap Flare ותמיכה בישראל](https://rytdocs.com/he/services/madcap-flare-israel/): עזרה ב-MadCap Flare לצוותים בישראל: הקמה, תבניות, העברה, פתרון תקלות והדרכה. מומחיות מעשית, באזור הזמן שלכם.
+- [יועץ ClickHelp ותמיכה בישראל](https://rytdocs.com/he/services/clickhelp-israel/): עזרה ב-ClickHelp לצוותים בישראל: הקמה, תבניות, העברה, פתרון תקלות והדרכה. מומחיות מעשית, באזור הזמן שלכם.
+- [יועץ Document360 ותמיכה בישראל](https://rytdocs.com/he/services/document360-israel/): עזרה ב-Document360 לצוותים בישראל: הקמה, תבניות, העברה, פתרון תקלות והדרכה. מומחיות מעשית, באזור הזמן שלכם.
 - [פיתוח אתרים ואפליקציות בהתאמה אישית](https://rytdocs.com/he/services/web-and-app-development/): אתרים, אפליקציות ווב ואפליקציות מובייל בהתאמה אישית, מתוכננים, נבנים ומפורסמים מקצה לקצה, במהירות של AI ובבדיקה אנושית.
 
 ## Who it is for (Hebrew (עברית))
 - [תמיכה ופיתוח לצוותי תיעוד](https://rytdocs.com/he/for/documentation-teams/): אנחנו עובדים עם צוותי תיעוד: משאבים נוספים לגרסאות עמוסות, פיתוח ואוטומציה, תהליכי AI ואתרי תיעוד, תמיד לצד הכותבים שלכם.
 - [תיעוד לסטארטאפים שאין להם כותב טכני](https://rytdocs.com/he/for/startups/): תיעוד לסטארטאפים שאין להם: חבילה רזה ומעשית של מדריכי משתמש, תוכן עזרה ותיעוד API, שנבנית מהר ונועדה לגדול עם המוצר.
 - [תמיכה בתיעוד לצוותים שחסרים להם כותבים](https://rytdocs.com/he/for/teams-short-on-writers/): חסרים כותבים? משרה פנויה, כותב בחופשה או צוות שנמתח בין גרסאות: אנחנו מכסים את הפער ושומרים על תיעוד מדויק ועדכני.
-- [כתיבה טכנית לחברות הייטק ישראליות](https://rytdocs.com/he/for/israeli-tech-companies/): כתיבה טכנית ופיתוח תיעוד לחברות הייטק ישראליות: תיעוד באנגלית ללקוחות גלובליים, מצוות מקומי.
+- [כותב טכני בישראל לחברות הייטק ישראליות](https://rytdocs.com/he/for/israeli-tech-companies/): צוות כתיבה טכנית ותיעוד בישראל לחברות הייטק ישראליות: תיעוד באנגלית ללקוחות גלובליים, שנכתב קרוב לצוות שלכם.
 
 ## Articles (Hebrew (עברית))
 - [מה עושה כותב טכני? מדריך לחברות תוכנה](https://rytdocs.com/he/blog/what-does-a-technical-writer-do/): מה כותבים טכניים עושים בחברות תוכנה: מדריכי משתמש, תיעוד API, Release Notes ועוד, איך הם עובדים עם מפתחים, ומתי הצוות שלכם צריך כזה.

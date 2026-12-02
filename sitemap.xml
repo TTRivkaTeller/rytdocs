@@ -177,6 +177,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/services/authoring-tool-support/"/>
   </url>
   <url>
+    <loc>https://rytdocs.com/services/madcap-flare-israel/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/services/madcap-flare-israel/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/services/madcap-flare-israel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/services/madcap-flare-israel/"/>
+  </url>
+  <url>
+    <loc>https://rytdocs.com/he/services/madcap-flare-israel/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/services/madcap-flare-israel/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/services/madcap-flare-israel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/services/madcap-flare-israel/"/>
+  </url>
+  <url>
+    <loc>https://rytdocs.com/services/clickhelp-israel/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/services/clickhelp-israel/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/services/clickhelp-israel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/services/clickhelp-israel/"/>
+  </url>
+  <url>
+    <loc>https://rytdocs.com/he/services/clickhelp-israel/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/services/clickhelp-israel/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/services/clickhelp-israel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/services/clickhelp-israel/"/>
+  </url>
+  <url>
+    <loc>https://rytdocs.com/services/document360-israel/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/services/document360-israel/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/services/document360-israel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/services/document360-israel/"/>
+  </url>
+  <url>
+    <loc>https://rytdocs.com/he/services/document360-israel/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/services/document360-israel/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/services/document360-israel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/services/document360-israel/"/>
+  </url>
+  <url>
     <loc>https://rytdocs.com/services/web-and-app-development/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
