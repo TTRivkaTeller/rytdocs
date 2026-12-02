@@ -11,7 +11,9 @@
     if (!window.turnstile) return;
     document.querySelectorAll('.ts-box').forEach(function (el) {
       if (el.dataset.widgetId) window.turnstile.remove(el.dataset.widgetId);
-      el.dataset.widgetId = window.turnstile.render(el, { sitekey: el.dataset.sitekey, size: 'flexible', theme:body.classList.contains('dark') ? 'dark' : 'light' });
+      // Fixed sizes instead of 'flexible': the flexible widget sized itself from the column and clipped on the right, on phones and on desktop web.
+      var size = el.clientWidth >= 300 ? 'normal' : 'compact';
+      el.dataset.widgetId = window.turnstile.render(el, { sitekey: el.dataset.sitekey, size: size, theme:body.classList.contains('dark') ? 'dark' : 'light' });
     });
   }
   function resetTurnstile() {
