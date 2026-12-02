@@ -11,7 +11,7 @@
     if (!window.turnstile) return;
     document.querySelectorAll('.ts-box').forEach(function (el) {
       if (el.dataset.widgetId) window.turnstile.remove(el.dataset.widgetId);
-      el.dataset.widgetId = window.turnstile.render(el, { sitekey: el.dataset.sitekey, theme: body.classList.contains('dark') ? 'dark' : 'light' });
+      el.dataset.widgetId = window.turnstile.render(el, { sitekey: el.dataset.sitekey, size: 'flexible', theme:body.classList.contains('dark') ? 'dark' : 'light' });
     });
   }
   function resetTurnstile() {
