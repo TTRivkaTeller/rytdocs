@@ -118,7 +118,7 @@ def page(lang, path, title, desc, body, current='', ld=None, noindex=False, og_t
 {body}
 </main>
 {footer(lang)}
-{'<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' if TURNSTILE_SITE_KEY and 'cf-turnstile' in body else ''}
+{'<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>' if TURNSTILE_SITE_KEY and 'ts-box' in body else ''}
 <script src="/assets/site.js?v={VER}" defer></script>
 <script src="/assets/analytics.js?v={VER}" defer></script>
 </body>
@@ -150,7 +150,7 @@ def contact_form(lang):
 
 def turnstile_widget():
     if not TURNSTILE_SITE_KEY: return ''
-    return f'<div class="cf-turnstile" data-sitekey="{esc(TURNSTILE_SITE_KEY)}" data-theme="auto"></div>'
+    return f'<div class="ts-box" data-sitekey="{esc(TURNSTILE_SITE_KEY)}"></div>'
 
 
 def band(lang, h=None, p=None, b=None):
