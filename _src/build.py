@@ -67,9 +67,9 @@ def footer(lang):
     au = ''.join(f'<a href="{u(lang, "/for/" + a["slug"] + "/")}">{esc(a["short"])}</a>' for a in c['A'])
     bl = ''.join(f'<a href="{u(lang, "/blog/" + p["slug"] + "/")}">{esc(cap(lang, p["h1"]))}</a>' for p in c['P'][:4])
     return f'''<footer class="site"><div class="container"><div class="cols">
-<div><h4>{t['f_services']}</h4>{sv}</div>
-<div><h4>{t['f_who']}</h4>{au}<h4 style="margin-top:1rem">{t['f_company']}</h4><a href="{u(lang, '/about/')}">{t['f_about']}</a><a href="{u(lang, '/contact/')}">{t['f_contact']}</a><a href="{u(lang, '/blog/')}">{t['f_blog']}</a></div>
-<div><h4>{t['f_latest']}</h4>{bl}</div>
+<div><h3>{t['f_services']}</h3>{sv}</div>
+<div><h3>{t['f_who']}</h3>{au}<h3 style="margin-top:1rem">{t['f_company']}</h3><a href="{u(lang, '/about/')}">{t['f_about']}</a><a href="{u(lang, '/contact/')}">{t['f_contact']}</a><a href="{u(lang, '/blog/')}">{t['f_blog']}</a></div>
+<div><h3>{t['f_latest']}</h3>{bl}</div>
 </div><div class="legal">&copy; 2026 rytdocs &middot; <a style="display:inline" href="{u(lang, '/privacy/')}">{t['f_privacy']}</a> &middot; <a style="display:inline" href="{u(lang, '/terms/')}">{t['f_terms']}</a></div></div></footer>'''
 
 
@@ -78,6 +78,8 @@ def page(lang, path, title, desc, body, current='', ld=None, noindex=False, og_t
     ttl = title if full_title else f'{title} | rytdocs'
     url = BASE + u(lang, path)
     robots = 'noindex, follow' if noindex else 'index, follow, max-image-preview:large'
+    # Homepage: stylesheet inlined so nothing blocks the first paint (PageSpeed flagged it). Other pages keep the cached file.
+    css_tag = ('<style>' + open(os.path.join(ROOT, 'assets', 'site.css'), encoding='utf-8').read() + '</style>') if path == '/' else f'<link rel="stylesheet" href="/assets/site.css?v={VER}">'
     alt = ''
     if alternates:
         alt = f'<link rel="alternate" hreflang="en" href="{BASE}{path}">\n<link rel="alternate" hreflang="he" href="{BASE}/he{path}">\n<link rel="alternate" hreflang="x-default" href="{BASE}{path}">\n'
@@ -107,7 +109,7 @@ def page(lang, path, title, desc, body, current='', ld=None, noindex=False, og_t
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="alternate" type="application/atom+xml" title="rytdocs" href="{t['pfx']}/feed.xml">
-<link rel="stylesheet" href="/assets/site.css?v={VER}">
+{css_tag}
 <script>try{{if((localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')document.documentElement.className='pre-dark'}}catch(e){{}}</script>
 <style>html.pre-dark body{{background:#0f172a;color:#e2e8f0}}</style>
 {ldt}
@@ -118,7 +120,6 @@ def page(lang, path, title, desc, body, current='', ld=None, noindex=False, og_t
 {body}
 </main>
 {footer(lang)}
-{'<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>' if TURNSTILE_SITE_KEY and 'ts-box' in body else ''}
 <script src="/assets/site.js?v={VER}" defer></script>
 <script src="/assets/analytics.js?v={VER}" defer></script>
 </body>

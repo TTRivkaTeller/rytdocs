@@ -18,7 +18,24 @@
     if (!window.turnstile) return;
     document.querySelectorAll('.ts-box').forEach(function (el) { if (el.dataset.widgetId) window.turnstile.reset(el.dataset.widgetId); });
   }
-  renderTurnstile();
+  // The captcha script is fetched only when the form is near the screen or a field is clicked, so pages load faster on phones.
+  function loadTurnstile() {
+    if (window.turnstile || loadTurnstile.started) return;
+    loadTurnstile.started = true;
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true; s.onload = renderTurnstile;
+    document.head.appendChild(s);
+  }
+  if (document.querySelector('.ts-box')) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); loadTurnstile(); }
+      }, { rootMargin: '400px 0px' });
+      document.querySelectorAll('.ts-box').forEach(function (el) { io.observe(el); });
+    } else { loadTurnstile(); }
+    document.querySelectorAll('form.contact-form').forEach(function (f) { f.addEventListener('focusin', loadTurnstile); });
+  }
   if (toggle) toggle.addEventListener('change', function () { apply(toggle.checked); try { localStorage.setItem('theme', toggle.checked ? 'dark' : 'light'); } catch (e) {} renderTurnstile(); });
 
   var btn = document.getElementById('menuBtn'), nav = document.getElementById('mainNav');
