@@ -49,7 +49,7 @@ nav.main a{text-decoration:none;color:inherit;font-size:14.5px;font-weight:500;p
 nav.main a:hover{opacity:1;background:rgba(127,127,160,.14)}
 nav.main a[aria-current="page"]{opacity:1;background:rgba(127,127,160,.16)}
 nav.main .nav-cta{opacity:1;color:#fff;background:var(--grad-btn);box-shadow:0 8px 20px -8px rgba(219,39,119,.6);margin-inline-start:6px}
-nav.main .nav-cta:hover{background:var(--grad-btn);filter:brightness(1.08)}
+nav.main .nav-cta:hover,nav.main .nav-cta[aria-current="page"]{background:var(--grad-btn);filter:brightness(1.08)}
 nav.main a.lang-toggle{border:1px solid currentColor;opacity:.62;padding:6px 12px;margin-inline-start:8px;font-weight:600;font-size:14px}
 nav.main a.lang-toggle:hover{opacity:1}
 .menu-btn{display:none;background:none;border:1px solid currentColor;color:inherit;border-radius:999px;height:40px;padding:0 16px;font:inherit;font-size:14px;cursor:pointer;opacity:.85}
@@ -281,7 +281,7 @@ body.dark .navy-sec{background:#050816!important}
 .contact-band{padding:clamp(110px,12vw,150px) 0 clamp(72px,9vw,110px)}
 .contact-band .wave.top path{fill:var(--bg)}
 .contact-band .split p{color:#aab1cc}
-.split .steps{--n:1;margin-top:30px}.split .steps ol{gap:22px}
+.split .steps{margin-top:30px}.split .steps ol{grid-template-columns:minmax(0,1fr);gap:22px}
 .split .steps .track{display:none}
 .split .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 16px;text-align:start;padding:0}
 .split .steps .num{grid-row:span 2;width:44px;height:44px;margin:0;font-size:15px}
