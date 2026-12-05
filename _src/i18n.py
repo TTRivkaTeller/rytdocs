@@ -144,3 +144,29 @@ T = {
   nf_h1='העמוד לא נמצא', nf_p='העמוד הזה לא קיים, או שהועבר. נסו אחד מאלה.', nf_btn='לדף הבית',
 ),
 }
+
+# Section headings, labels and decorative text for the 2026 redesign (eyebrow above, heading below)
+T['en'].update(
+  who_h='Documentation your customers actually use', proc_e='How we work', svc_h='Documentation, and everything around it',
+  teams_h='Alongside your writers, not instead of them', ai_h='AI for speed. People for the truth.',
+  build_e='Documentation and development', build_h='One place for the docs and the things around them',
+  blog_h='Short, useful reading', blog_s2='For teams who own documentation.', faq_h='Good to know',
+  ticks=['Written by human experts', 'Tested in your product', 'Websites and apps too'],
+  chips=['AI draft', 'Human-checked', 'Fast, searchable site'],
+  team_vis=[('Your writers', 'Own the content'), ('rytdocs', 'Capacity, tooling, AI'), ('Release ready', 'Your tools, your standards')],
+  pipe=[('AI drafts and restructures', 'Fast, consistent first versions'), ('People test every step', 'Run in your product, so it is true'), ('Published and handed over', 'Clear notes, no dependence on us')],
+  build_vis=['Docs site', 'Website', 'App'],
+  f_tag='AI-native documentation and development. Written by people, tested in your product.',
+)
+T['he'].update(
+  who_h='תיעוד שהלקוחות שלכם באמת משתמשים בו', proc_e='איך אנחנו עובדים', svc_h='תיעוד, וכל מה שמסביב',
+  teams_h='לצד הכותבים שלכם, לא במקומם', ai_h='AI בשביל המהירות. אנשים בשביל הדיוק.',
+  build_e='תיעוד ופיתוח', build_h='מקום אחד לתיעוד ולכל מה שסביבו',
+  blog_h='קריאה קצרה ושימושית', blog_s2='לצוותים שאחראים על תיעוד.', faq_h='טוב לדעת',
+  ticks=['נכתב בידי מומחים', 'נבדק במוצר שלכם', 'גם אתרים ואפליקציות'],
+  chips=['טיוטת AI', 'נבדק בידי אדם', 'אתר מהיר עם חיפוש'],
+  team_vis=[('הכותבים שלכם', 'אחראים על התוכן'), ('rytdocs', 'משאבים, כלים, AI'), ('מוכן לגרסה', 'הכלים והסטנדרטים שלכם')],
+  pipe=[('AI מנסח ומארגן', 'גרסאות ראשונות מהירות ועקביות'), ('אנשים בודקים כל שלב', 'מורץ במוצר שלכם, כדי שיהיה נכון'), ('מתפרסם ונמסר', 'הערות ברורות, בלי תלות בנו')],
+  build_vis=['אתר תיעוד', 'אתר', 'אפליקציה'],
+  f_tag='תיעוד ופיתוח מבוססי AI. נכתב בידי אנשים, נבדק במוצר שלכם.',
+)

@@ -1,4 +1,4 @@
-/* rytdocs site script: theme toggle, mobile menu, smooth anchors, contact form. No cookies, no tracking. */
+/* rytdocs site script: theme toggle, mobile menu, smooth anchors, scroll effects, contact form, cookie choice. No tracking until the visitor accepts. */
 (function () {
   var body = document.body;
   var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
@@ -13,7 +13,7 @@
       if (el.dataset.widgetId) window.turnstile.remove(el.dataset.widgetId);
       // Fixed sizes instead of 'flexible': the flexible widget sized itself from the column and clipped on the right, on phones and on desktop web.
       var size = el.clientWidth >= 300 ? 'normal' : 'compact';
-      el.dataset.widgetId = window.turnstile.render(el, { sitekey: el.dataset.sitekey, size: size, theme:body.classList.contains('dark') ? 'dark' : 'light' });
+      el.dataset.widgetId = window.turnstile.render(el, { sitekey: el.dataset.sitekey, size: size, theme: 'dark' });
     });
   }
   function resetTurnstile() {
@@ -100,4 +100,38 @@
       if (yes) loadGTM();
     });
   }
+
+  // Scroll effects: the header turns frosted once you scroll, sections fade in, step tracks fill, articles show reading progress.
+  var hdr = document.getElementById('hdr'), heroEl = document.querySelector('.hero, .phero');
+  var tracks = [].slice.call(document.querySelectorAll('.steps')).filter(function (s) { var t = s.querySelector('.track'); return t && getComputedStyle(t).display !== 'none'; });
+  var bar = document.getElementById('progress'), art = document.querySelector('article .prose');
+  if ('IntersectionObserver' in window && !reduce) {
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.classList.contains('pipeline')) e.target.classList.add('in-view'); rio.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.rv').forEach(function (el) { rio.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in', 'in-view'); });
+  }
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var vh = window.innerHeight, y = window.pageYOffset;
+    if (hdr) {
+      var solid = !heroEl || heroEl.getBoundingClientRect().bottom < 90;
+      hdr.classList.toggle('solid', solid); hdr.classList.toggle('dark', !solid && y > 10);
+    }
+    tracks.forEach(function (s) {
+      var r = s.getBoundingClientRect(), p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height + vh * 0.25)));
+      var fill = s.querySelector('.track i'), vert = window.innerWidth <= 760, lis = s.querySelectorAll('li');
+      fill.style.transform = (vert ? 'scaleY(' : 'scaleX(') + p + ')';
+      for (var i = 0; i < lis.length; i++) lis[i].classList.toggle('lit', p >= (lis.length > 1 ? i / (lis.length - 1) : 0) * 0.92);
+    });
+    if (bar && art) {
+      var a = art.getBoundingClientRect(), q = Math.min(1, Math.max(0, (vh * 0.35 - a.top) / Math.max(1, a.height - vh * 0.5)));
+      bar.style.transform = 'scaleX(' + q + ')';
+    }
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
+  window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); onScroll();
 })();

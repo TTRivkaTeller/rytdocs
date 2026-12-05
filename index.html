@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>rytdocs | Technical Writing &amp; Documentation in Israel</title>
 <meta name="description" content="Technical writing and documentation in Israel: user guides, help centers, API docs and tooling for software companies and teams. AI-native, human-checked.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -23,182 +23,420 @@
 <meta name="twitter:title" content="rytdocs | Technical Writing &amp; Documentation in Israel">
 <meta name="twitter:description" content="Technical writing and documentation in Israel: user guides, help centers, API docs and tooling for software companies and teams. AI-native, human-checked.">
 <meta name="twitter:image" content="https://rytdocs.com/og-image.png">
-<meta name="theme-color" content="#7c3aed">
+<meta name="theme-color" content="#0a0f24">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="alternate" type="application/atom+xml" title="rytdocs" href="/feed.xml">
-<style>/* rytdocs site styles. System fonts only (no web fonts, no external requests), light and dark themes, mobile first. */
+<link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* rytdocs site styles. Self-hosted fonts (no external requests), light and dark themes, left-to-right and right-to-left, mobile first.
+   Look: glossy navy hero bands with a soft grid and glows, airy sections between, joined by waves. The brand gradient (amber, pink, violet) is the accent. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Jakarta';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/jakarta.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/heebo-hebrew.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#fff;--text:#1e293b;--muted:#475569;--card:#f8fafc;--border:#e2e8f0;--link:#7c3aed;--focus:#7c3aed;
-  --grad:linear-gradient(135deg,#fbbf24 0%,#ec4899 50%,#8b5cf6 100%);            /* decorative: orbs, bars */
-  --grad-text:linear-gradient(135deg,#d97706 0%,#db2777 50%,#7c3aed 100%);        /* text: darker, so large words stay readable */
-  --grad-btn:linear-gradient(135deg,#db2777 0%,#7c3aed 100%);                     /* buttons: white text passes contrast */
-  --grad-soft:linear-gradient(135deg,rgba(251,191,36,.12),rgba(236,72,153,.1) 50%,rgba(139,92,246,.12));
-  --header-bg:rgba(255,255,255,.85);
+  --navy:#0a0f24;--navy2:#111a3d;--footer:#060a1a;
+  --bg:#f7f5fc;--bg-alt:#fff;--card:#fff;--ink:#0f172a;--text:#1e293b;--muted:#5b6478;--line:#e8e5f2;--link:#7c3aed;--accent:#7c3aed;--focus:#7c3aed;
+  --soft:#f1edfb;--hdr-solid:rgba(247,245,252,.84);--panel:#fff;
+  --shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -26px rgba(76,29,149,.35);
+  --shadow-hi:0 1px 0 rgba(255,255,255,.9) inset,0 30px 50px -26px rgba(124,58,237,.45);
+  --grad:linear-gradient(120deg,#fbbf24 0%,#ec4899 48%,#8b5cf6 100%);
+  --grad-text:linear-gradient(120deg,#fbbf24 0%,#ec4899 48%,#a78bfa 100%);
+  --grad-btn:linear-gradient(135deg,#db2777 0%,#7c3aed 100%);
+  --head:'Jakarta','Heebo','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Inter','Heebo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);color-scheme:light;
 }
-body.dark{--bg:#0f172a;--text:#e2e8f0;--muted:#b6c2d4;--card:#1e293b;--border:#334155;--link:#c4b5fd;--focus:#c4b5fd;--header-bg:rgba(15,23,42,.85)}
-html{scroll-padding-top:5.5rem}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;line-height:1.65;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background-color .3s,color .3s}
+body.dark,html.pre-dark body{
+  --bg:#070b1c;--bg-alt:#0b1128;--card:#10183a;--ink:#f3f4fb;--text:#d3d8ec;--muted:#9ea7c8;--line:rgba(255,255,255,.09);--link:#d8b4fe;--accent:#f0abfc;--focus:#d8b4fe;
+  --soft:rgba(255,255,255,.06);--hdr-solid:rgba(7,11,28,.82);--panel:#0d1430;
+  --shadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 50px -30px rgba(0,0,0,.9);
+  --shadow-hi:0 1px 0 rgba(255,255,255,.1) inset,0 30px 60px -28px rgba(139,92,246,.55);
+  color-scheme:dark;
+}
+html{scroll-padding-top:6rem;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{font-family:var(--body);font-size:16px;line-height:1.65;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
 a{color:var(--link)}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;inset-inline-start:8px;top:-140px;background:#fff;color:#000;padding:.75rem 1rem;z-index:300;border-radius:8px}.skip:focus{top:8px}      /* hidden above the page, not off to the side: a side offset makes right-to-left pages scroll sideways */
-.container{max-width:1160px;margin:0 auto;padding:0 1.5rem}
-.narrow{max-width:760px;margin:0 auto;padding:0 1.5rem}
-.gradient-text{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600}
+h1,h2,h3,h4{font-family:var(--head);color:var(--ink);letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] h4{letter-spacing:0}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;inset-inline-start:8px;top:-140px;background:#fff;color:#000;padding:.75rem 1rem;z-index:300;border-radius:10px}.skip:focus{top:8px}      /* hidden above the page, not off to the side: a side offset makes right-to-left pages scroll sideways */
+.container,.wrap{max-width:1180px;margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left,0px))}
+.narrow{max-width:780px;margin:0 auto;padding-inline:22px}
+.gradient-text{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 
-/* header */
-header.site{position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);background:var(--header-bg);border-bottom:1px solid var(--border)}
-header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
-.logo{font-size:1.7rem;font-weight:200;letter-spacing:-.5px;text-decoration:none;color:var(--text)}
-.logo .gradient-text{font-weight:600;letter-spacing:.05rem}
-nav.main{display:flex;align-items:center;gap:1.6rem}
-nav.main a{text-decoration:none;color:var(--text);font-weight:400;font-size:1rem}
-nav.main a:hover,nav.main a[aria-current="page"]{color:var(--link)}
-nav.main .nav-cta{background:var(--grad-btn);color:#fff;padding:.55rem 1.2rem;border-radius:999px;font-weight:600}
-nav.main .nav-cta:hover{color:#fff;filter:brightness(1.08)}
-.menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:.5rem .8rem;font-size:1rem;cursor:pointer}
-.theme{position:relative;width:54px;height:28px;flex:none;direction:ltr}
+/* ---------- header: see-through over the navy hero, frosted once you scroll ---------- */
+header.site{position:fixed;top:0;left:0;right:0;z-index:100;padding-top:env(safe-area-inset-top,0px);color:#fff;transition:background .4s,box-shadow .4s,color .4s}
+header.site.dark{background:rgba(10,15,36,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+header.site.solid{background:var(--hdr-solid);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.logo{font-family:'Jakarta',var(--head);font-weight:800;font-size:25px;letter-spacing:-.03em;text-decoration:none;color:inherit;flex:none}
+.logo .gradient-text{font-weight:800}
+nav.main{display:flex;align-items:center;gap:4px}
+nav.main a{text-decoration:none;color:inherit;font-size:14.5px;font-weight:500;padding:8px 13px;border-radius:999px;opacity:.86;transition:opacity .3s,background .3s}
+nav.main a:hover{opacity:1;background:rgba(127,127,160,.14)}
+nav.main a[aria-current="page"]{opacity:1;background:rgba(127,127,160,.16)}
+nav.main .nav-cta{opacity:1;color:#fff;background:var(--grad-btn);box-shadow:0 8px 20px -8px rgba(219,39,119,.6);margin-inline-start:6px}
+nav.main .nav-cta:hover{background:var(--grad-btn);filter:brightness(1.08)}
+nav.main a.lang-toggle{border:1px solid currentColor;opacity:.62;padding:6px 12px;margin-inline-start:8px;font-weight:600;font-size:14px}
+nav.main a.lang-toggle:hover{opacity:1}
+.menu-btn{display:none;background:none;border:1px solid currentColor;color:inherit;border-radius:999px;height:40px;padding:0 16px;font:inherit;font-size:14px;cursor:pointer;opacity:.85}
+/* theme switch: a small glass pill with a sun or a moon */
+.theme{position:relative;width:52px;height:28px;flex:none;direction:ltr;margin-inline-start:8px}
 .theme input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;z-index:2}
-.theme .track{position:absolute;inset:0;border-radius:99px;background:linear-gradient(135deg,#fef3c7,#fed7aa);border:1px solid rgba(251,191,36,.35);transition:background .3s}
-.theme .knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#fb923c);transition:transform .3s;display:grid;place-items:center;color:#fff;font-size:12px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.theme .track{position:absolute;inset:0;border-radius:99px;background:rgba(127,127,160,.18);border:1px solid rgba(127,127,160,.35);transition:background .3s}
+.theme .knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#fb923c);transition:transform .35s var(--ease),background .35s;display:grid;place-items:center;color:#fff;font-size:11px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .theme .knob::before{content:"\2600"}
-body.dark .theme .track{background:#334155;border-color:rgba(139,92,246,.3)}
-body.dark .theme .knob{transform:translateX(26px);background:linear-gradient(135deg,#fbbf24,#ec4899)}
+body.dark .theme .knob{transform:translateX(24px);background:linear-gradient(135deg,#ec4899,#8b5cf6)}
 body.dark .theme .knob::before{content:"\263E"}
-.theme input:focus-visible+.track{outline:3px solid var(--focus);outline-offset:3px}
+.theme input:focus-visible+.track{outline:2px solid var(--focus);outline-offset:3px}
 
-/* hero */
-.hero{position:relative;overflow:hidden;padding:5.5rem 0 5rem;text-align:center}
-.hero::before,.hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(70px);opacity:.2;pointer-events:none}
-.hero::before{background:linear-gradient(135deg,#fbbf24,#fb923c);top:-200px;left:-180px}
-.hero::after{background:linear-gradient(135deg,#ec4899,#8b5cf6);bottom:-220px;right:-160px}
-.hero .container{position:relative;z-index:1}
-.eyebrow{display:inline-block;font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
-.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:300;line-height:1.12;letter-spacing:-1.2px;max-width:900px;margin:0 auto 1.2rem}
-.hero h1 strong{font-weight:700}
-.hero .lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:760px;margin:0 auto 2.2rem}
-.page-hero{padding-block:3.5rem 2rem;text-align:start}      /* vertical only: the side padding comes from .container / .narrow */
-.page-hero h1{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:600;line-height:1.15;letter-spacing:-.8px;margin-bottom:1rem}
-.page-hero .lead{font-size:1.2rem;color:var(--muted);max-width:760px}
-.page-hero .btn{margin-top:1.6rem}
-.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:1rem}.crumbs a{color:var(--muted)}.crumbs span{margin:0 .35rem}
+/* ---------- navy bands: the home hero, page heroes, the contact band, the call-to-action card ---------- */
+.hero,.phero,.contact-band{position:relative;overflow:hidden;color:#cdd2ea;
+  background:radial-gradient(760px 520px at 12% 0%,rgba(139,92,246,.42),transparent 62%),radial-gradient(620px 520px at 92% 18%,rgba(236,72,153,.3),transparent 60%),radial-gradient(520px 420px at 70% 100%,rgba(251,191,36,.14),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%)}
+.hero::before,.phero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 70%)}
+.hero h1,.hero h2,.phero h1,.phero h2,.contact-band h2{color:#fff}
+.hero a:not(.btn),.phero a:not(.btn):not(.more),.contact-band a:not(.btn){color:#f0abfc}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(50px,7vw,110px);display:block;pointer-events:none}
+.wave path{fill:var(--bg);transition:fill .3s}
+.wave.top{top:-1px;bottom:auto;transform:scaleY(-1)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--grad);flex:none}
+[dir="rtl"] .eyebrow{letter-spacing:.02em;font-size:13px}
+.hero .eyebrow,.phero .eyebrow,.contact-band .eyebrow{color:#f0abfc}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 2.2rem;background:var(--grad-btn);color:#fff;text-decoration:none;border-radius:999px;font-weight:600;font-size:1.1rem;border:0;cursor:pointer;box-shadow:0 6px 22px rgba(124,58,237,.28);transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(124,58,237,.38);color:#fff}
-.btn::after{content:"\2192"}
+/* home hero */
+.hero{padding:calc(env(safe-area-inset-top,0px) + 128px) 0 clamp(150px,14vw,210px)}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,5vw,70px);align-items:center}
+.hero .eyebrow{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:8px 14px;border-radius:999px;backdrop-filter:blur(8px)}
+.hero h1{font-size:clamp(36px,4vw,58px);line-height:1.06;font-weight:800;margin:24px 0 22px}
+.hero h1 strong{font-weight:800;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:clamp(16px,1.3vw,18px);color:#b9bfd8;max-width:33em;margin:0 0 34px}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:34px 0 0;padding:0;list-style:none;font-size:14px;color:#aab1cc}
+.ticks li{display:flex;align-items:center;gap:8px}
+.ticks svg{width:16px;height:16px;color:#c084fc;flex:none}
+/* the docs window in the hero */
+.mock{position:relative;justify-self:center;width:min(100%,540px)}
+.win{position:relative;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 40px 90px rgba(4,6,20,.55),0 0 80px rgba(139,92,246,.25);overflow:hidden}
+.win::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 35%);pointer-events:none}
+.wbar{display:flex;align-items:center;gap:7px;height:42px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.wbar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
+.wbar span{margin-left:12px;flex:1;height:24px;border-radius:8px;background:rgba(255,255,255,.07);font-size:11.5px;color:#9aa3c4;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.wbody{display:grid;grid-template-columns:132px 1fr;min-height:330px}
+.side{padding:16px 12px;border-right:1px solid rgba(255,255,255,.08);font-size:12px;color:#9aa3c4;display:grid;align-content:start;gap:4px}
+.side b{color:#fff;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:6px 0 2px}
+.side span{padding:5px 8px;border-radius:8px}
+.side span.on{background:rgba(192,132,252,.18);color:#f5d0fe}
+.doc{padding:20px 22px;display:grid;gap:10px;align-content:start}
+.doc h4{font-size:20px;color:#fff}
+.ln{height:8px;border-radius:4px;background:rgba(255,255,255,.14);transform-origin:left;animation:grow 1.2s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0);opacity:0}}
+.code{margin-top:6px;border-radius:12px;background:rgba(5,8,22,.7);border:1px solid rgba(255,255,255,.08);padding:12px 14px;font-family:var(--mono);font-size:12px;line-height:1.7;color:#c7d2fe;white-space:pre;overflow:hidden}
+.code .k{color:#f0abfc}.code .s{color:#fcd34d}.code .c{color:#6b7398}
+.cursor{display:inline-block;width:7px;height:14px;background:#f0abfc;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.call{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.28);color:#a7f3d0;font-size:12.5px}
+.call svg{width:16px;height:16px;flex:none}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 40px rgba(4,6,20,.4);animation:float 6s ease-in-out infinite;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--grad)}
+.chip.c1{left:-26px;top:-20px}.chip.c2{right:-26px;top:186px;animation-delay:-2s}.chip.c3{left:40px;bottom:-22px;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* page hero (every page other than home) */
+.phero{padding:calc(env(safe-area-inset-top,0px) + 120px) 0 clamp(90px,10vw,140px)}
+.phero>div{position:relative}
+.phero h1{font-size:clamp(32px,4.2vw,52px);font-weight:800;line-height:1.08;margin:18px 0 18px;max-width:20em}
+.phero .lead{font-size:clamp(16px,1.4vw,19px);color:#b9bfd8;max-width:40em}
+.phero .btn{margin-top:28px}
+.phero .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 10px;font-size:14px;color:#aab1cc}
+.phero .meta span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.phero.center{text-align:center}.phero.center h1,.phero.center .lead{margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13.5px;color:#9aa3c4}
+.crumbs a{color:#c9cee6!important;text-decoration:none}.crumbs a:hover{color:#fff!important;text-decoration:underline}
+.crumbs span[aria-current]{color:#9aa3c4;max-width:46ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumbs>span:not([aria-current]){opacity:.5}
+
+/* ---------- buttons and links ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-family:var(--body);font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;color:#fff;background:var(--grad-btn);box-shadow:0 14px 34px -10px rgba(219,39,119,.6),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-2px);color:#fff;box-shadow:0 20px 40px -12px rgba(124,58,237,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn::after{content:"\2192";transition:transform .3s}
+.btn:hover::after{transform:translateX(3px)}
 .btn.plain::after{content:none}
-.textlink{display:inline-block;margin-top:1rem;font-weight:500}
+.btn.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);box-shadow:none}
+.btn.glass::after{content:none}
+.btn.glass:hover{background:rgba(255,255,255,.14)}
+.btn.line{color:var(--accent);border:1.5px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--card);box-shadow:none}
+.btn.line:hover{border-color:var(--accent)}
+.more{font-weight:600;font-size:14px;color:var(--accent);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.more span{transition:transform .3s;display:inline-block}
+.more:hover span,a.card:hover .more span,a.post:hover .more span{transform:translateX(4px)}
+.textlink{display:inline-flex;margin-top:18px}
 
-/* sections */
-section.block{padding:3.5rem 0}
-section.block.alt{background:var(--grad-soft)}
-h2.title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin-bottom:.8rem;letter-spacing:-.4px}
+/* ---------- sections ---------- */
+section.block{position:relative;padding:clamp(64px,8vw,104px) 0;background:var(--bg)}
+section.block.alt{background:var(--bg-alt)}
+.phero+section.block,.phero+article,.phero+div{padding-top:clamp(36px,5vw,64px)}
+.shead{max-width:720px;margin:0 auto clamp(36px,5vw,56px);text-align:center}
+.shead h2{font-size:clamp(30px,4.2vw,50px);line-height:1.08;margin:14px 0 14px}
+.shead p{color:var(--muted);font-size:18px}
+h2.title{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:14px}
 .subtitle{color:var(--muted);font-size:1.1rem;max-width:720px;margin-bottom:2rem}
 .centered{text-align:center}.subtitle.centered,.centered .subtitle{margin-inline:auto}
-.grid{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:1.4rem}      /* a lone last tile stays on the left, in line with the rows above */
-.grid>*{flex:0 1 calc((100% - 2.8rem)/3);min-width:0}
-.grid.four>*{flex-basis:calc((100% - 4.2rem)/4)}
-@media (max-width:1000px){.grid>*,.grid.four>*{flex-basis:calc((100% - 1.4rem)/2)}}
-@media (max-width:620px){.grid>*,.grid.four>*{flex-basis:100%}}
-.card{position:relative;overflow:hidden;padding:1.6rem;border-radius:16px;background:var(--card);border:1px solid var(--border);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
-.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow);transition:transform .5s var(--ease),box-shadow .5s,background .3s,border-color .3s}
 a.card{text-decoration:none;color:inherit}
-a.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
-.card h3{font-size:1.15rem;margin-bottom:.6rem}
-.card p{color:var(--muted);flex:1}
-.card .more{margin-top:1rem;font-weight:600;color:var(--link)}
-.card .tag{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
-.steps{counter-reset:s;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:1.2rem;list-style:none}
-.steps li{flex:0 1 calc((100% - 3.6rem)/4);min-width:0}
-@media (max-width:1000px){.steps li{flex-basis:calc((100% - 1.2rem)/2)}}
-@media (max-width:620px){.steps li{flex-basis:100%}}
-.steps li{counter-increment:s;padding:1.4rem;border-radius:16px;border:1px solid var(--border);background:var(--card)}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--grad-btn);color:#fff;font-weight:700;margin-bottom:.8rem}
-.steps strong{display:block;margin-bottom:.3rem}.steps span{color:var(--muted)}
-.checks{list-style:none;display:grid;gap:.7rem;margin:1rem 0 1.4rem}
-.checks li{padding-inline-start:1.8rem;position:relative}
-.checks li::before{content:"\2713";position:absolute;inset-inline-start:0;top:0;color:#7c3aed;font-weight:700}
-.band{margin:2rem 0 0;padding:2.6rem 1.6rem;border-radius:24px;background:var(--grad-soft);border:1px solid var(--border);text-align:center}
-.band h2{font-size:1.7rem;margin-bottom:.6rem}.band p{color:var(--muted);max-width:620px;margin:0 auto 1.4rem}
+a.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hi)}
+body.dark .card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),var(--card)}
+.card .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 10px 22px -8px rgba(219,39,119,.6);margin-bottom:18px;flex:none}
+.card .ico svg{width:22px;height:22px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px;margin:0 0 16px;flex:1}
+.card .more{margin-top:auto}
+.card .tag,.post .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+[dir="rtl"] .card .tag,[dir="rtl"] .post .tag{letter-spacing:.02em}
+.card.feature{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;background:linear-gradient(135deg,var(--navy2),var(--navy));border-color:transparent;color:#e7e9f7}
+.card.feature::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(400px 160px at 90% 0%,rgba(236,72,153,.3),transparent 70%);pointer-events:none}
+.card.feature h3{color:#fff;font-size:22px}.card.feature p{color:#aab1cc;margin:0}.card.feature .more{color:#f0abfc;margin:0;flex:none}
+.card.feature .ico{margin:0}
+.card.feature .fx{display:flex;gap:18px;align-items:center}
+/* guide cards */
+.post{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);transition:transform .5s var(--ease),box-shadow .5s}
+.post:hover{transform:translateY(-6px);box-shadow:var(--shadow-hi)}
+body.dark .post{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),var(--card)}
+.post .top{height:6px;background:var(--grad)}
+.post .pb{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.post h3{font-size:19px;line-height:1.3}
+.post p{color:var(--muted);font-size:14.5px;flex:1}
+.post .more{margin-top:6px}
+.center{text-align:center;margin-top:36px}
 
-/* article / prose */
-.prose{padding-block:1rem 3rem}      /* vertical only: .narrow supplies the side padding */
-.prose h2{font-size:1.6rem;margin:2.2rem 0 .7rem;letter-spacing:-.3px}
-.prose h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
-.prose p,.prose li{font-size:1.06rem}
-.prose p{margin-bottom:1.1rem}
-.prose ul,.prose ol{margin:0 0 1.2rem;padding-inline-start:1.4rem}.prose li{margin:.35rem 0}
-.prose .meta{color:var(--muted);font-size:.95rem;margin-bottom:1.6rem}
-.prose table{width:100%;border-collapse:collapse;margin:1rem 0 1.6rem;font-size:1rem}
-.prose th,.prose td{border:1px solid var(--border);padding:.6rem .8rem;text-align:start;vertical-align:top}
-.prose th{background:var(--card)}
-.callout{border-inline-start:4px solid #8b5cf6;background:var(--card);padding:1rem 1.2rem;border-radius:0 12px 12px 0;margin:1.4rem 0}
-/* faq */
-.faq details{border:1px solid var(--border);border-radius:12px;background:var(--card);margin-bottom:.8rem;padding:.2rem 1.1rem}
-.faq summary{cursor:pointer;font-weight:600;padding:.9rem 0;list-style:none}
+/* steps with a track that fills as you scroll */
+.steps{position:relative}
+.steps ol{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:28px;list-style:none}
+.steps .track{position:absolute;inset-inline:calc(50% / var(--n,4));top:27px;height:2px;background:var(--line);border-radius:1px}
+.steps .track i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:var(--grad);border-radius:1px}
+[dir="rtl"] .steps .track i{transform-origin:right}
+.steps li{position:relative;text-align:center;padding:0 6px}
+.steps .num{position:relative;z-index:1;width:56px;height:56px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;font-family:'Jakarta',var(--head);font-weight:800;font-size:18px;color:var(--accent);background:var(--card);border:2px solid var(--line);transition:all .6s var(--ease)}
+.steps li.lit .num{color:#fff;background:var(--grad);border-color:transparent;box-shadow:0 12px 26px -8px rgba(219,39,119,.6)}
+.steps strong{display:block;font-family:var(--head);font-size:19px;color:var(--ink);margin-bottom:8px;letter-spacing:-.01em}
+.steps span{display:block;color:var(--muted);font-size:15px}
+.phero .steps{margin-top:34px}
+.phero .steps .num{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#f0abfc}
+.phero .steps .track{background:rgba(255,255,255,.14)}
+.phero .steps strong{color:#fff}.phero .steps span{color:#aab1cc}
+
+/* tick lists */
+.checks{list-style:none;display:grid;gap:14px;margin:22px 0 28px}
+.checks li{position:relative;padding-inline-start:36px}
+.checks li::before{content:"";position:absolute;inset-inline-start:0;top:1px;width:24px;height:24px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat,var(--grad);box-shadow:0 6px 14px -6px rgba(219,39,119,.6)}
+
+/* two-column splits with a glossy picture panel */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center}
+.split.rev .vis{order:2}
+.split h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1;margin:14px 0 16px}
+.split p{color:var(--muted);font-size:17px}
+.vis{position:relative;min-height:340px;border-radius:28px;overflow:hidden;background:radial-gradient(400px 300px at 20% 10%,rgba(139,92,246,.25),transparent 70%),radial-gradient(400px 300px at 90% 90%,rgba(236,72,153,.2),transparent 70%),linear-gradient(160deg,#151c45,#0b1027);box-shadow:0 30px 70px -30px rgba(15,23,42,.6)}
+body.dark .vis{border:1px solid rgba(255,255,255,.08)}
+.g{position:absolute;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 40px rgba(4,6,20,.45);color:#e7e9f7;font-size:13px}
+.g>b{font-family:var(--head);color:#fff}
+.av{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.av b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:'Jakarta',var(--head);font-size:13px;color:#fff;flex:none}
+.av small{display:block;color:#9aa3c4;font-size:11.5px}
+.navy-sec{background:var(--navy)!important;color:#cdd2ea}
+body.dark .navy-sec{background:#050816!important}
+.navy-sec h2{color:#fff}.navy-sec .split p{color:#aab1cc}.navy-sec .eyebrow{color:#f0abfc}.navy-sec .more{color:#f0abfc}.navy-sec .checks li{color:#dfe3f5}
+.pipe{display:grid;gap:14px;padding:30px}
+.pstep{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:600;opacity:.35;transform:translateX(-10px);transition:all .8s var(--ease)}
+.pstep small{display:block;font-weight:400;color:#9aa3c4;font-size:13px}
+.pstep .dot{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--grad);font-family:'Jakarta',var(--head)}
+.in-view .pstep{opacity:1;transform:none}
+.in-view .pstep:nth-child(2){transition-delay:.25s}.in-view .pstep:nth-child(3){transition-delay:.5s}
+
+/* call-to-action card at the end of inner pages */
+.band{position:relative;overflow:hidden;margin:clamp(40px,6vw,64px) 0 0;padding:clamp(36px,5vw,56px) clamp(22px,4vw,48px);border-radius:28px;text-align:center;color:#cdd2ea;
+  background:radial-gradient(500px 260px at 0% 100%,rgba(139,92,246,.4),transparent 60%),radial-gradient(500px 260px at 100% 0%,rgba(236,72,153,.3),transparent 60%),linear-gradient(135deg,var(--navy2),var(--navy));box-shadow:0 30px 70px -34px rgba(15,23,42,.7)}
+.band::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 50%,#000,transparent 75%)}
+.band>*{position:relative}
+.band h2{color:#fff;font-size:clamp(24px,3vw,34px);font-weight:800;margin-bottom:10px}
+.band p{color:#b9bfd8;max-width:620px;margin:0 auto 24px}
+.container>.band:last-child,.wrap>.band:last-child{margin-bottom:clamp(64px,8vw,100px)}
+
+/* ---------- article, legal and about text ---------- */
+.prose{padding-block:8px clamp(48px,6vw,80px);font-size:17px;line-height:1.75}
+.prose>*:first-child{margin-top:0}
+.prose h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin:2.4em 0 .6em;scroll-margin-top:6rem}
+.prose h3{font-size:20px;margin:1.8em 0 .5em}
+.prose p{margin-bottom:1.15em}
+.prose ul,.prose ol{margin:0 0 1.3em;padding-inline-start:1.4em}
+.prose li{margin:.45em 0}
+.prose ul li::marker{color:#c084fc}
+.prose ol li::marker{color:var(--accent);font-weight:700;font-family:var(--head)}
+.prose strong{color:var(--ink)}
+.prose a{text-decoration-color:color-mix(in srgb,var(--link) 40%,transparent);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--link)}
+.prose code{font-family:var(--mono);font-size:.88em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.1em .4em}
+.prose table{width:100%;border-collapse:separate;border-spacing:0;margin:1.4em 0 1.8em;font-size:15.5px;line-height:1.55;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.prose th,.prose td{padding:12px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+.prose tr:last-child td{border-bottom:0}
+.prose th{background:var(--soft);font-family:var(--head);color:var(--ink);font-size:14px}
+.callout{position:relative;margin:1.6em 0;padding:18px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;padding-inline-start:26px}
+.callout::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--grad)}
+.callout p:last-child{margin-bottom:0}
+.prose-card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:clamp(24px,4vw,44px)}
+/* reading progress on articles */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:101;background:var(--grad);transform-origin:left;transform:scaleX(0);pointer-events:none}
+[dir="rtl"] .progress{transform-origin:right}
+
+/* ---------- questions ---------- */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:box-shadow .4s,background .3s}
+.faq details[open]{box-shadow:var(--shadow-hi)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;font-family:var(--head);font-weight:700;font-size:17px;color:var(--ink)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";float:inline-end;font-size:1.3rem;line-height:1}
-.faq details[open] summary::after{content:"\2212"}
-.faq details p{color:var(--muted);padding:0 0 1rem}
-/* form */
-.contact-form{max-width:620px;margin:0 auto}
-.narrow .contact-form{max-width:none}      /* on the contact page the form fills the same column as the heading */
-.form-group{margin-bottom:1rem}
-.form-group label{display:block;margin-bottom:.4rem;font-weight:500}
-.form-group input,.form-group textarea{width:100%;padding:.9rem 1rem;border-radius:12px;border:2px solid var(--border);background:var(--card);color:inherit;font:inherit}
-.form-group textarea{min-height:150px;resize:vertical}
-.form-group input:focus,.form-group textarea:focus{border-color:#db2777;outline:none}
+.faq summary i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;background:var(--soft)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2px;background:var(--accent);border-radius:1px;transition:transform .4s var(--ease)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq details p{padding:0 24px 22px;color:var(--muted)}
+
+/* ---------- contact: a navy band with a glass form ---------- */
+.contact-band{padding:clamp(110px,12vw,150px) 0 clamp(72px,9vw,110px)}
+.contact-band .wave.top path{fill:var(--bg)}
+.contact-band .split p{color:#aab1cc}
+.split .steps{--n:1;margin-top:30px}.split .steps ol{gap:22px}
+.split .steps .track{display:none}
+.split .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 16px;text-align:start;padding:0}
+.split .steps .num{grid-row:span 2;width:44px;height:44px;margin:0;font-size:15px}
+.split .steps strong{font-size:17px;margin:0}
+.contact-form{padding:30px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 70px rgba(4,6,20,.45);color:#cdd2ea}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;margin-bottom:6px;font-size:13.5px;font-weight:500;color:#c3c8e0}
+.form-group input,.form-group textarea{width:100%;font:inherit;color:#fff;background:rgba(5,8,22,.45);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 14px;outline:none;transition:border-color .3s,box-shadow .3s}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#7d86aa}
+.form-group textarea{min-height:130px;resize:vertical}
+.form-group input:focus,.form-group textarea:focus{border-color:#c084fc;box-shadow:0 0 0 4px rgba(192,132,252,.18)}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
-.form-note{color:var(--muted);font-size:.9rem;margin-top:.8rem;text-align:center}
-.form-status{margin-top:1rem;padding:.9rem 1rem;border-radius:12px;display:none;text-align:center}
-.form-status.ok{display:block;background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.4)}
-.form-status.err{display:block;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.4)}
-.contact-form .btn{width:100%;justify-content:center}
-.ts-box{margin-bottom:.6rem;display:flex;justify-content:center}
-/* footer */
-footer.site{border-top:1px solid var(--border);padding:2.6rem 0;margin-top:2rem;color:var(--muted);font-size:.95rem}
-footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.6rem;margin-bottom:1.6rem}
-footer.site h3{color:var(--text);margin-bottom:.6rem;font-size:1rem}
-footer.site a{color:var(--muted);display:block;padding:.15rem 0;text-decoration:none}footer.site a:hover{color:var(--link);text-decoration:underline}
-footer.site .legal{border-top:1px solid var(--border);padding-top:1.2rem}
+.contact-form .btn{width:100%;margin-top:4px}
+.form-note{font-size:12.5px;color:#8a92b6;margin-top:12px;text-align:center}
+.form-note a{color:#f0abfc}
+.form-status{margin-top:12px;padding:12px 14px;border-radius:12px;display:none;text-align:center;color:#fff}
+.form-status.ok{display:block;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4)}
+.form-status.err{display:block;background:rgba(248,113,113,.14);border:1px solid rgba(248,113,113,.45)}
+.ts-box{margin-bottom:10px;display:flex;justify-content:center}
 
-@media (max-width:820px){
-  .menu-btn{display:inline-block}
-  nav.main{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--border);padding:.6rem 1.5rem 1.2rem}
-  nav.main.open{display:flex}
-  nav.main a{padding:.8rem 0;border-bottom:1px solid var(--border)}
-  nav.main .nav-cta{margin-top:.8rem;text-align:center;border-bottom:0}
-  nav.main .theme{margin-top:.9rem}
-  nav.main a.lang-toggle{margin-top:.8rem;text-align:center}
-  .hero{padding:3.5rem 0}
-  .prose table{display:block;overflow-x:auto}
-}
-/* language toggle */
-.lang-toggle{border:1px solid var(--border);border-radius:999px;padding:.3rem .85rem;font-size:.92rem;font-weight:600}
-nav.main a.lang-toggle{color:var(--text)}nav.main a.lang-toggle:hover{color:var(--link);border-color:var(--link)}
-/* right-to-left (Hebrew): arrows point the other way; the logo and the theme switch stay left-to-right */
-[dir="rtl"] .btn::after{content:"\2190"}
-[dir="rtl"] .btn.plain::after{content:none}
-[dir="rtl"] .eyebrow,[dir="rtl"] .hero h1,[dir="rtl"] .page-hero h1{letter-spacing:0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ---------- footer ---------- */
+footer.site{position:relative;background:var(--footer);color:#8a92b6;font-size:14.5px;padding:clamp(56px,7vw,80px) 0 calc(env(safe-area-inset-bottom,0px) + 28px);overflow:hidden}
+footer.site::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--grad);opacity:.6}
+footer.site .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.3fr;gap:32px;margin-bottom:40px}
+footer.site .logo{color:#fff;font-size:24px;display:inline-block;margin-bottom:12px}
+footer.site .about-f{max-width:30ch;line-height:1.6}
+footer.site h3{color:#e7e9f7;font-family:var(--head);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+[dir="rtl"] footer.site h3{letter-spacing:.02em}
+footer.site a{color:#8a92b6;display:block;padding:4px 0;text-decoration:none;transition:color .2s}
+footer.site a:hover{color:#fff}
+footer.site .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:22px;display:flex;flex-wrap:wrap;gap:6px 14px}
+footer.site .legal a{display:inline;padding:0}
 
-/* cookie banner: shown until a choice is made */
-.cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:.75rem 1.25rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
-@media (min-width:720px){.cookie-banner p{white-space:nowrap;max-width:none}}
+/* ---------- cookie banner: a floating glass bar ---------- */
+.cookie-banner{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);z-index:90;width:min(calc(100% - 24px),880px);display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;padding-inline-start:22px;border-radius:22px;color:#dfe3f5;background:rgba(10,15,36,.86);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 60px -20px rgba(4,6,20,.7);animation:cbIn .6s var(--ease) both}
+@keyframes cbIn{from{opacity:0;transform:translate(-50%,20px)}}
 .cookie-banner[hidden]{display:none}
-.cookie-banner p{margin:0;font-size:.95rem;max-width:62ch}
-.cb-actions{display:flex;gap:.6rem;flex-shrink:0}
-.cb-actions button{font:inherit;font-weight:600;padding:.5rem 1rem;border-radius:999px;border:2px solid var(--border);background:var(--card);color:inherit;cursor:pointer}
-.cb-actions .primary{background:var(--grad-btn);color:#fff;border-color:transparent}
+.cookie-banner p{margin:0;font-size:14px;flex:1 1 320px}
+.cookie-banner a{color:#f0abfc}
+.cb-actions{display:flex;gap:8px;flex-shrink:0}
+.cb-actions button{font:inherit;font-size:14px;font-weight:600;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:background .2s}
+.cb-actions button:hover{background:rgba(255,255,255,.14)}
+.cb-actions .primary{background:var(--grad-btn);border-color:transparent;box-shadow:0 8px 20px -8px rgba(219,39,119,.6)}
+.cb-actions .primary:hover{background:var(--grad-btn);filter:brightness(1.08)}
+
+/* ---------- reveal on scroll (only when scripts run, so nothing hides without them) ---------- */
+html.js .rv{opacity:0;translate:0 26px;transition:opacity .9s ease,translate .9s var(--ease)}
+html.js .rv.in{opacity:1;translate:0 0}
+
+/* ---------- page-specific touches ---------- */
+.duo{align-items:stretch}
+.prose-card h2.title{font-size:clamp(22px,2.2vw,26px)}
+.prose-card .checks{margin-bottom:0}
+.who-p{color:var(--muted);font-size:17px}
+.contact-page{padding-bottom:clamp(72px,9vw,110px)}
+.contact-split{align-items:start}
+.contact-split h1{max-width:12em}
+.nf{padding-bottom:clamp(80px,10vw,120px)}
+.nf-code{font-family:'Jakarta',var(--head);font-weight:800;font-size:clamp(90px,16vw,160px);line-height:1;letter-spacing:-.04em;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.nf h1{margin-top:6px}
+.nf .lead{margin-bottom:26px}
+.nf-links{margin-top:24px;color:#9aa3c4}
+.nf-he{margin:44px auto 0;padding-top:36px;max-width:520px;border-top:1px solid rgba(255,255,255,.1)}
+.nf-he h2{font-size:28px;margin-bottom:8px}
+.nf-he .lead{margin:0 auto 22px}
+section.block.about{padding-top:clamp(36px,5vw,64px)}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:1060px){
+  nav.main a{padding:8px 10px}
+  footer.site .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:980px){
+  .hgrid,.split{grid-template-columns:minmax(0,1fr)}
+  .split.rev .vis{order:0}
+  .grid,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mock{margin-top:20px}
+}
+@media (max-width:900px){
+  .menu-btn{display:inline-block}
+  nav.main{display:none;position:absolute;top:calc(100% - 4px);inset-inline:12px;flex-direction:column;align-items:stretch;gap:2px;padding:12px;border-radius:20px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(4,6,20,.45)}
+  nav.main.open{display:flex}
+  nav.main a{padding:12px 14px;border-radius:12px;font-size:16px;opacity:1}
+  nav.main .nav-cta{margin:8px 0 0;text-align:center}
+  nav.main a.lang-toggle{margin:8px 0 0;text-align:center;opacity:.8}
+  nav.main .theme{margin:12px auto 4px}
+  header.site .bar{position:relative}
+}
+@media (max-width:760px){
+  .hero{padding-top:calc(env(safe-area-inset-top,0px) + 116px)}
+  .phero{padding-top:calc(env(safe-area-inset-top,0px) + 108px)}
+  .grid,.grid.four,.grid.two{grid-template-columns:minmax(0,1fr)}
+  .steps ol{grid-template-columns:minmax(0,1fr);gap:26px}
+  .steps .track{inset-inline:27px auto;top:28px;bottom:28px;width:2px;height:auto}
+  .steps .track i{transform-origin:top;transform:scaleY(0)}
+  [dir="rtl"] .steps .track i{transform-origin:top}
+  .steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 18px;text-align:start;padding:0}
+  .steps .num{grid-row:span 2;margin:0}
+  .card.feature{flex-direction:column;align-items:flex-start}
+  .card.feature .fx{flex-direction:column;align-items:flex-start}
+  .wbody{grid-template-columns:minmax(0,1fr)}.side{display:none}
+  .chip.c1{left:-8px;top:-18px}.chip.c2{right:-8px;top:-18px}.chip.c3{left:16px}
+  .vis{min-height:300px}
+  .prose{font-size:16.5px}
+  .prose table{display:block;overflow-x:auto}
+  .contact-form{padding:22px}
+  .cookie-banner{padding:14px 16px}
+  .cb-actions{width:100%}.cb-actions button{flex:1}
+}
+@media (max-width:520px){footer.site .cols{grid-template-columns:1fr}}
+
+/* right-to-left (Hebrew): arrows point the other way; the logo, the theme switch and the docs window stay left-to-right */
+[dir="rtl"] .btn::after{content:"\2190"}
+[dir="rtl"] .btn:hover::after,[dir="rtl"] .more:hover span,[dir="rtl"] a.card:hover .more span,[dir="rtl"] a.post:hover .more span{transform:translateX(-4px)}
+[dir="rtl"] .btn.plain::after,[dir="rtl"] .btn.glass::after{content:none}
+[dir="rtl"] .pstep{transform:translateX(10px)}
+[dir="rtl"] .in-view .pstep{transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.js .rv{opacity:1;translate:none}.pstep{opacity:1!important;transform:none!important}.steps .track i{transform:none!important}}
 </style>
-<script>try{if((localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')document.documentElement.className='pre-dark'}catch(e){}</script>
-<style>html.pre-dark body{background:#0f172a;color:#e2e8f0}</style>
+<script>document.documentElement.classList.add('js');try{if((localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('pre-dark')}catch(e){}</script>
+<style>html.pre-dark body{background:#070b1c;color:#d3d8ec}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "rytdocs", "url": "https://rytdocs.com/", "image": "https://rytdocs.com/og-image.png", "logo": "https://rytdocs.com/logo.png", "inLanguage": "en", "description": "Technical writing and documentation in Israel: user guides, help centers, API docs and tooling for software companies and teams. AI-native, human-checked.", "founder": {"@type": "Person", "name": "Yaacov Teller"}, "areaServed": ["Israel", "Worldwide"], "knowsAbout": ["Technical writing", "Software documentation", "API documentation", "Documentation websites", "Documentation tooling and automation", "MadCap Flare", "Document360", "ClickHelp", "AI-ready documentation", "Web and app development"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Technical Writing Services in Israel for Software Companies", "url": "https://rytdocs.com/services/technical-writing/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Documentation Website & Help Center Development", "url": "https://rytdocs.com/services/documentation-websites/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Documentation Development & Tooling for Documentation Teams", "url": "https://rytdocs.com/services/documentation-development/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "API & Developer Documentation Services", "url": "https://rytdocs.com/services/api-developer-documentation/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "User Guide & End-User Documentation Writing", "url": "https://rytdocs.com/services/user-guides-help-content/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Documentation Audit & Content Strategy", "url": "https://rytdocs.com/services/documentation-audit-strategy/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI-Ready Documentation for Chatbots & Search", "url": "https://rytdocs.com/services/ai-ready-documentation/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Extra Capacity & Ongoing Documentation Support", "url": "https://rytdocs.com/services/ongoing-documentation-support/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "MadCap Flare, Document360 & ClickHelp Support in Israel", "url": "https://rytdocs.com/services/authoring-tool-support/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "MadCap Flare Consultant & Support in Israel", "url": "https://rytdocs.com/services/madcap-flare-israel/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ClickHelp Consultant & Support in Israel", "url": "https://rytdocs.com/services/clickhelp-israel/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Document360 Consultant & Support in Israel", "url": "https://rytdocs.com/services/document360-israel/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Custom Website & App Development", "url": "https://rytdocs.com/services/web-and-app-development/"}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "rytdocs", "url": "https://rytdocs.com/", "inLanguage": "en"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What does “AI-native” mean for my documentation?", "acceptedAnswer": {"@type": "Answer", "text": "AI is part of our workflow from the first draft to consistency checks, which makes the work faster and more consistent. A human expert tests the product and checks every page, and your content is structured so that AI assistants and search engines can use it accurately too."}}, {"@type": "Question", "name": "We already have a documentation team. Can you work with them?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, that is how we prefer to work. We add capacity, development and automation alongside your writers, in your tools and to your standards. Your team keeps ownership of the content."}}, {"@type": "Question", "name": "We are a startup with no documentation at all. Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "No, it is the most common starting point. A lean set of getting-started, how-to and troubleshooting content, plus a simple home for it, usually covers what you need first."}}, {"@type": "Question", "name": "How is the work priced?", "acceptedAnswer": {"@type": "Answer", "text": "Projects are quoted individually, tool support is charged by the hour, and ongoing support can be arranged monthly. After a short conversation we will propose a scope and a price."}}, {"@type": "Question", "name": "Can you also build the website or app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We develop custom websites, web apps and Android apps, and we write the documentation alongside, so nothing ships undocumented."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="container"><div class="bar">
+<header class="site" id="hdr"><div class="container"><div class="bar">
 <a class="logo" href="/" aria-label="rytdocs home" dir="ltr"><span class="gradient-text">ryt</span>docs</a>
 <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
 <nav class="main" id="mainNav" aria-label="Main">
@@ -208,22 +446,56 @@ nav.main a.lang-toggle{color:var(--text)}nav.main a.lang-toggle:hover{color:var(
 <label class="theme" title="Dark mode"><input type="checkbox" id="themeToggle" aria-label="Dark mode"><span class="track"></span><span class="knob" aria-hidden="true"></span></label>
 </nav></div></div></header>
 <main id="main">
-<section class="hero"><div class="container">
+<section class="hero"><div class="wrap hgrid">
+<div>
 <span class="eyebrow">AI-native documentation &amp; development</span>
 <h1>End-to-end documentation for your product, <strong>with your team or on its own</strong>.</h1>
 <p class="lead">We write, structure and publish the documentation your customers rely on: user guides, help centers and API docs. We work alongside your documentation team, or cover the gap if you have none. AI-native workflows make it fast, and human experts make it right. We also develop the tools, websites and apps around it.</p>
-<a class="btn" href="#contact">Get a documentation plan</a>
+<div class="hbtns"><a class="btn" href="#contact">Get a documentation plan</a><a class="btn glass" href="#services">What we do</a></div>
+<ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Written by human experts</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tested in your product</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Websites and apps too</li></ul>
+</div>
+<div class="mock" aria-hidden="true">
+<div class="win" dir="ltr">
+<div class="wbar"><i></i><i></i><i></i><span>docs.yourproduct.com/getting-started</span></div>
+<div class="wbody">
+<div class="side"><b>Docs</b><span class="on">Getting started</span><span>Guides</span><span>API reference</span><span>Release notes</span><b>Help</b><span>FAQ</span><span>Troubleshooting</span></div>
+<div class="doc">
+<h4>Getting started</h4>
+<div class="ln" style="width:92%;animation-delay:.3s"></div><div class="ln" style="width:78%;animation-delay:.45s"></div><div class="ln" style="width:85%;animation-delay:.6s"></div>
+<div class="code"><span class="c"># Install and sign in</span>
+<span class="k">npm</span> install @yourproduct/cli
+<span class="k">yourproduct</span> login <span class="s">--team</span> acme<span class="cursor"></span></div>
+<div class="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Every step tested in the product</div>
+<div class="ln" style="width:70%;animation-delay:.75s"></div><div class="ln" style="width:58%;animation-delay:.9s"></div>
+</div></div></div>
+<div class="chip c1"><i></i>AI draft</div><div class="chip c2"><i></i>Human-checked</div><div class="chip c3"><i></i>Fast, searchable site</div>
+</div>
+</div><svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,60 C260,120 520,10 780,46 C1040,82 1240,110 1440,58 L1440,110 L0,110 Z"/></svg></section>
+<section class="block" id="who"><div class="container"><div class="shead rv"><span class=eyebrow>Who we work with</span><h2>Documentation your customers actually use</h2><p>Documentation teams, startups and software companies that need documentation their customers actually use.</p></div><div class="grid four"><a class="card rv" href="/for/documentation-teams/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.4.3 4.2 1.9 5 4.8"/></svg></span><h3>Documentation teams</h3><p>Extra capacity, development and AI workflows, alongside your writers.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a><a class="card rv" href="/for/startups/" style="transition-delay:0.08s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 2.2 4.6 5.4 4.6 9.2L14 16h-4l-2.6-3.8C7.4 8.4 9 5.2 12 3z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M10 16l-1.5 4M14 16l1.5 4"/></svg></span><h3>Startups</h3><p>A lean first set of docs, built fast and designed to grow with you.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a><a class="card rv" href="/for/teams-short-on-writers/" style="transition-delay:0.16s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>Teams short on writers</h3><p>An open role, a leave or a stretched team: we cover the gap.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a><a class="card rv" href="/for/israeli-tech-companies/" style="transition-delay:0.24s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.6 5.4 3.6 8.5s-1.2 5.9-3.6 8.5c-2.4-2.6-3.6-5.4-3.6-8.5S9.6 6.1 12 3.5z"/></svg></span><h3>Israeli tech companies</h3><p>English documentation for global customers, from a local team.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a></div></div></section>
+<section class="block alt" id="process"><div class="container"><div class="shead rv"><span class=eyebrow>How we work</span><h2>From first question to published docs</h2><p>One partner from the first conversation to the live site.</p></div><div class="steps" style="--n:4"><span class="track" aria-hidden="true"><i></i></span><ol><li class="rv"><span class="num">1</span><strong>Understand</strong><span>A short conversation about your product, your users and what is missing today.</span></li><li class="rv" style="transition-delay:0.10s"><span class="num">2</span><strong>Plan</strong><span>A clear scope: what to write, where it lives, and in what order.</span></li><li class="rv" style="transition-delay:0.20s"><span class="num">3</span><strong>Create</strong><span>Written with AI-assisted speed, tested in the product, reviewed with your team.</span></li><li class="rv" style="transition-delay:0.30s"><span class="num">4</span><strong>Publish &amp; maintain</strong><span>Live on a fast, searchable site, with an update routine that outlasts us.</span></li></ol></div></div></section>
+<section class="block" id="services"><div class="container"><div class="shead rv"><span class=eyebrow>What we do</span><h2>Documentation, and everything around it</h2><p>Documentation, the platforms it lives on, the tooling around it, and the websites and apps beyond.</p></div><div class="grid"><a class="card rv" href="/services/technical-writing/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h7M9 14.5h7M9 18h4"/></svg></span><h3>Technical writing</h3><p>User guides, tutorials, release notes and online help, written and verified by human experts.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a><a class="card rv" href="/services/documentation-websites/" style="transition-delay:0.08s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M8 9v10.5"/></svg></span><h3>Documentation websites</h3><p>Fast, searchable docs sites and help centers, built to match your brand.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a><a class="card rv" href="/services/documentation-development/" style="transition-delay:0.16s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></svg></span><h3>Documentation development</h3><p>Pipelines, automation, custom docs sites and AI workflows that free your writers&#x27; time.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a><a class="card rv" href="/services/api-developer-documentation/" style="transition-delay:0.24s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10M7 12h6"/><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 15.5l2 2 3-3"/></svg></span><h3>API and developer docs</h3><p>API reference, quickstarts and tutorials developers can follow on the first try.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a><a class="card rv" href="/services/user-guides-help-content/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg></span><h3>User guides and help content</h3><p>End-user guides, manuals, FAQs and in-app help that answer the question fast.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a><a class="card rv" href="/services/documentation-audit-strategy/" style="transition-delay:0.08s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11l1.8 1.8 3.2-3.4"/></svg></span><h3>Documentation audit and strategy</h3><p>A prioritised plan for what to fix, what to write and what to retire.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a><a class="card rv" href="/services/ai-ready-documentation/" style="transition-delay:0.16s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><h3>AI-ready documentation</h3><p>Documentation structured so AI assistants and search give accurate answers.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a><a class="card rv" href="/services/ongoing-documentation-support/" style="transition-delay:0.24s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 3.5 3.5L20 8"/><path d="M15 8h5v5"/></svg></span><h3>Extra capacity and ongoing support</h3><p>Extra hands for busy releases, backlogs and open roles, on call.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a><a class="card rv" href="/services/authoring-tool-support/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.4 2.4-2.6-.4-.4-2.6z"/></svg></span><h3>Authoring tool support</h3><p>Setup, templates, migration and troubleshooting for the tools your docs live in.</p><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a><a class="card feature rv" href="/services/web-and-app-development/"><div class="fx"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="14" height="10" rx="2"/><path d="M6 18.5h7"/><rect x="15.5" y="9" width="6" height="11" rx="1.6"/></svg></span><div><h3>Websites and apps</h3><p>Business websites, web apps and mobile apps, built end to end.</p></div></div><span class="more">Learn more <span aria-hidden="true">&rarr;</span></span></a></div></div></section>
+<section class="block alt" id="teams"><div class="container split">
+<div class="vis rv" aria-hidden="true"><div class="g av" style="inset-inline-start:8%;top:12%"><b style="background:linear-gradient(135deg,#f59e0b,#db2777)" dir="ltr">DW</b><span>Your writers<small>Own the content</small></span></div><div class="g av" style="inset-inline-end:7%;top:38%"><b style="background:linear-gradient(135deg,#db2777,#7c3aed)" dir="ltr">ry</b><span>rytdocs<small>Capacity, tooling, AI</small></span></div><div class="g av" style="inset-inline-start:14%;bottom:12%"><b style="background:linear-gradient(135deg,#7c3aed,#2563eb)" dir="ltr">PR</b><span>Release ready<small>Your tools, your standards</small></span></div></div>
+<div class="rv"><span class="eyebrow">Working with documentation teams</span><h2>Alongside your writers, not instead of them</h2><p>Already have writers? We work with your documentation team, not instead of it: extra capacity for busy releases, plus the development and automation work that documentation teams rarely have time for. Your writers keep ownership of the content.</p><a class="more textlink" href="/for/documentation-teams/">See support for documentation teams <span aria-hidden="true">&rarr;</span></a></div>
 </div></section>
-<section class="block" id="who"><div class="container"><h2 class="title centered">Who we work with</h2><p class="subtitle centered">Documentation teams, startups and software companies that need documentation their customers actually use.</p><div class="grid four"><a class="card" href="/for/documentation-teams/"><h3>Documentation teams</h3><p>Extra capacity, development and AI workflows, alongside your writers.</p><span class="more">Learn more &rarr;</span></a><a class="card" href="/for/startups/"><h3>Startups</h3><p>A lean first set of docs, built fast and designed to grow with you.</p><span class="more">Learn more &rarr;</span></a><a class="card" href="/for/teams-short-on-writers/"><h3>Teams short on writers</h3><p>An open role, a leave or a stretched team: we cover the gap.</p><span class="more">Learn more &rarr;</span></a><a class="card" href="/for/israeli-tech-companies/"><h3>Israeli tech companies</h3><p>English documentation for global customers, from a local team.</p><span class="more">Learn more &rarr;</span></a></div></div></section>
-<section class="block alt" id="process"><div class="container"><h2 class="title centered">From first question to published docs</h2><p class="subtitle centered">One partner from the first conversation to the live site.</p><ol class="steps"><li><strong>Understand</strong><span>A short conversation about your product, your users and what is missing today.</span></li><li><strong>Plan</strong><span>A clear scope: what to write, where it lives, and in what order.</span></li><li><strong>Create</strong><span>Written with AI-assisted speed, tested in the product, reviewed with your team.</span></li><li><strong>Publish &amp; maintain</strong><span>Live on a fast, searchable site, with an update routine that outlasts us.</span></li></ol></div></section>
-<section class="block" id="services"><div class="container"><h2 class="title centered">What we do</h2><p class="subtitle centered">Documentation, the platforms it lives on, the tooling around it, and the websites and apps beyond.</p><div class="grid"><a class="card" href="/services/technical-writing/"><h3>Technical writing</h3><p>User guides, tutorials, release notes and online help, written and verified by human experts.</p><span class="more">Learn more &rarr;</span></a><a class="card" href="/services/documentation-websites/"><h3>Documentation websites</h3><p>Fast, searchable docs sites and help centers, built to match your brand.</p><span class="more">Learn more &rarr;</span></a><a class="card" href="/services/documentation-development/"><h3>Documentation development</h3><p>Pipelines, automation, custom docs sites and AI workflows that free your writers&#x27; time.</p><span class="more">Learn more &rarr;</span></a><a class="card" href="/services/api-developer-documentation/"><h3>API and developer docs</h3><p>API reference, quickstarts and tutorials developers can follow on the first try.</p><span class="more">Learn more &rarr;</span></a><a class="card" href="/services/user-guides-help-content/"><h3>User guides and help content</h3><p>End-user guides, manuals, FAQs and in-app help that answer the question fast.</p><span class="more">Learn more &rarr;</span></a><a class="card" href="/services/documentation-audit-strategy/"><h3>Documentation audit and strategy</h3><p>A prioritised plan for what to fix, what to write and what to retire.</p><span class="more">Learn more &rarr;</span></a><a class="card" href="/services/ai-ready-documentation/"><h3>AI-ready documentation</h3><p>Documentation structured so AI assistants and search give accurate answers.</p><span class="more">Learn more &rarr;</span></a><a class="card" href="/services/ongoing-documentation-support/"><h3>Extra capacity and ongoing support</h3><p>Extra hands for busy releases, backlogs and open roles, on call.</p><span class="more">Learn more &rarr;</span></a><a class="card" href="/services/authoring-tool-support/"><h3>Authoring tool support</h3><p>Setup, templates, migration and troubleshooting for the tools your docs live in.</p><span class="more">Learn more &rarr;</span></a><a class="card" href="/services/web-and-app-development/"><h3>Websites and apps</h3><p>Business websites, web apps and mobile apps, built end to end.</p><span class="more">Learn more &rarr;</span></a></div></div></section>
-<section class="block alt" id="teams"><div class="container narrow"><h2 class="title">Working with documentation teams</h2><p>Already have writers? We work with your documentation team, not instead of it: extra capacity for busy releases, plus the development and automation work that documentation teams rarely have time for. Your writers keep ownership of the content.</p><a class="textlink" href="/for/documentation-teams/">See support for documentation teams &rarr;</a></div></section>
-<section class="block" id="ai"><div class="container narrow"><h2 class="title">AI-native, human-checked</h2><p>AI changed how documentation gets written, and it should lower your costs. It does not know whether a step works in your product. So we use AI for what it does well, and our people take responsibility for what it cannot do:</p><ul class="checks"><li>AI drafts, restructures and checks consistency, so you pay for expertise rather than typing</li><li>We run the product and test every step, so what is published is true</li><li>Your content is structured for people, search engines and AI assistants alike</li><li>You get clear hand-over notes, so you are never dependent on us</li></ul><a class="textlink" href="/services/ai-ready-documentation/">See AI-ready documentation &rarr;</a></div></section>
-<section class="block alt" id="build"><div class="container narrow"><h2 class="title">Documentation and development, in one place</h2><p>Many teams need more than words: a documentation site, tooling, a marketing website, an internal tool or an app. We are developers as well as writers, so we build them, and the documentation is written alongside, so the product ships complete.</p><a class="textlink" href="/services/web-and-app-development/">See websites and app development &rarr;</a></div></section>
-<section class="block" id="blog"><div class="container"><h2 class="title centered">Practical guides</h2><p class="subtitle centered">Short, useful reading for teams who own documentation.</p><div class="grid"><a class="card" href="/blog/what-does-a-technical-writer-do/"><div class="tag">Guide &middot; <bdi>6</bdi> min read</div><h3>What Does a Technical Writer Do? A Guide for Software Companies</h3><p>What technical writers do for software companies: user guides, API docs, release notes and more, how they work with developers, and when your team needs one.</p><span class="more">Read &rarr;</span></a><a class="card" href="/blog/types-of-software-documentation/"><div class="tag">Guide &middot; <bdi>6</bdi> min read</div><h3>Types of Software Documentation: A Complete List for Product Teams</h3><p>Every type of software documentation in one list: user guides, API docs, release notes, admin guides, internal docs and more, with who writes each and when.</p><span class="more">Read &rarr;</span></a><a class="card" href="/blog/documentation-for-startups-without-a-technical-writer/"><div class="tag">Guide &middot; <bdi>5</bdi> min read</div><h3>How to Get Software Documentation for Your Startup Without a Technical Writer</h3><p>Five steps to software documentation for startups with no technical writer: real questions, a getting-started guide, a simple home, owners and release notes.</p><span class="more">Read &rarr;</span></a></div>
-<p class="centered" style="margin-top:1.4rem"><a href="/blog/">All articles &rarr;</a></p></div></section>
-<section class="block alt" id="faq"><div class="container narrow"><h2 class="title">Questions</h2><div class="faq"><details><summary>What does “AI-native” mean for my documentation?</summary><p>AI is part of our workflow from the first draft to consistency checks, which makes the work faster and more consistent. A human expert tests the product and checks every page, and your content is structured so that AI assistants and search engines can use it accurately too.</p></details><details><summary>We already have a documentation team. Can you work with them?</summary><p>Yes, that is how we prefer to work. We add capacity, development and automation alongside your writers, in your tools and to your standards. Your team keeps ownership of the content.</p></details><details><summary>We are a startup with no documentation at all. Is that a problem?</summary><p>No, it is the most common starting point. A lean set of getting-started, how-to and troubleshooting content, plus a simple home for it, usually covers what you need first.</p></details><details><summary>How is the work priced?</summary><p>Projects are quoted individually, tool support is charged by the hour, and ongoing support can be arranged monthly. After a short conversation we will propose a scope and a price.</p></details><details><summary>Can you also build the website or app?</summary><p>Yes. We develop custom websites, web apps and Android apps, and we write the documentation alongside, so nothing ships undocumented.</p></details></div></div></section>
-<section class="block" id="contact"><div class="container"><h2 class="title centered">Tell us about your project</h2><p class="subtitle centered">A few lines are enough. We will reply with questions or a suggested next step.</p><form class="contact-form" action="https://formspree.io/f/xeovjypz" method="POST" data-sending="Sending…" data-ok="Thank you! Your message is on its way, and we will be in touch soon." data-err="Sorry, that did not send. Please try again in a moment.">
+<section class="block navy-sec" id="ai"><div class="container split rev">
+<div class="vis rv pipeline" aria-hidden="true"><div class="pipe"><div class="pstep"><span class="dot">1</span><span>AI drafts and restructures<small>Fast, consistent first versions</small></span></div><div class="pstep"><span class="dot">2</span><span>People test every step<small>Run in your product, so it is true</small></span></div><div class="pstep"><span class="dot">3</span><span>Published and handed over<small>Clear notes, no dependence on us</small></span></div></div></div>
+<div class="rv"><span class="eyebrow">AI-native, human-checked</span><h2>AI for speed. People for the truth.</h2><p>AI changed how documentation gets written, and it should lower your costs. It does not know whether a step works in your product. So we use AI for what it does well, and our people take responsibility for what it cannot do:</p><ul class="checks"><li>AI drafts, restructures and checks consistency, so you pay for expertise rather than typing</li><li>We run the product and test every step, so what is published is true</li><li>Your content is structured for people, search engines and AI assistants alike</li><li>You get clear hand-over notes, so you are never dependent on us</li></ul><a class="more" href="/services/ai-ready-documentation/">See AI-ready documentation <span aria-hidden="true">&rarr;</span></a></div>
+</div></section>
+<section class="block" id="build"><div class="container split">
+<div class="vis rv" aria-hidden="true">
+<div class="g" style="inset-inline-start:8%;top:10%;width:58%;height:46%;padding:14px"><b>Docs site</b><div style="margin-top:12px;display:grid;gap:8px"><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:80%"></div></div></div>
+<div class="g" style="inset-inline-end:8%;top:28%;width:48%;height:44%;padding:14px"><b>Website</b><div style="margin-top:12px;height:46%;border-radius:10px;background:linear-gradient(120deg,rgba(251,191,36,.5),rgba(236,72,153,.5),rgba(139,92,246,.5))"></div></div>
+<div class="g" style="inset-inline-start:22%;bottom:8%;width:26%;height:40%;padding:12px;border-radius:22px"><b>App</b><div style="margin-top:10px;display:grid;gap:6px"><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div></div></div>
+</div>
+<div class="rv"><span class="eyebrow">Documentation and development</span><h2>One place for the docs and the things around them</h2><p>Many teams need more than words: a documentation site, tooling, a marketing website, an internal tool or an app. We are developers as well as writers, so we build them, and the documentation is written alongside, so the product ships complete.</p><a class="more textlink" href="/services/web-and-app-development/">See websites and app development <span aria-hidden="true">&rarr;</span></a></div>
+</div></section>
+<section class="block alt" id="blog"><div class="container"><div class="shead rv"><span class=eyebrow>Practical guides</span><h2>Short, useful reading</h2><p>For teams who own documentation.</p></div><div class="grid"><a class="post rv" href="/blog/what-does-a-technical-writer-do/"><span class="top"></span><div class="pb"><span class="tag">Guide &middot; <bdi>6</bdi> min read</span><h3>What Does a Technical Writer Do? A Guide for Software Companies</h3><p>What technical writers do for software companies: user guides, API docs, release notes and more, how they work with developers, and when your team needs one.</p><span class="more">Read <span aria-hidden="true">&rarr;</span></span></div></a><a class="post rv" href="/blog/types-of-software-documentation/" style="transition-delay:0.08s"><span class="top"></span><div class="pb"><span class="tag">Guide &middot; <bdi>6</bdi> min read</span><h3>Types of Software Documentation: A Complete List for Product Teams</h3><p>Every type of software documentation in one list: user guides, API docs, release notes, admin guides, internal docs and more, with who writes each and when.</p><span class="more">Read <span aria-hidden="true">&rarr;</span></span></div></a><a class="post rv" href="/blog/documentation-for-startups-without-a-technical-writer/" style="transition-delay:0.16s"><span class="top"></span><div class="pb"><span class="tag">Guide &middot; <bdi>5</bdi> min read</span><h3>How to Get Software Documentation for Your Startup Without a Technical Writer</h3><p>Five steps to software documentation for startups with no technical writer: real questions, a getting-started guide, a simple home, owners and release notes.</p><span class="more">Read <span aria-hidden="true">&rarr;</span></span></div></a></div>
+<div class="center"><a class="btn line" href="/blog/">All articles</a></div></div></section>
+<section class="block" id="faq"><div class="container"><div class="shead rv"><span class=eyebrow>Questions</span><h2>Good to know</h2></div><div class="faq"><details class="rv"><summary>What does “AI-native” mean for my documentation?<i aria-hidden="true"></i></summary><p>AI is part of our workflow from the first draft to consistency checks, which makes the work faster and more consistent. A human expert tests the product and checks every page, and your content is structured so that AI assistants and search engines can use it accurately too.</p></details><details class="rv"><summary>We already have a documentation team. Can you work with them?<i aria-hidden="true"></i></summary><p>Yes, that is how we prefer to work. We add capacity, development and automation alongside your writers, in your tools and to your standards. Your team keeps ownership of the content.</p></details><details class="rv"><summary>We are a startup with no documentation at all. Is that a problem?<i aria-hidden="true"></i></summary><p>No, it is the most common starting point. A lean set of getting-started, how-to and troubleshooting content, plus a simple home for it, usually covers what you need first.</p></details><details class="rv"><summary>How is the work priced?<i aria-hidden="true"></i></summary><p>Projects are quoted individually, tool support is charged by the hour, and ongoing support can be arranged monthly. After a short conversation we will propose a scope and a price.</p></details><details class="rv"><summary>Can you also build the website or app?<i aria-hidden="true"></i></summary><p>Yes. We develop custom websites, web apps and Android apps, and we write the documentation alongside, so nothing ships undocumented.</p></details></div></div></section>
+<section class="contact-band" id="contact"><svg class="wave top" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,60 C260,120 520,10 780,46 C1040,82 1240,110 1440,58 L1440,110 L0,110 Z"/></svg><div class="wrap split">
+<div class="rv"><span class="eyebrow">Contact</span><h2>Tell us about your project</h2><p>A few lines are enough. We will reply with questions or a suggested next step.</p><div class="steps" style="--n:3"><span class="track" aria-hidden="true"><i></i></span><ol><li class="rv"><span class="num">1</span><strong>You write</strong><span>A few lines about your product and what you need.</span></li><li class="rv" style="transition-delay:0.10s"><span class="num">2</span><strong>We reply</strong><span>With questions or a suggested next step.</span></li><li class="rv" style="transition-delay:0.20s"><span class="num">3</span><strong>We agree a scope</strong><span>Price and timeline before any work starts.</span></li></ol></div></div>
+<div class="rv"><form class="contact-form " action="https://formspree.io/f/xeovjypz" method="POST" data-sending="Sending…" data-ok="Thank you! Your message is on its way, and we will be in touch soon." data-err="Sorry, that did not send. Please try again in a moment.">
 <input type="hidden" name="_subject" value="rytdocs website enquiry (en)">
 <div class="form-group"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
 <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required dir="ltr"></div>
@@ -234,15 +506,17 @@ nav.main a.lang-toggle{color:var(--text)}nav.main a.lang-toggle:hover{color:var(
 <button type="submit" class="btn">Send message</button>
 <div class="form-status" role="status" aria-live="polite"></div>
 <p class="form-note">We use your details only to reply to you. See the <a href="/privacy/">privacy policy</a>.</p>
-</form></div></section>
+</form></div>
+</div></section>
 </main>
 <footer class="site"><div class="container"><div class="cols">
+<div><a class="logo" href="/" dir="ltr" aria-label="rytdocs home"><span class="gradient-text">ryt</span>docs</a><p class="about-f">AI-native documentation and development. Written by people, tested in your product.</p></div>
 <div><h3>Services</h3><a href="/services/technical-writing/">Technical writing</a><a href="/services/documentation-websites/">Documentation websites</a><a href="/services/documentation-development/">Documentation development</a><a href="/services/api-developer-documentation/">API and developer docs</a><a href="/services/user-guides-help-content/">User guides and help content</a><a href="/services/documentation-audit-strategy/">Documentation audit and strategy</a><a href="/services/ai-ready-documentation/">AI-ready documentation</a><a href="/services/ongoing-documentation-support/">Extra capacity and ongoing support</a><a href="/services/authoring-tool-support/">Authoring tool support</a><a href="/services/web-and-app-development/">Websites and apps</a></div>
-<div><h3>Who it's for</h3><a href="/for/documentation-teams/">Documentation teams</a><a href="/for/startups/">Startups</a><a href="/for/teams-short-on-writers/">Teams short on writers</a><a href="/for/israeli-tech-companies/">Israeli tech companies</a><h3 style="margin-top:1rem">Company</h3><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a></div>
+<div><h3>Who it's for</h3><a href="/for/documentation-teams/">Documentation teams</a><a href="/for/startups/">Startups</a><a href="/for/teams-short-on-writers/">Teams short on writers</a><a href="/for/israeli-tech-companies/">Israeli tech companies</a><h3 style="margin-top:1.4rem">Company</h3><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a></div>
 <div><h3>Latest articles</h3><a href="/blog/what-does-a-technical-writer-do/">What does a technical writer do for a software company?</a><a href="/blog/types-of-software-documentation/">Types of software documentation: a complete list</a><a href="/blog/documentation-for-startups-without-a-technical-writer/">How to get software documentation for your startup without a technical writer</a><a href="/blog/docs-as-code-or-help-center/">Docs-as-code or a help center platform? How to choose</a></div>
-</div><div class="legal">&copy; 2026 rytdocs &middot; <a style="display:inline" href="/privacy/">Privacy</a> &middot; <a style="display:inline" href="/terms/">Terms</a></div></div></footer>
-<script src="/assets/site.js?v=a2aeb02c" defer></script>
-<script src="/assets/analytics.js?v=a2aeb02c" defer></script>
+</div><div class="legal"><span>&copy; 2026 rytdocs</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></div></footer>
+<script src="/assets/site.js?v=d05bf680" defer></script>
+<script src="/assets/analytics.js?v=d05bf680" defer></script>
 <div class="cookie-banner" id="cookieBanner" hidden role="region" aria-label="We use analytics cookies only with your consent."><p>We use analytics cookies only with your consent. <a href="/privacy/">Privacy policy</a></p><div class="cb-actions"><button type="button" data-cookie="no">Decline</button><button type="button" class="primary" data-cookie="yes">Accept</button></div></div>
 </body>
 </html>

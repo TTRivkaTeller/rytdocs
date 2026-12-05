@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>תיעוד תוכנה לסטארטאפ בלי כותב טכני | rytdocs</title>
 <meta name="description" content="חמישה שלבים לתיעוד תוכנה בסטארטאפים בלי כותב טכני: שאלות אמיתיות, מדריך התחלה, בית פשוט, אחראים ו-Release Notes.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -23,17 +23,18 @@
 <meta name="twitter:title" content="תיעוד תוכנה לסטארטאפ בלי כותב טכני | rytdocs">
 <meta name="twitter:description" content="חמישה שלבים לתיעוד תוכנה בסטארטאפים בלי כותב טכני: שאלות אמיתיות, מדריך התחלה, בית פשוט, אחראים ו-Release Notes.">
 <meta name="twitter:image" content="https://rytdocs.com/og-image.png">
-<meta name="theme-color" content="#7c3aed">
+<meta name="theme-color" content="#0a0f24">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="alternate" type="application/atom+xml" title="rytdocs" href="/he/feed.xml">
-<link rel="stylesheet" href="/assets/site.css?v=a2aeb02c">
-<script>try{if((localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')document.documentElement.className='pre-dark'}catch(e){}</script>
-<style>html.pre-dark body{background:#0f172a;color:#e2e8f0}</style>
+<link rel="preload" href="/assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=d05bf680">
+<script>document.documentElement.classList.add('js');try{if((localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('pre-dark')}catch(e){}</script>
+<style>html.pre-dark body{background:#070b1c;color:#d3d8ec}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "בית", "item": "https://rytdocs.com/he/"}, {"@type": "ListItem", "position": 2, "name": "בלוג", "item": "https://rytdocs.com/he/blog/"}, {"@type": "ListItem", "position": 3, "name": "איך מקבלים תיעוד תוכנה לסטארטאפ בלי כותב טכני", "item": "https://rytdocs.com/he/blog/documentation-for-startups-without-a-technical-writer/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "איך מקבלים תיעוד תוכנה לסטארטאפ בלי כותב טכני", "description": "חמישה שלבים לתיעוד תוכנה בסטארטאפים בלי כותב טכני: שאלות אמיתיות, מדריך התחלה, בית פשוט, אחראים ו-Release Notes.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "he", "author": {"@type": "Organization", "name": "rytdocs", "url": "https://rytdocs.com/"}, "publisher": {"@type": "Organization", "name": "rytdocs", "url": "https://rytdocs.com/"}, "mainEntityOfPage": "https://rytdocs.com/he/blog/documentation-for-startups-without-a-technical-writer/", "image": "https://rytdocs.com/og-image.png", "keywords": "תיעוד תוכנה לסטארטאפים"}</script>
 </head>
 <body>
-<a class="skip" href="#main">דלגו לתוכן</a>
-<header class="site"><div class="container"><div class="bar">
+<div class="progress" id="progress" aria-hidden="true"></div><a class="skip" href="#main">דלגו לתוכן</a>
+<header class="site" id="hdr"><div class="container"><div class="bar">
 <a class="logo" href="/he/" aria-label="rytdocs, דף הבית" dir="ltr"><span class="gradient-text">ryt</span>docs</a>
 <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">תפריט</button>
 <nav class="main" id="mainNav" aria-label="Main">
@@ -43,8 +44,7 @@
 <label class="theme" title="מצב כהה"><input type="checkbox" id="themeToggle" aria-label="מצב כהה"><span class="track"></span><span class="knob" aria-hidden="true"></span></label>
 </nav></div></div></header>
 <main id="main">
-<article><div class="narrow page-hero" style="padding-bottom:0"><nav class="crumbs" aria-label="Breadcrumb"><a href="/he/">בית</a><span>/</span><a href="/he/blog/">בלוג</a><span>/</span><span aria-current="page">איך מקבלים תיעוד תוכנה לסטארטאפ בלי כותב טכני</span></nav><h1>איך מקבלים תיעוד תוכנה לסטארטאפ בלי כותב טכני</h1>
-<p class="meta" style="color:var(--muted)">מאת <bdi>rytdocs</bdi> &middot; <bdi>5</bdi> דקות קריאה</p></div>
+<article><section class="phero "><div class="narrow"><nav class="crumbs" aria-label="Breadcrumb"><a href="/he/">בית</a><span>/</span><a href="/he/blog/">בלוג</a><span>/</span><span aria-current="page">איך מקבלים תיעוד תוכנה לסטארטאפ בלי כותב טכני</span></nav><h1>איך מקבלים תיעוד תוכנה לסטארטאפ בלי כותב טכני</h1><p class="meta"><span>מדריך</span><span>מאת <bdi>rytdocs</bdi></span><span><bdi>5</bdi> דקות קריאה</span></p></div><svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,60 C260,120 520,10 780,46 C1040,82 1240,110 1440,58 L1440,110 L0,110 Z"/></svg></section>
 <div class="narrow prose">
 <p>לרוב סטארטאפי התוכנה אין כותב טכני, ורובם גם עוד לא צריכים כזה במשרה מלאה. מה שהם כן צריכים הוא תיעוד תוכנה שימנע מהמייסדים ומהמהנדסים לענות על אותן עשר שאלות בכל שבוע. הנה תוכנית שמתאימה לצוות קטן.</p>
 
@@ -73,16 +73,17 @@
 
 <div class="callout"><strong>מתי להביא כותב טכני.</strong> אם אתם רוצים יסוד יציב שנבנה פעם אחת ואז מתוחזק בקלילות, פרויקט תיעוד קצר ואחריו עדכונים מדי פעם הוא בדרך כלל המסלול החסכוני ביותר. ראו <a href="/he/for/startups/">תיעוד לסטארטאפים</a> ו<a href="/he/services/ongoing-documentation-support/">משאבים נוספים ותמיכה שוטפת</a>.</div>
 </div></article>
-<section class="block alt"><div class="container"><h2 class="title centered">עוד מדריכים</h2><div class="grid"><a class="card" href="/he/blog/what-does-a-technical-writer-do/"><h3>מה עושה כותב טכני? מדריך לחברות תוכנה</h3><span class="more">לקריאה &larr;</span></a><a class="card" href="/he/blog/types-of-software-documentation/"><h3>סוגי תיעוד תוכנה: רשימה מלאה לצוותי מוצר</h3><span class="more">לקריאה &larr;</span></a><a class="card" href="/he/blog/docs-as-code-or-help-center/"><h3>docs-as-code או פלטפורמת Help Center? איך בוחרים</h3><span class="more">לקריאה &larr;</span></a></div></div></section>
-<div class="container"><div class="band"><h2>ספרו לנו על הפרויקט</h2><p>הודעה קצרה מספיקה. נחזור אליכם עם שאלות או עם הצעה לצעד הבא.</p><a class="btn" href="/he/contact/">נתחיל שיחה</a></div></div>
+<section class="block alt"><div class="container"><div class="shead rv"><span class=eyebrow>בלוג</span><h2>עוד מדריכים</h2></div><div class="grid"><a class="post rv" href="/he/blog/what-does-a-technical-writer-do/"><span class="top"></span><div class="pb"><span class="tag">מדריך &middot; <bdi>6</bdi> דקות קריאה</span><h3>מה עושה כותב טכני? מדריך לחברות תוכנה</h3><span class="more">לקריאה <span aria-hidden="true">&larr;</span></span></div></a><a class="post rv" href="/he/blog/types-of-software-documentation/" style="transition-delay:0.08s"><span class="top"></span><div class="pb"><span class="tag">מדריך &middot; <bdi>6</bdi> דקות קריאה</span><h3>סוגי תיעוד תוכנה: רשימה מלאה לצוותי מוצר</h3><span class="more">לקריאה <span aria-hidden="true">&larr;</span></span></div></a><a class="post rv" href="/he/blog/docs-as-code-or-help-center/" style="transition-delay:0.16s"><span class="top"></span><div class="pb"><span class="tag">מדריך &middot; <bdi>6</bdi> דקות קריאה</span><h3>docs-as-code או פלטפורמת Help Center? איך בוחרים</h3><span class="more">לקריאה <span aria-hidden="true">&larr;</span></span></div></a></div></div></section>
+<div class="container"><div class="band rv"><h2>ספרו לנו על הפרויקט</h2><p>הודעה קצרה מספיקה. נחזור אליכם עם שאלות או עם הצעה לצעד הבא.</p><a class="btn" href="/he/contact/">נתחיל שיחה</a></div></div>
 </main>
 <footer class="site"><div class="container"><div class="cols">
+<div><a class="logo" href="/he/" dir="ltr" aria-label="rytdocs, דף הבית"><span class="gradient-text">ryt</span>docs</a><p class="about-f">תיעוד ופיתוח מבוססי AI. נכתב בידי אנשים, נבדק במוצר שלכם.</p></div>
 <div><h3>שירותים</h3><a href="/he/services/technical-writing/">כתיבה טכנית</a><a href="/he/services/documentation-websites/">אתרי תיעוד</a><a href="/he/services/documentation-development/">פיתוח תיעוד</a><a href="/he/services/api-developer-documentation/">תיעוד API ותיעוד למפתחים</a><a href="/he/services/user-guides-help-content/">מדריכי משתמש ותוכן עזרה</a><a href="/he/services/documentation-audit-strategy/">ביקורת ואסטרטגיית תיעוד</a><a href="/he/services/ai-ready-documentation/">תיעוד מוכן ל-AI</a><a href="/he/services/ongoing-documentation-support/">משאבים נוספים ותמיכה שוטפת</a><a href="/he/services/authoring-tool-support/">תמיכה בכלי כתיבה</a><a href="/he/services/web-and-app-development/">אתרים ואפליקציות</a></div>
-<div><h3>למי זה מתאים</h3><a href="/he/for/documentation-teams/">צוותי תיעוד</a><a href="/he/for/startups/">סטארטאפים</a><a href="/he/for/teams-short-on-writers/">צוותים שחסרים להם כותבים</a><a href="/he/for/israeli-tech-companies/">חברות הייטק ישראליות</a><h3 style="margin-top:1rem">החברה</h3><a href="/he/about/">אודות</a><a href="/he/contact/">צור קשר</a><a href="/he/blog/">בלוג</a></div>
+<div><h3>למי זה מתאים</h3><a href="/he/for/documentation-teams/">צוותי תיעוד</a><a href="/he/for/startups/">סטארטאפים</a><a href="/he/for/teams-short-on-writers/">צוותים שחסרים להם כותבים</a><a href="/he/for/israeli-tech-companies/">חברות הייטק ישראליות</a><h3 style="margin-top:1.4rem">החברה</h3><a href="/he/about/">אודות</a><a href="/he/contact/">צור קשר</a><a href="/he/blog/">בלוג</a></div>
 <div><h3>מאמרים אחרונים</h3><a href="/he/blog/what-does-a-technical-writer-do/">מה עושה כותב טכני בחברת תוכנה?</a><a href="/he/blog/types-of-software-documentation/">סוגי תיעוד תוכנה: רשימה מלאה</a><a href="/he/blog/documentation-for-startups-without-a-technical-writer/">איך מקבלים תיעוד תוכנה לסטארטאפ בלי כותב טכני</a><a href="/he/blog/docs-as-code-or-help-center/">docs-as-code או פלטפורמת Help Center? איך בוחרים</a></div>
-</div><div class="legal">&copy; 2026 rytdocs &middot; <a style="display:inline" href="/he/privacy/">פרטיות</a> &middot; <a style="display:inline" href="/he/terms/">תנאי שימוש</a></div></div></footer>
-<script src="/assets/site.js?v=a2aeb02c" defer></script>
-<script src="/assets/analytics.js?v=a2aeb02c" defer></script>
+</div><div class="legal"><span>&copy; 2026 rytdocs</span><a href="/he/privacy/">פרטיות</a><a href="/he/terms/">תנאי שימוש</a></div></div></footer>
+<script src="/assets/site.js?v=d05bf680" defer></script>
+<script src="/assets/analytics.js?v=d05bf680" defer></script>
 <div class="cookie-banner" id="cookieBanner" hidden role="region" aria-label="אנו משתמשים בעוגיות אנליטיקה רק בהסכמתכם."><p>אנו משתמשים בעוגיות אנליטיקה רק בהסכמתכם. <a href="/he/privacy/">מדיניות הפרטיות</a></p><div class="cb-actions"><button type="button" data-cookie="no">דחייה</button><button type="button" class="primary" data-cookie="yes">אישור</button></div></div>
 </body>
 </html>
