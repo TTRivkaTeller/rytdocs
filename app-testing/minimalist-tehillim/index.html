@@ -364,8 +364,8 @@ html[data-nav="h"] #next:not(.final) svg{transform:rotate(90deg)}   /* the down 
 .tour-tap::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;opacity:0;animation:tripple 2s ease-out infinite}
 @keyframes ttap{0%{transform:translate(26px,30px) scale(1);opacity:0}20%{opacity:1}40%{transform:translate(0,0) scale(1)}50%{transform:translate(0,0) scale(.72)}62%{transform:translate(0,0) scale(1)}85%{opacity:1}100%{transform:translate(0,0) scale(1);opacity:0}}
 @keyframes tripple{0%,48%{transform:scale(1);opacity:0}50%{opacity:.9}80%,100%{transform:scale(2.6);opacity:0}}
-[data-tour="on"]{animation:tpress 2s ease-in-out infinite}
-@keyframes tpress{0%,46%,62%,100%{transform:none}50%{transform:scale(.96)}}
+.tour.settling .tour-block{background:rgba(14,22,44,.55)}   /* while a list slides up: dimmed, ring and dot wait until it has settled */
+.tour.settling .tour-ring,.tour.settling .tour-tap{visibility:hidden}
 .tour-ring{position:fixed;border-radius:20px;border:3px solid var(--accent);pointer-events:none;box-shadow:0 0 0 200vmax rgba(14,22,44,.55)}
 .tour-ring::after{content:'';position:absolute;inset:-3px;border-radius:inherit;animation:tring 1.4s ease-out infinite}
 @keyframes tring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
@@ -383,7 +383,7 @@ html[data-nav="h"] #next:not(.final) svg{transform:rotate(90deg)}   /* the down 
 .tour-icon{display:block;width:64px;height:64px;border-radius:16px;margin:0 auto 14px;box-shadow:var(--shadow)}
 .tour-icon[hidden]{display:none}
 .tour-skip{background:none;border:0;color:var(--accent);font:inherit;font-size:15px;font-weight:600;padding:10px 6px;cursor:pointer}
-@media (prefers-reduced-motion: reduce){ .tour-ring::after,.tour-card,[data-tour="on"]{animation:none} .tour-tap,.tour-tap::after{animation:none;opacity:1} }
+@media (prefers-reduced-motion: reduce){ .tour-ring::after,.tour-card{animation:none} .tour-tap,.tour-tap::after{animation:none;opacity:1} }
 .scrim{position:fixed;inset:0;background:rgba(14,22,44,.45);z-index:10;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .sheet{
   position:fixed;left:0;right:0;bottom:0;z-index:11;margin:0 auto;max-width:720px;max-height:90%;
@@ -845,7 +845,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
       <button class="btn" id="licBtn" data-i="enterCode"></button>
     </div>
     <p class="about" id="about"></p>
-    <p class="about build" id="buildTxt">Build 2026-12-06 10:19 UTC</p>
+    <p class="about build" id="buildTxt">Build 2026-12-06 10:36 UTC</p>
   </div>
 </section>
 
@@ -2395,13 +2395,13 @@ var TOUR_STEPS = {                                 /* sheet: the step opens the 
   picker:   {sel:'#openPicker', k:'tourPicker', pre:tourHome},
   aliyos:   {sel:'#chips', k:'tourAliyos', pre:tourHome},
   perek:    {sel:'#openPicker', k:'tourPerek', pre:tourHome},
-  all:      {sel:'#plist', k:'tourAll', sheet:true, card:'bottom', pre:function(){ tourOpenList('all'); }},
-  ways:     {sel:'#pkView', k:'tourWays', sheet:true, when:function(){ return SETS; }, pre:function(){ tourOpenList('all'); }},
+  all:      {sel:'#plist', k:'tourAll', sheet:true, card:'bottom', nodot:true, pre:function(){ tourOpenList('all'); }},
+  ways:     {sel:'#pkView', dot:'[data-v="week"]', k:'tourWays', sheet:true, when:function(){ return SETS; }, pre:function(){ tourOpenList('all'); }},
   edit:     {sel:'#selToggle', k:'tourEdit', sheet:true, pre:function(){ tourOpenList('all'); }},
-  mark:     {sel:'#viewAll .cell[data-slug="p1"], #viewAll .cell[data-slug="p2"], #viewAll .cell[data-slug="p3"]', all:true, k:'tourMark', sheet:true, pre:function(){ tourOpenList('all', true); tourMarkSome(); }},
-  apply:    {sel:'#selbar', k:'tourApply', sheet:true, pre:function(){ tourOpenList('all', true); tourMarkSome(); }},
-  week:     {sel:'#viewWeek .stile.today', k:'tourWeek', sheet:true, scroll:true, when:function(){ return SETS; }, pre:function(){ tourOpenList('week'); }},
-  month:    {sel:'#viewMonth .stile.today', k:'tourMonth', sheet:true, scroll:true, when:function(){ return SETS && monthAvailable(); }, pre:function(){ tourOpenList('month'); }},
+  mark:     {sel:'#viewAll .cell[data-slug="p1"], #viewAll .cell[data-slug="p2"], #viewAll .cell[data-slug="p3"]', all:true, dot:'#viewAll .cell[data-slug="p2"]', k:'tourMark', sheet:true, pre:function(){ tourOpenList('all', true); tourMarkSome(); }},
+  apply:    {sel:'#selbar', dot:'#selApply', k:'tourApply', sheet:true, pre:function(){ tourOpenList('all', true); tourMarkSome(); }},
+  week:     {sel:'#viewWeek .stile.today', dot:'.sg-start', k:'tourWeek', sheet:true, scroll:true, when:function(){ return SETS; }, pre:function(){ tourOpenList('week'); }},
+  month:    {sel:'#viewMonth .stile.today', dot:'.sg-start', k:'tourMonth', sheet:true, scroll:true, when:function(){ return SETS && monthAvailable(); }, pre:function(){ tourOpenList('month'); }},
   next:     {sel:'#next', k:'tourNext', pre:tourHome},
   tick:     {sel:'#next', k:'tourTick', pre:tourHome},
   back:     {sel:'#back, #backH', k:'tourBack', pre:tourHome},
@@ -2503,7 +2503,7 @@ function tourStart(){
   tourList.unshift({hello: true, k: 'tourHello'});   /* a welcome card first, not counted as a step */
   tourOn = true; tourPos = 0; $('#tour').hidden = false; tourStep();
 }
-var tourTargets = [];
+var tourTargets = [], tourDot = null;
 function tourClear(){ tourTargets.forEach(function(e){ e.removeAttribute('data-tour'); }); tourTargets = []; tourTarget = null; }
 function tourStep(){
   tourClear();
@@ -2518,15 +2518,19 @@ function tourStep(){
     $('#tourGo').focus({preventScroll:true, focusVisible:false}); return;
   }
   $('#tourIcon').hidden = true;
+  var wasOpen = openId === 'picker';
   if (t.pre) t.pre();
   var es = t.all ? tourEls(t.sel) : [tourEl(t.sel)].filter(tourShown), e = es[0];
   if (!e){ tourList.splice(tourPos, 1); tourStep(); return; }   /* not on screen after all: drop it, so the count stays right */
   if (t.scroll && e.scrollIntoView) e.scrollIntoView({block:'center'});
+  tourDot = t.nodot ? null : ((t.dot && ((e.querySelector && e.querySelector(t.dot)) || document.querySelector(t.dot))) || e);
   tourTarget = e; tourTargets = es; es.forEach(function(x){ x.setAttribute('data-tour', 'on'); });   /* an attribute, not a class: render() rewrites some buttons' className */
   var last = tourPos === tourList.length - 1;
   $('#tourStep').textContent = I('tourStepN', {i: tourPos, n: tourList.length - 1});
   $('#tourGo').textContent = I(last ? 'tourDone' : 'tourGo'); $('#tourSkip').hidden = last;
-  tourPlace(); if (t.sheet) setTimeout(tourPlace, 320);   /* the list slides up: place again once it has settled */
+  var tr = $('#tour'); tr.classList.remove('settling');
+  if (t.sheet && !wasOpen){ tr.classList.add('settling'); setTimeout(function(){ tr.classList.remove('settling'); tourPlace(); }, 380); }   /* the list is sliding up: show the ring only once it has settled */
+  tourPlace(); if (t.sheet) setTimeout(tourPlace, 420);
   $('#tourGo').focus({preventScroll:true, focusVisible:false});
 }
 function tourGo(){ tourPos++; tourStep(); }
@@ -2535,12 +2539,13 @@ function tourPlace(){
   var r = tourTargets.reduce(function(u, e){ var b = e.getBoundingClientRect(); return u ? {left:Math.min(u.left, b.left), top:Math.min(u.top, b.top), right:Math.max(u.right, b.right), bottom:Math.max(u.bottom, b.bottom)} : {left:b.left, top:b.top, right:b.right, bottom:b.bottom}; }, null), p = 8, W = window.innerWidth, H = window.innerHeight, t = tourList[tourPos] || {};
   var x1 = Math.max(0, r.left - p), y1 = Math.max(0, r.top - p), x2 = Math.min(W, r.right + p), y2 = Math.min(H, r.bottom + p);
   var g = $('#tourRing').style; g.left = x1 + 'px'; g.top = y1 + 'px'; g.width = Math.max(0, x2 - x1) + 'px'; g.height = Math.max(0, y2 - y1) + 'px';
-  var d = $('#tourTap').style; d.left = ((x1 + x2) / 2) + 'px'; d.top = ((y1 + y2) / 2) + 'px';
+  var d = $('#tourTap').style, dr = tourDot ? tourDot.getBoundingClientRect() : null;
+  d.display = dr ? '' : 'none'; if (dr){ d.left = ((dr.left + dr.right) / 2) + 'px'; d.top = ((dr.top + dr.bottom) / 2) + 'px'; }      /* the dot taps the control itself, not the middle of its area */
   var c = $('#tourCard').style, low = t.card ? t.card === 'top' : (y1 + y2) / 2 > H / 2;
   c.top = low ? 'calc(16px + env(safe-area-inset-top,0px))' : ''; c.bottom = low ? '' : 'calc(16px + env(safe-area-inset-bottom,0px))';
 }
 function tourEnd(){
-  tourClear(); tourHome(); tourOn = false; tourList = []; $('#tour').hidden = true; $('#tour').classList.remove('hello');
+  tourClear(); tourHome(); tourOn = false; $('#tour').classList.remove('settling'); tourList = []; $('#tour').hidden = true; $('#tour').classList.remove('hello');
   META.tour = TOUR_VER; metaSave(); restoreFocus();
 }
 function maybeTour(){
@@ -2593,7 +2598,7 @@ extrasInit();
    no reading history, no cookies. Skipped if the browser says Do Not Track, on localhost, or after visiting any page of the site once with ?notrack. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 10:19 UTC';
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 10:36 UTC';
     if (!U || U.indexOf('__') === 0) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
@@ -2628,7 +2633,7 @@ extrasInit();
    platform, browser family, installed-or-tab, language, build. Nothing else, and only when the tester presses Send. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 10:19 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 10:36 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
     if (!U || U.indexOf('__') === 0) return;
     if (!BUNDLE && /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
     var T = {
