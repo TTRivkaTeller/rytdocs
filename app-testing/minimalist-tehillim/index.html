@@ -365,7 +365,8 @@ html[data-nav="h"] #next:not(.final) svg{transform:rotate(90deg)}   /* the down 
 @keyframes tring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
 .tour-card{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--surface);color:var(--ink);border-radius:20px;padding:16px 18px 10px;box-shadow:var(--shadow);pointer-events:auto;animation:up .24s cubic-bezier(.2,.8,.3,1)}
 .tour-step{font-size:13px;color:var(--muted);margin:0 0 4px}
-.tour-txt{font-size:18px;font-weight:700;margin:0 0 6px;line-height:1.4}
+.tour-txt{font-size:19px;font-weight:700;margin:0 0 4px;line-height:1.3;text-wrap:balance}
+.tour-sub{font-size:16px;color:var(--muted);margin:0 0 8px;line-height:1.5;text-wrap:pretty}
 .tour-acts{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .tour-go{width:auto;min-height:44px;padding:0 22px;margin-inline-start:auto}
 .tour-skip{background:none;border:0;color:var(--accent);font:inherit;font-size:15px;font-weight:600;padding:10px 6px;cursor:pointer}
@@ -653,7 +654,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
   <div class="tour-tap" id="tourTap" aria-hidden="true"></div>
   <section class="tour-card" id="tourCard" role="dialog" aria-label="Quick tour">
     <p class="tour-step" id="tourStep"></p>
-    <p class="tour-txt" id="tourTxt" aria-live="polite"></p>
+    <div aria-live="polite"><p class="tour-txt" id="tourTitle"></p><p class="tour-sub" id="tourTxt"></p></div>
     <div class="tour-acts"><button class="tour-skip" id="tourSkip" data-i="tourSkip"></button><button class="btn solid tour-go" id="tourGo"></button></div>
   </section>
 </div>
@@ -829,7 +830,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
       <button class="btn" id="licBtn" data-i="enterCode"></button>
     </div>
     <p class="about" id="about"></p>
-    <p class="about build" id="buildTxt">Build 2026-12-06 08:22 UTC</p>
+    <p class="about build" id="buildTxt">Build 2026-12-06 08:44 UTC</p>
   </div>
 </section>
 
@@ -899,18 +900,28 @@ Object.assign(I18N.en, {exitTitle:'Leave the app?', exitRec:'Your recording will
   rateTitle:'Enjoying Leiner Trainer?', rateText:'A rating helps other readers find the app.', rateYes:'Rate the app', rateLater:'Not now',
   rateApp:'Rate the app', rateSub:'Opens the Play Store', rateBtn:'Rate', shareApp:'Share the app', shareSub:'Send it to someone who would like it', shareBtn:'Share',
   shareText:'Leiner Trainer: practise Torah reading, one passuk at a time.', shareCopied:'Link copied',
-  tourStepN:'Step {i} of {n}', tourNext:'This arrow moves to the next passuk, or just swipe. The arrow above the passuk goes back.',
-  tourMode:'Choose what shows: nikud and taamim, nikud only, or plain text as in the sefer Torah.', tourPicker:'Choose any parsha here, or this week\'s.',
-  tourRec:'Record yourself leining. Tap again to stop.', tourRecs:'Your recordings: listen back and follow along passuk by passuk, or save the file.',
-  tourSettings:'Settings: text size, font, colours, language and more.', tourSkip:'Skip', tourGo:'Next', tourDone:'Start reading'});
+  tourStepN:'{i} of {n}',
+  tourNextT:'On to the next passuk', tourNext:'Tap the arrow, or swipe, whenever you\'re ready.',
+  tourBackT:'Back a passuk', tourBack:'Want to try that one again? Tap the arrow above the passuk.',
+  tourModeT:'Nikud and taamim', tourMode:'Start with everything showing, then hide them to read it like a sefer Torah.',
+  tourPickerT:'Choose a parsha', tourPicker:'Pick any parsha here, or jump straight to this week\'s parsha.',
+  tourRecT:'Record yourself', tourRec:'Tap to record your leining, and tap again when you\'re done.',
+  tourRecsT:'Listen back', tourRecs:'Your recordings are kept here. Play one and the passukim move along with it.',
+  tourSettingsT:'Make it yours', tourSettings:'Change the text size, font, colours and language in Settings.',
+  tourSkip:'Skip', tourGo:'Next', tourDone:'Let\'s go'});
 Object.assign(I18N.he, {exitTitle:'לצאת מהאפליקציה?', exitRec:'ההקלטה תישמר לפני היציאה.', exitYes:'יציאה', exitNo:'נשארים',
   rateTitle:'Leiner Trainer מועילה לכם?', rateText:'דירוג עוזר לקוראים אחרים למצוא את האפליקציה.', rateYes:'דרגו את האפליקציה', rateLater:'לא עכשיו',
   rateApp:'דרגו את האפליקציה', rateSub:'נפתח בחנות Play', rateBtn:'דירוג', shareApp:'שתפו את האפליקציה', shareSub:'שלחו למי שיכול להתעניין בה', shareBtn:'שיתוף',
   shareText:'Leiner Trainer: תרגול קריאה בתורה, פסוק בפסוק.', shareCopied:'הקישור הועתק',
-  tourStepN:'שלב {i} מתוך {n}', tourNext:'החץ הזה עובר לפסוק הבא, או פשוט מחליקים. החץ שמעל הפסוק מחזיר אחורה.',
-  tourMode:'בוחרים מה יוצג: ניקוד וטעמים, ניקוד בלבד, או טקסט ללא ניקוד כמו בספר תורה.', tourPicker:'כאן בוחרים כל פרשה, או את פרשת השבוע.',
-  tourRec:'מקליטים את עצמכם קוראים. לחיצה נוספת עוצרת.', tourRecs:'ההקלטות שלכם: מקשיבים ועוקבים פסוק אחר פסוק, או שומרים את הקובץ.',
-  tourSettings:'הגדרות: גודל טקסט, גופן, צבעים, שפה ועוד.', tourSkip:'דילוג', tourGo:'הבא', tourDone:'מתחילים לקרוא'});
+  tourStepN:'{i} מתוך {n}',
+  tourNextT:'ממשיכים לפסוק הבא', tourNext:'לוחצים על החץ, או מחליקים, מתי שמוכנים.',
+  tourBackT:'חוזרים פסוק אחורה', tourBack:'רוצים לנסות שוב? לוחצים על החץ שמעל הפסוק.',
+  tourModeT:'ניקוד וטעמים', tourMode:'מתחילים עם הכול, ואחר כך מסתירים כדי לקרוא כמו בספר תורה.',
+  tourPickerT:'בחירת פרשה', tourPicker:'כאן בוחרים כל פרשה, או קופצים ישר לפרשת השבוע.',
+  tourRecT:'הקלטה', tourRec:'לוחצים כדי להקליט את הקריאה, ושוב כשמסיימים.',
+  tourRecsT:'האזנה', tourRecs:'כאן נשמרות ההקלטות. מפעילים אחת, והפסוקים מתקדמים יחד איתה.',
+  tourSettingsT:'בהתאמה אישית', tourSettings:'משנים גודל טקסט, גופן, צבעים ושפה בהגדרות.',
+  tourSkip:'דילוג', tourGo:'הבא', tourDone:'בואו נתחיל'});
 function lang(){ return settings.lang === 'en' ? 'en' : 'he'; }
 function appName(){ return lang() === 'he' && CFG.nameHe ? CFG.nameHe : CFG.name; }   /* Leiner Trainer stays English in Hebrew */
 function I(k, v){
@@ -2331,7 +2342,7 @@ function applyText(){
 var META_KEY = CFG.key + ':meta', META = {};
 var RATE = CFG.rate || null, TOUR_VER = CFG.tourVer || 0;
 var visMs = 0, visSince = document.hidden ? 0 : Date.now(), checkT = null, askedThisSession = false, tourOn = false, tourList = [], tourPos = 0, tourTarget = null, dlgAct = null;
-var TOUR = [{sel:'#next', k:'tourNext'}, {sel:'[data-key="mode"]', k:'tourMode'}, {sel:'#openPicker', k:'tourPicker'}, {sel:'#recBtn', k:'tourRec'}, {sel:'#recsBtn', k:'tourRecs'}, {sel:'#openSettings', k:'tourSettings'}];
+var TOUR = [{sel:'#next', k:'tourNext'}, {sel:'#back, #backH', k:'tourBack'}, {sel:'[data-key="mode"]', k:'tourMode'}, {sel:'#openPicker', k:'tourPicker'}, {sel:'#recBtn', k:'tourRec'}, {sel:'#recsBtn', k:'tourRecs'}, {sel:'#openSettings', k:'tourSettings'}];
 var NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 function plugin(n){ var P = window.Capacitor && window.Capacitor.Plugins; return (P && P[n]) || null; }
 function metaRead(){ try{ META = JSON.parse(localStorage.getItem(META_KEY) || 'null') || {}; }catch(e){ META = {}; } }
@@ -2409,7 +2420,7 @@ function tourStep(){
   tourTarget = e; e.setAttribute('data-tour', 'on');   /* an attribute, not a class: render() rewrites some buttons' className */
   var last = tourPos === tourList.length - 1;
   $('#tourStep').textContent = I('tourStepN', {i: tourPos + 1, n: tourList.length});
-  $('#tourTxt').textContent = I(t.k); $('#tourCard').dir = lang() === 'he' ? 'rtl' : 'ltr';
+  $('#tourTitle').textContent = I(t.k + 'T'); $('#tourTxt').textContent = I(t.k); $('#tourCard').dir = lang() === 'he' ? 'rtl' : 'ltr';
   $('#tourGo').textContent = I(last ? 'tourDone' : 'tourGo'); $('#tourSkip').hidden = last;
   tourPlace(); $('#tourGo').focus({preventScroll:true, focusVisible:false});
 }
@@ -2477,7 +2488,7 @@ extrasInit();
    no reading history, no cookies. Skipped if the browser says Do Not Track, on localhost, or after visiting any page of the site once with ?notrack. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:22 UTC';
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:44 UTC';
     if (!U || U.indexOf('__') === 0) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
@@ -2512,7 +2523,7 @@ extrasInit();
    platform, browser family, installed-or-tab, language, build. Nothing else, and only when the tester presses Send. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:22 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:44 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
     if (!U || U.indexOf('__') === 0) return;
     if (!BUNDLE && /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
     var T = {
