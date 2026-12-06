@@ -424,7 +424,7 @@ def build_lang(lang):
     page(lang, '/contact/', t['contact_title'], t['contact_desc'], body, current='contact', ld=[crld, {'@context': 'https://schema.org', '@type': 'ContactPage', 'name': t['contact_h1'], 'url': BASE + u(lang, '/contact/'), 'inLanguage': lang}], priority='0.6')
 
     crh, crld = cr([(t['f_privacy'], '/privacy/')])
-    body = f'''{phero(f'{crh}<h1>{t["priv_h1"]}</h1><p class="meta"><span>{t["updated"]}</span></p>', narrow=True)}<div class="narrow prose legal">{t['priv_body'].format(contact=u(lang, '/contact/'))}</div>'''
+    body = f'''{phero(f'{crh}<h1>{t["priv_h1"]}</h1><p class="meta"><span>{t["priv_updated"]}</span></p>', narrow=True)}<div class="narrow prose legal">{t['priv_body'].format(contact=u(lang, '/contact/'))}</div>'''
     page(lang, '/privacy/', t['priv_title'], t['priv_desc'], body, ld=[crld], priority='0.3')
     crh, crld = cr([(t['f_terms'], '/terms/')])
     body = f'''{phero(f'{crh}<h1>{t["terms_h1"]}</h1><p class="meta"><span>{t["updated"]}</span></p>', narrow=True)}<div class="narrow prose legal">{t['terms_body'].format(contact=u(lang, '/contact/'))}</div>'''
