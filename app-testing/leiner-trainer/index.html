@@ -839,7 +839,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
       <button class="btn" id="licBtn" data-i="enterCode"></button>
     </div>
     <p class="about" id="about"></p>
-    <p class="about build" id="buildTxt">Build 2026-12-06 08:56 UTC</p>
+    <p class="about build" id="buildTxt">Build 2026-12-06 08:59 UTC</p>
   </div>
 </section>
 
@@ -2353,7 +2353,7 @@ function applyText(){
 var META_KEY = CFG.key + ':meta', META = {};
 var RATE = CFG.rate || null, TOUR_VER = CFG.tourVer || 0;
 var visMs = 0, visSince = document.hidden ? 0 : Date.now(), checkT = null, askedThisSession = false, tourOn = false, tourList = [], tourPos = 0, tourTarget = null, dlgAct = null;
-var TOUR = [{sel:'#next', k:'tourNext'}, {sel:'#back, #backH', k:'tourBack'}, {sel:'[data-key="mode"]', k:'tourMode'}, {sel:'#openPicker', k:'tourPicker'}, {sel:'#recBtn', k:'tourRec'}, {sel:'#recsBtn', k:'tourRecs'}, {sel:'#openSettings', k:'tourSettings'}];
+var TOUR = [{sel:'#openPicker', k:'tourPicker'}, {sel:'#next', k:'tourNext'}, {sel:'#back, #backH', k:'tourBack'}, {sel:'[data-key="mode"]', k:'tourMode'}, {sel:'#recBtn', k:'tourRec'}, {sel:'#recsBtn', k:'tourRecs'}, {sel:'#openSettings', k:'tourSettings'}];
 var NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 function plugin(n){ var P = window.Capacitor && window.Capacitor.Plugins; return (P && P[n]) || null; }
 function metaRead(){ try{ META = JSON.parse(localStorage.getItem(META_KEY) || 'null') || {}; }catch(e){ META = {}; } }
@@ -2509,7 +2509,7 @@ extrasInit();
    no reading history, no cookies. Skipped if the browser says Do Not Track, on localhost, or after visiting any page of the site once with ?notrack. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:56 UTC';
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:59 UTC';
     if (!U || U.indexOf('__') === 0) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
@@ -2544,7 +2544,7 @@ extrasInit();
    platform, browser family, installed-or-tab, language, build. Nothing else, and only when the tester presses Send. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:56 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:59 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
     if (!U || U.indexOf('__') === 0) return;
     if (!BUNDLE && /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
     var T = {
