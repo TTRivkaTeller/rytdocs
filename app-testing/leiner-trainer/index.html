@@ -370,6 +370,13 @@ html[data-nav="h"] #next:not(.final) svg{transform:rotate(90deg)}   /* the down 
 .tour-sub{font-size:16px;color:var(--muted);margin:0 0 8px;line-height:1.5;text-wrap:pretty}
 .tour-acts{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .tour-go{width:auto;min-height:44px;padding:0 22px;margin-inline-start:auto}
+/* welcome card: centred, whole screen dimmed, nothing highlighted */
+.tour.hello .tour-block{background:rgba(14,22,44,.55)}
+.tour.hello .tour-ring,.tour.hello .tour-tap,.tour.hello .tour-step{display:none}
+.tour.hello .tour-card{top:0 !important;bottom:0 !important;height:fit-content;margin:auto;text-align:center;padding:24px 22px 14px}
+.tour.hello .tour-txt{font-size:22px;margin-bottom:8px}
+.tour-icon{display:block;width:64px;height:64px;border-radius:16px;margin:0 auto 14px;box-shadow:var(--shadow)}
+.tour-icon[hidden]{display:none}
 .tour-skip{background:none;border:0;color:var(--accent);font:inherit;font-size:15px;font-weight:600;padding:10px 6px;cursor:pointer}
 @media (prefers-reduced-motion: reduce){ .tour-ring::after,.tour-card,[data-tour="on"]{animation:none} .tour-tap,.tour-tap::after{animation:none;opacity:1} }
 .scrim{position:fixed;inset:0;background:rgba(14,22,44,.45);z-index:10;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -654,6 +661,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
   <div class="tour-ring" id="tourRing"></div>
   <div class="tour-tap" id="tourTap" aria-hidden="true"></div>
   <section class="tour-card" id="tourCard" role="dialog" aria-label="Quick tour">
+    <img class="tour-icon" id="tourIcon" alt="" hidden>
     <p class="tour-step" id="tourStep"></p>
     <div aria-live="polite"><p class="tour-txt" id="tourTitle"></p><p class="tour-sub" id="tourTxt"></p></div>
     <div class="tour-acts"><button class="tour-skip" id="tourSkip" data-i="tourSkip"></button><button class="btn solid tour-go" id="tourGo"></button></div>
@@ -831,7 +839,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
       <button class="btn" id="licBtn" data-i="enterCode"></button>
     </div>
     <p class="about" id="about"></p>
-    <p class="about build" id="buildTxt">Build 2026-12-06 08:44 UTC</p>
+    <p class="about build" id="buildTxt">Build 2026-12-06 08:56 UTC</p>
   </div>
 </section>
 
@@ -902,6 +910,7 @@ Object.assign(I18N.en, {exitTitle:'Leave the app?', exitRec:'Your recording will
   rateApp:'Rate the app', rateSub:'Opens the Play Store', rateBtn:'Rate', shareApp:'Share the app', shareSub:'Send it to someone who would like it', shareBtn:'Share',
   shareText:'Leiner Trainer: practise Torah reading, one passuk at a time.', shareCopied:'Link copied',
   tourStepN:'{i} of {n}',
+  tourHelloT:'Welcome to Leiner Trainer', tourHello:'Here\'s a quick look around. It takes less than a minute.', tourShow:'Show me around',
   tourNextT:'On to the next passuk', tourNext:'Tap the arrow, or swipe, whenever you\'re ready.',
   tourBackT:'Back a passuk', tourBack:'Want to try that one again? Tap the arrow above the passuk.',
   tourModeT:'Nikud and taamim', tourMode:'Start with everything showing, then hide them to read it like a sefer Torah.',
@@ -915,6 +924,7 @@ Object.assign(I18N.he, {exitTitle:'לצאת מהאפליקציה?', exitRec:'ה�
   rateApp:'דרגו את האפליקציה', rateSub:'נפתח בחנות Play', rateBtn:'דירוג', shareApp:'שתפו את האפליקציה', shareSub:'שלחו למי שיכול להתעניין בה', shareBtn:'שיתוף',
   shareText:'Leiner Trainer: תרגול קריאה בתורה, פסוק בפסוק.', shareCopied:'הקישור הועתק',
   tourStepN:'{i} מתוך {n}',
+  tourHelloT:'ברוכים הבאים ל-Leiner Trainer', tourHello:'הנה סיור קצר באפליקציה. זה לוקח פחות מדקה.', tourShow:'הראו לי',
   tourNextT:'ממשיכים לפסוק הבא', tourNext:'לוחצים על החץ, או מחליקים, מתי שמוכנים.',
   tourBackT:'חוזרים פסוק אחורה', tourBack:'רוצים לנסות שוב? לוחצים על החץ שמעל הפסוק.',
   tourModeT:'ניקוד וטעמים', tourMode:'מתחילים עם הכול, ואחר כך מסתירים כדי לקרוא כמו בספר תורה.',
@@ -2410,18 +2420,28 @@ function tourEl(sel){ var all = document.querySelectorAll(sel); for (var i = 0; 
 function tourStart(){
   tourList = TOUR.filter(function(t){ return tourShown(tourEl(t.sel)); });
   if (!tourList.length){ tourEnd(); return; }
+  tourList.unshift({hello: true, k: 'tourHello'});   /* a welcome card first, not counted as a step */
   tourOn = true; tourPos = 0; $('#tour').hidden = false; tourStep();
 }
 function tourClear(){ if (tourTarget) tourTarget.removeAttribute('data-tour'); tourTarget = null; }
 function tourStep(){
   tourClear();
   if (tourPos >= tourList.length){ tourEnd(); return; }
-  var t = tourList[tourPos], e = tourEl(t.sel);
+  var t = tourList[tourPos], dir = lang() === 'he' ? 'rtl' : 'ltr';
+  $('#tour').classList.toggle('hello', !!t.hello); $('#tourCard').dir = dir;
+  $('#tourTitle').textContent = I(t.k + 'T'); $('#tourTxt').textContent = I(t.k);
+  if (t.hello){
+    var ic = document.querySelector('link[rel="apple-touch-icon"]') || (STORE && document.querySelector('link[rel="icon"]'));   /* a sharp icon only (the offline file has just a 32px favicon) */
+    if (ic) $('#tourIcon').src = ic.href; $('#tourIcon').hidden = !ic;
+    $('#tourGo').textContent = I('tourShow'); $('#tourSkip').hidden = false;
+    $('#tourGo').focus({preventScroll:true, focusVisible:false}); return;
+  }
+  $('#tourIcon').hidden = true;
+  var e = tourEl(t.sel);
   if (!tourShown(e)){ tourPos++; tourStep(); return; }
   tourTarget = e; e.setAttribute('data-tour', 'on');   /* an attribute, not a class: render() rewrites some buttons' className */
   var last = tourPos === tourList.length - 1;
-  $('#tourStep').textContent = I('tourStepN', {i: tourPos + 1, n: tourList.length});
-  $('#tourTitle').textContent = I(t.k + 'T'); $('#tourTxt').textContent = I(t.k); $('#tourCard').dir = lang() === 'he' ? 'rtl' : 'ltr';
+  $('#tourStep').textContent = I('tourStepN', {i: tourPos, n: tourList.length - 1});
   $('#tourGo').textContent = I(last ? 'tourDone' : 'tourGo'); $('#tourSkip').hidden = last;
   tourPlace(); $('#tourGo').focus({preventScroll:true, focusVisible:false});
 }
@@ -2436,7 +2456,7 @@ function tourPlace(){
   c.top = low ? 'calc(16px + env(safe-area-inset-top,0px))' : ''; c.bottom = low ? '' : 'calc(16px + env(safe-area-inset-bottom,0px))';
 }
 function tourEnd(){
-  tourClear(); tourOn = false; tourList = []; $('#tour').hidden = true;
+  tourClear(); tourOn = false; tourList = []; $('#tour').hidden = true; $('#tour').classList.remove('hello');
   META.tour = TOUR_VER; metaSave(); restoreFocus();
 }
 function maybeTour(){
@@ -2489,7 +2509,7 @@ extrasInit();
    no reading history, no cookies. Skipped if the browser says Do Not Track, on localhost, or after visiting any page of the site once with ?notrack. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:44 UTC';
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:56 UTC';
     if (!U || U.indexOf('__') === 0) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
@@ -2524,7 +2544,7 @@ extrasInit();
    platform, browser family, installed-or-tab, language, build. Nothing else, and only when the tester presses Send. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:44 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:56 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
     if (!U || U.indexOf('__') === 0) return;
     if (!BUNDLE && /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
     var T = {
