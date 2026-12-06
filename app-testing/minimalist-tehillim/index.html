@@ -345,6 +345,31 @@ html[data-nav="h"] #next:not(.final) svg{transform:rotate(90deg)}   /* the down 
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.danger{color:#F2A8A2}}
 
 /* sheets */
+.dlg-wrap{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(14,22,44,.45)}
+.dlg-wrap[hidden]{display:none}
+.dlg{background:var(--surface);color:var(--ink);border-radius:22px;padding:24px 22px 20px;max-width:360px;width:100%;box-shadow:var(--shadow)}
+.dlg h2{font-size:20px;margin:0 0 8px;font-weight:700}
+.dlg p{margin:0 0 18px;color:var(--muted);line-height:1.5;font-size:15.5px}
+.dlg-acts{display:grid;gap:10px}
+.tour{position:fixed;inset:0;z-index:40;pointer-events:none}
+.tour[hidden]{display:none}
+.tour-block{position:fixed;inset:0;background:transparent;pointer-events:auto}
+.tour-tap{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.85);border:2px solid var(--accent);box-shadow:0 4px 14px rgba(14,22,44,.35);pointer-events:none;animation:ttap 2s ease-in-out infinite}
+.tour-tap::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;opacity:0;animation:tripple 2s ease-out infinite}
+@keyframes ttap{0%{transform:translate(26px,30px) scale(1);opacity:0}20%{opacity:1}40%{transform:translate(0,0) scale(1)}50%{transform:translate(0,0) scale(.72)}62%{transform:translate(0,0) scale(1)}85%{opacity:1}100%{transform:translate(0,0) scale(1);opacity:0}}
+@keyframes tripple{0%,48%{transform:scale(1);opacity:0}50%{opacity:.9}80%,100%{transform:scale(2.6);opacity:0}}
+[data-tour="on"]{animation:tpress 2s ease-in-out infinite}
+@keyframes tpress{0%,46%,62%,100%{transform:none}50%{transform:scale(.96)}}
+.tour-ring{position:fixed;border-radius:20px;border:3px solid var(--accent);pointer-events:none;box-shadow:0 0 0 200vmax rgba(14,22,44,.55)}
+.tour-ring::after{content:'';position:absolute;inset:-3px;border-radius:inherit;animation:tring 1.4s ease-out infinite}
+@keyframes tring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.tour-card{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--surface);color:var(--ink);border-radius:20px;padding:16px 18px 10px;box-shadow:var(--shadow);pointer-events:auto;animation:up .24s cubic-bezier(.2,.8,.3,1)}
+.tour-step{font-size:13px;color:var(--muted);margin:0 0 4px}
+.tour-txt{font-size:18px;font-weight:700;margin:0 0 6px;line-height:1.4}
+.tour-acts{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tour-go{width:auto;min-height:44px;padding:0 22px;margin-inline-start:auto}
+.tour-skip{background:none;border:0;color:var(--accent);font:inherit;font-size:15px;font-weight:600;padding:10px 6px;cursor:pointer}
+@media (prefers-reduced-motion: reduce){ .tour-ring::after,.tour-card,[data-tour="on"]{animation:none} .tour-tap,.tour-tap::after{animation:none;opacity:1} }
 .scrim{position:fixed;inset:0;background:rgba(14,22,44,.45);z-index:10;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .sheet{
   position:fixed;left:0;right:0;bottom:0;z-index:11;margin:0 auto;max-width:720px;max-height:90%;
@@ -615,6 +640,23 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
 <div class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
 <div class="toast" id="toast" role="status" hidden><span class="t-ico" id="toastIco" aria-hidden="true"></span><span class="sr-only" id="toastMsg"></span></div>
 <div class="scrim" id="scrim" hidden></div>
+<div class="dlg-wrap" id="dlg" hidden>
+  <section class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle" aria-describedby="dlgText">
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgText"></p>
+    <div class="dlg-acts"><button class="btn solid" id="dlgOk"></button><button class="btn" id="dlgNo"></button></div>
+  </section>
+</div>
+<div class="tour" id="tour" hidden>
+  <div class="tour-block" id="tourBlock"></div>
+  <div class="tour-ring" id="tourRing"></div>
+  <div class="tour-tap" id="tourTap" aria-hidden="true"></div>
+  <section class="tour-card" id="tourCard" role="dialog" aria-label="Quick tour">
+    <p class="tour-step" id="tourStep"></p>
+    <p class="tour-txt" id="tourTxt" aria-live="polite"></p>
+    <div class="tour-acts"><button class="tour-skip" id="tourSkip" data-i="tourSkip"></button><button class="btn solid tour-go" id="tourGo"></button></div>
+  </section>
+</div>
 
 <section class="sheet" id="picker" role="dialog" aria-modal="true" hidden>
   <div class="sheet-head">
@@ -773,13 +815,21 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
       <span class="lbl"><span data-i="subTitle"></span><small id="subTxt"></small></span>
       <button class="btn" id="subManage" data-i="subManage"></button>
     </div>
+    <div class="row sub-row" id="rateRow" hidden>
+      <span class="lbl"><span data-i="rateApp"></span><small data-i="rateSub"></small></span>
+      <button class="btn" id="rateBtn" data-i="rateBtn"></button>
+    </div>
+    <div class="row sub-row" id="shareRow" hidden>
+      <span class="lbl"><span data-i="shareApp"></span><small data-i="shareSub"></small></span>
+      <button class="btn" id="shareBtn" data-i="shareBtn"></button>
+    </div>
     <div class="row lic">
       <div class="lbl" data-i="access"></div>
       <p class="note" id="licTxt"></p>
       <button class="btn" id="licBtn" data-i="enterCode"></button>
     </div>
     <p class="about" id="about"></p>
-    <p class="about build" id="buildTxt">Build 2026-12-02 08:57 UTC</p>
+    <p class="about build" id="buildTxt">Build 2026-12-06 08:22 UTC</p>
   </div>
 </section>
 
@@ -845,6 +895,22 @@ var I18N = {
     kqLabel:'הצג מילים כפי שנכתבו', kqSub:'מילים שנכתבות אחרת ממה שנקראות. במצב ללא ניקוד מוצג תמיד הכתוב.', kqWritten:'כפי שנכתב', kqRead:'כפי שנקרא', kqAria:'בפסוק יש מילה שנכתבת אחרת ממה שנקראת. הקישו כדי לעבור בין שתי הצורות.',
     typeCode:'הקלידו את הקוד שקיבלתם.', badCode:'הקוד אינו תקין. בדקו שגיאות הקלדה ונסו שוב.', selApply:'אישור', selCancel:'ביטול', selAria:'בחירת כמה פרקים לסימון'}
 };
+Object.assign(I18N.en, {exitTitle:'Leave the app?', exitRec:'Your recording will be saved first.', exitYes:'Leave', exitNo:'Stay',
+  rateTitle:'Enjoying Leiner Trainer?', rateText:'A rating helps other readers find the app.', rateYes:'Rate the app', rateLater:'Not now',
+  rateApp:'Rate the app', rateSub:'Opens the Play Store', rateBtn:'Rate', shareApp:'Share the app', shareSub:'Send it to someone who would like it', shareBtn:'Share',
+  shareText:'Leiner Trainer: practise Torah reading, one passuk at a time.', shareCopied:'Link copied',
+  tourStepN:'Step {i} of {n}', tourNext:'This arrow moves to the next passuk, or just swipe. The arrow above the passuk goes back.',
+  tourMode:'Choose what shows: nikud and taamim, nikud only, or plain text as in the sefer Torah.', tourPicker:'Choose any parsha here, or this week\'s.',
+  tourRec:'Record yourself leining. Tap again to stop.', tourRecs:'Your recordings: listen back and follow along passuk by passuk, or save the file.',
+  tourSettings:'Settings: text size, font, colours, language and more.', tourSkip:'Skip', tourGo:'Next', tourDone:'Start reading'});
+Object.assign(I18N.he, {exitTitle:'לצאת מהאפליקציה?', exitRec:'ההקלטה תישמר לפני היציאה.', exitYes:'יציאה', exitNo:'נשארים',
+  rateTitle:'Leiner Trainer מועילה לכם?', rateText:'דירוג עוזר לקוראים אחרים למצוא את האפליקציה.', rateYes:'דרגו את האפליקציה', rateLater:'לא עכשיו',
+  rateApp:'דרגו את האפליקציה', rateSub:'נפתח בחנות Play', rateBtn:'דירוג', shareApp:'שתפו את האפליקציה', shareSub:'שלחו למי שיכול להתעניין בה', shareBtn:'שיתוף',
+  shareText:'Leiner Trainer: תרגול קריאה בתורה, פסוק בפסוק.', shareCopied:'הקישור הועתק',
+  tourStepN:'שלב {i} מתוך {n}', tourNext:'החץ הזה עובר לפסוק הבא, או פשוט מחליקים. החץ שמעל הפסוק מחזיר אחורה.',
+  tourMode:'בוחרים מה יוצג: ניקוד וטעמים, ניקוד בלבד, או טקסט ללא ניקוד כמו בספר תורה.', tourPicker:'כאן בוחרים כל פרשה, או את פרשת השבוע.',
+  tourRec:'מקליטים את עצמכם קוראים. לחיצה נוספת עוצרת.', tourRecs:'ההקלטות שלכם: מקשיבים ועוקבים פסוק אחר פסוק, או שומרים את הקובץ.',
+  tourSettings:'הגדרות: גודל טקסט, גופן, צבעים, שפה ועוד.', tourSkip:'דילוג', tourGo:'הבא', tourDone:'מתחילים לקרוא'});
 function lang(){ return settings.lang === 'en' ? 'en' : 'he'; }
 function appName(){ return lang() === 'he' && CFG.nameHe ? CFG.nameHe : CFG.name; }   /* Leiner Trainer stays English in Hebrew */
 function I(k, v){
@@ -2198,6 +2264,8 @@ function bind(){
 
   document.addEventListener('keydown', function(e){
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (dlgOpen()){ if (e.key === 'Escape') dlgAnswer(false); return; }
+    if (tourOn){ if (e.key === 'Escape') tourEnd(); return; }
     if (openId){ if (e.key === 'Escape') closeSheets(); return; }
     var tag = e.target.tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
@@ -2257,6 +2325,133 @@ function applyText(){
     CFG.quick.label.forEach(function(s){ q.appendChild(el('span', null, s)); });
   }
 }
+/* ---------- extras: exit question (Android back), rating prompt, share, first-run tour ----------
+   cfg.tourVer: the tour shows once per version (bump it when an update changes the screen); cfg.rate {opens, minutes, again, max}
+   and cfg.storeUrl come only in the store build; cfg.share adds the Share row. Kept under <key>:meta, apart from progress. */
+var META_KEY = CFG.key + ':meta', META = {};
+var RATE = CFG.rate || null, TOUR_VER = CFG.tourVer || 0;
+var visMs = 0, visSince = document.hidden ? 0 : Date.now(), checkT = null, askedThisSession = false, tourOn = false, tourList = [], tourPos = 0, tourTarget = null, dlgAct = null;
+var TOUR = [{sel:'#next', k:'tourNext'}, {sel:'[data-key="mode"]', k:'tourMode'}, {sel:'#openPicker', k:'tourPicker'}, {sel:'#recBtn', k:'tourRec'}, {sel:'#recsBtn', k:'tourRecs'}, {sel:'#openSettings', k:'tourSettings'}];
+var NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+function plugin(n){ var P = window.Capacitor && window.Capacitor.Plugins; return (P && P[n]) || null; }
+function metaRead(){ try{ META = JSON.parse(localStorage.getItem(META_KEY) || 'null') || {}; }catch(e){ META = {}; } }
+function metaSave(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
+function sessionSecs(){ return (visMs + (visSince ? Date.now() - visSince : 0)) / 1000; }   /* time the app was on screen since it started */
+function rateState(){ if (!META.rate) META.rate = {asked:0, lastAsk:0, done:false}; return META.rate; }
+
+function dlgOpen(){ return !$('#dlg').hidden; }
+function showDlg(title, text, yes, no, onYes){
+  $('.dlg').dir = lang() === 'he' ? 'rtl' : 'ltr';
+  dlgAct = onYes; $('#dlgTitle').textContent = title; $('#dlgText').textContent = text; $('#dlgText').hidden = !text;
+  $('#dlgOk').textContent = yes; $('#dlgNo').textContent = no;
+  $('#dlg').hidden = false; $('#dlgOk').focus({preventScroll:true});
+}
+function dlgAnswer(yes){ var f = dlgAct; dlgAct = null; $('#dlg').hidden = true; if (yes && f) f(); else restoreFocus(); }
+
+function askExit(){ showDlg(I('exitTitle'), rec ? I('exitRec') : '', I('exitYes'), I('exitNo'), exitNow); }
+function exitNow(){
+  var A = plugin('App'), t0 = Date.now();
+  if (!rec){ if (A) A.exitApp(); return; }
+  stopRec(true);                                     /* save the take first (finishRec clears rec), then close */
+  (function wait(){ if (!rec || Date.now() - t0 > 4000){ if (A) A.exitApp(); } else setTimeout(wait, 100); })();
+}
+function bindNativeBack(){                           /* Android back: dialog, tour, then sheets close first; on the reading screen ask before leaving */
+  var A = plugin('App'); if (!NATIVE || !A || !A.addListener) return;
+  A.addListener('backButton', function(){
+    if (dlgOpen()) return dlgAnswer(false);
+    if (tourOn) return tourEnd();
+    if (openId) return closeSheets();
+    askExit();
+  });
+}
+
+function openRate(){
+  if (!CFG.storeUrl) return;
+  rateState().done = true; metaSave();
+  var B = plugin('Browser'); if (B) B.open({url: CFG.storeUrl}).catch(function(){}); else window.open(CFG.storeUrl, '_blank', 'noopener');
+}
+function rateDue(){                                  /* after cfg.rate.opens app opens OR cfg.rate.minutes in one session; again only after cfg.rate.again more opens; at most cfg.rate.max times */
+  if (!RATE || !CFG.storeUrl || askedThisSession) return false;
+  var r = rateState();
+  if (r.done || r.asked >= RATE.max) return false;
+  if (r.asked > 0 && META.opens - r.lastAsk < RATE.again) return false;
+  if (dlgOpen() || openId || tourOn || rec || state.finished || !$('#paywall').hidden) return false;
+  return META.opens >= RATE.opens || sessionSecs() >= RATE.minutes * 60;
+}
+function maybeRate(){
+  if (!rateDue()) return;
+  var r = rateState(); r.asked++; r.lastAsk = META.opens; askedThisSession = true; metaSave();
+  showDlg(I('rateTitle'), I('rateText'), I('rateYes'), I('rateLater'), openRate);
+}
+
+function shareApp(){
+  var text = I('shareText') + (CFG.storeUrl ? '\n' + CFG.storeUrl : ''), S = plugin('Share');
+  if (S){ S.share({title: appName(), text: text, dialogTitle: I('shareApp')}).catch(function(){}); return; }
+  if (navigator.share){ navigator.share({title: appName(), text: text}).catch(function(){}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ toast('done', I('shareCopied'), true); }, function(){});
+}
+
+/* tour: a short show-and-tell. Nothing in the app can be tapped while it runs (one transparent block over everything);
+   each step lights up one control and a small touch dot taps it in a loop, as if it were pressed. Next / Skip on the card. */
+function tourShown(e){ return !!e && !e.closest('[hidden]') && e.getClientRects().length > 0; }
+function tourEl(sel){ var all = document.querySelectorAll(sel); for (var i = 0; i < all.length; i++) if (tourShown(all[i])) return all[i]; return all[0] || null; }
+function tourStart(){
+  tourList = TOUR.filter(function(t){ return tourShown(tourEl(t.sel)); });
+  if (!tourList.length){ tourEnd(); return; }
+  tourOn = true; tourPos = 0; $('#tour').hidden = false; tourStep();
+}
+function tourClear(){ if (tourTarget) tourTarget.removeAttribute('data-tour'); tourTarget = null; }
+function tourStep(){
+  tourClear();
+  if (tourPos >= tourList.length){ tourEnd(); return; }
+  var t = tourList[tourPos], e = tourEl(t.sel);
+  if (!tourShown(e)){ tourPos++; tourStep(); return; }
+  tourTarget = e; e.setAttribute('data-tour', 'on');   /* an attribute, not a class: render() rewrites some buttons' className */
+  var last = tourPos === tourList.length - 1;
+  $('#tourStep').textContent = I('tourStepN', {i: tourPos + 1, n: tourList.length});
+  $('#tourTxt').textContent = I(t.k); $('#tourCard').dir = lang() === 'he' ? 'rtl' : 'ltr';
+  $('#tourGo').textContent = I(last ? 'tourDone' : 'tourGo'); $('#tourSkip').hidden = last;
+  tourPlace(); $('#tourGo').focus({preventScroll:true, focusVisible:false});
+}
+function tourGo(){ tourPos++; tourStep(); }
+function tourPlace(){
+  if (!tourOn || !tourTarget) return;
+  var r = tourTarget.getBoundingClientRect(), p = 8, W = window.innerWidth, H = window.innerHeight;
+  var x1 = Math.max(0, r.left - p), y1 = Math.max(0, r.top - p), x2 = Math.min(W, r.right + p), y2 = Math.min(H, r.bottom + p);
+  var g = $('#tourRing').style; g.left = x1 + 'px'; g.top = y1 + 'px'; g.width = Math.max(0, x2 - x1) + 'px'; g.height = Math.max(0, y2 - y1) + 'px';
+  var d = $('#tourTap').style; d.left = (r.left + r.width / 2) + 'px'; d.top = (r.top + r.height / 2) + 'px';
+  var c = $('#tourCard').style, low = (r.top + r.bottom) / 2 > H / 2;
+  c.top = low ? 'calc(16px + env(safe-area-inset-top,0px))' : ''; c.bottom = low ? '' : 'calc(16px + env(safe-area-inset-bottom,0px))';
+}
+function tourEnd(){
+  tourClear(); tourOn = false; tourList = []; $('#tour').hidden = true;
+  META.tour = TOUR_VER; metaSave(); restoreFocus();
+}
+function maybeTour(){
+  if (tourOn || !TOUR_VER || (META.tour || 0) >= TOUR_VER) return;
+  if (!$('#paywall').hidden || openId || dlgOpen() || rec || state.finished || !cache[state.slug]) return;
+  tourStart();
+}
+function extrasCheck(){ maybeTour(); maybeRate(); }
+function extrasSoon(){ clearTimeout(checkT); checkT = setTimeout(extrasCheck, 400); }   /* after a tap, swipe or key, once its own handler has run */
+function extrasInit(){
+  metaRead(); META.opens = (META.opens || 0) + 1; rateState(); metaSave();
+  $('#rateRow').hidden = !(RATE && CFG.storeUrl); $('#shareRow').hidden = !CFG.share;
+  $('#rateBtn').addEventListener('click', openRate);
+  $('#shareBtn').addEventListener('click', shareApp);
+  $('#dlgOk').addEventListener('click', function(){ dlgAnswer(true); });
+  $('#dlgNo').addEventListener('click', function(){ dlgAnswer(false); });
+  $('#tourSkip').addEventListener('click', tourEnd);
+  $('#tourGo').addEventListener('click', tourGo);
+  window.addEventListener('resize', tourPlace);
+  bindNativeBack();
+  /* no timer runs in the background: the checks follow the reader's own taps, swipes and keys */
+  ['click', 'touchend', 'keyup'].forEach(function(t){ document.addEventListener(t, extrasSoon, {passive:true}); });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden){ if (visSince) visMs += Date.now() - visSince; visSince = 0; } else if (!visSince) visSince = Date.now(); });
+  window.addEventListener('rytstore', extrasSoon);   /* the paywall may just have closed */
+  extrasCheck();
+}
+
 applyText();
 readLicense();
 var hadState = load();
@@ -2269,6 +2464,7 @@ bind();
 applySettings();
 render(false);
 storeStart();
+extrasInit();
 })();
 </script>
 <script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }</script>
@@ -2281,7 +2477,7 @@ storeStart();
    no reading history, no cookies. Skipped if the browser says Do Not Track, on localhost, or after visiting any page of the site once with ?notrack. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-02 08:57 UTC';
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:22 UTC';
     if (!U || U.indexOf('__') === 0) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
@@ -2316,7 +2512,7 @@ storeStart();
    platform, browser family, installed-or-tab, language, build. Nothing else, and only when the tester presses Send. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-02 08:57 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 08:22 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
     if (!U || U.indexOf('__') === 0) return;
     if (!BUNDLE && /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
     var T = {
