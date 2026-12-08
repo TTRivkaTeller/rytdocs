@@ -1,5 +1,83 @@
 # English articles added to POSTS (see content_blog.py): written for the searches software teams actually type. Voice: "we". No invented statistics.
 NEW_POSTS = [
+dict(slug='user-friendly-documentation-site', date='2026-12-11', mins=8,
+ title='How to Make a Documentation Site User Friendly: Feedback, Search, Analytics and SEO',
+ seo='User-Friendly Documentation Site: Search, Feedback, SEO',
+ h1='How to make your documentation site user friendly: feedback, search, analytics and SEO',
+ desc='Practical ways to improve a documentation site: feedback buttons, better search, analytics that show what readers need, and SEO so customers find the answers.',
+ kw='user friendly documentation site',
+ body="""
+<p>Good content is only half of good documentation. If readers cannot find it, cannot tell whether it helped or cannot reach you when it did not, the content is wasted. A user-friendly <a href="/services/documentation-websites/">documentation website</a> is built around four things: <strong>search</strong>, <strong>feedback</strong>, <strong>analytics</strong> and <strong>SEO</strong>. Together they let readers find answers and let you see what to improve.</p>
+
+<h2>1. Make search work properly</h2>
+<p>Most readers go straight to the search box. If it returns nothing useful, they leave, or open a support ticket. Built-in search is a fine start, but a dedicated search tool usually does better.</p>
+<ul>
+<li><strong>Use a search service built for documentation.</strong> Options include hosted services such as Algolia DocSearch, self-hosted engines such as <a href="https://typesense.org/" rel="noopener">Typesense</a>, and static-site search such as <a href="https://pagefind.app/" rel="noopener">Pagefind</a>, which needs no server. Choose by budget, size and how much you want to run yourself.</li>
+<li><strong>Tune the results.</strong> Boost titles and headings, add synonyms for the words customers really use, and set rules so the getting-started guide beats a rarely used page.</li>
+<li><strong>Review what people search for.</strong> Search terms that return no results are a list of missing pages or missing keywords.</li>
+<li><strong>Offer filters</strong> for product, version or audience if you have several.</li>
+</ul>
+<p>Many documentation platforms let you connect or customise a third-party search. See <a href="/blog/choosing-a-documentation-platform/">how to choose a documentation platform</a> and our <a href="/services/authoring-tool-support/">authoring tool support</a>.</p>
+
+<h2>2. Collect feedback on every page</h2>
+<p>Readers tell you exactly what is wrong, if you make it easy:</p>
+<ul>
+<li><strong>"Was this page helpful?"</strong> with yes and no buttons. It takes one click, so many people will use it.</li>
+<li><strong>A short follow-up after "no"</strong>: what were you trying to do? Keep it to one optional text box.</li>
+<li><strong>A way to report an error</strong>, for example a link to open an issue, or an "edit this page" link for docs-as-code sites.</li>
+<li><strong>A visible route to a person</strong> when documentation is not enough: a contact form or support link on the page.</li>
+</ul>
+<p>Then close the loop. Review the feedback regularly, fix the pages that get the most "no" answers, and tell readers when you have acted on their comments. Feedback nobody reads teaches readers to stop sending it.</p>
+
+<h2>3. Use analytics to see what readers need</h2>
+<p>Analytics turns opinions about documentation into evidence. Useful questions to answer:</p>
+<table>
+<thead><tr><th>Question</th><th>What to look at</th></tr></thead>
+<tbody>
+<tr><td>Which pages matter most?</td><td>Most-visited pages and entry pages</td></tr>
+<tr><td>What are readers looking for?</td><td>Search terms, including searches with no results</td></tr>
+<tr><td>Which pages are not working?</td><td>Feedback scores, and pages readers leave quickly</td></tr>
+<tr><td>Where do readers come from?</td><td>Search engines, the product, email and links</td></tr>
+<tr><td>Is documentation reducing support?</td><td>Support topics compared with documented topics</td></tr>
+</tbody></table>
+<p>Choose a tool that suits your privacy obligations. Google Analytics is widely used; privacy-focused options include <a href="https://plausible.io/" rel="noopener">Plausible</a> and <a href="https://matomo.org/" rel="noopener">Matomo</a>. Whichever you pick, be open about it in your privacy policy, and ask for consent where the law requires it. Do not collect personal data you do not need.</p>
+
+<h2>4. Make it easy to find through SEO</h2>
+<p>Most readers meet your documentation through a search engine, not through your home page. Good documentation SEO is mostly good documentation practice:</p>
+<ul>
+<li><strong>One page, one topic</strong>, with a clear title that matches how people search, such as "How to reset your password", not "Account settings overview".</li>
+<li><strong>Unique titles and meta descriptions</strong> on every page, within the length that search engines display.</li>
+<li><strong>A proper heading structure</strong>, with one main heading and logical sub-headings.</li>
+<li><strong>Short, descriptive URLs</strong> that do not change when you reorganise.</li>
+<li><strong>Internal links</strong> between related pages, using descriptive link text instead of "click here".</li>
+<li><strong>A sitemap</strong> submitted to Google Search Console, and a check of which pages are indexed.</li>
+<li><strong>Structured data</strong> where it fits, such as FAQ markup for question-and-answer pages.</li>
+<li><strong>Speed and mobile layout</strong>, because many readers arrive from a phone.</li>
+<li><strong>Multilingual pages</strong> marked with language alternates, so readers get their own language.</li>
+</ul>
+<p>Use Search Console to see which searches bring readers to you and which pages get impressions but few clicks. Those are your best opportunities. AI assistants now read documentation too: see <a href="/blog/make-documentation-ready-for-ai/">how to make documentation ready for AI</a>.</p>
+
+<h2>5. The basics that are easy to forget</h2>
+<ul>
+<li><strong>Navigation</strong> that matches how readers think, not how your team is organised.</li>
+<li><strong>A getting-started path</strong> for new users on the first screen.</li>
+<li><strong>Readable pages</strong>: short paragraphs, clear contrast, usable on a phone, accessible to screen readers.</li>
+<li><strong>Visible dates or versions</strong>, so readers can trust that a page is current.</li>
+<li><strong>Dark mode, copy buttons and anchor links</strong> where they help.</li>
+</ul>
+
+<h2>A simple order to work in</h2>
+<ol>
+<li>Add a helpful / not helpful button to every page.</li>
+<li>Turn on analytics and read the search-term report.</li>
+<li>Fix the pages with the most "no" answers and the searches with no results.</li>
+<li>Improve search with a dedicated tool and tuned results.</li>
+<li>Tidy titles, descriptions, headings and links for SEO, then watch Search Console.</li>
+</ol>
+<p>Our <a href="/services/documentation-audit-strategy/">documentation audit</a> covers all of this, and the first review is often the fastest way to see where readers are getting stuck. For setup that stays accurate over time, see <a href="/blog/automation-for-documentation-teams/">documentation automation</a>.</p>
+
+<div class="callout"><strong>Want a documentation site that readers can actually use?</strong> We design, build and improve documentation sites, with search, feedback, analytics and SEO built in, alongside your team or on our own. See <a href="/services/documentation-websites/">documentation websites</a>, <a href="/services/documentation-audit-strategy/">documentation audit and strategy</a> or <a href="/contact/">get in touch</a>.</div>
+"""),
 dict(slug='resources-for-technical-writers', date='2026-12-10', mins=7,
  title='Top Resources for Technical Writers Who Want to Stay Relevant',
  seo='Top Resources for Technical Writers to Stay Relevant',
