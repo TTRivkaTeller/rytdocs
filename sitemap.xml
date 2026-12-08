@@ -337,6 +337,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/blog/"/>
   </url>
   <url>
+    <loc>https://rytdocs.com/blog/how-to-write-api-documentation/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/blog/how-to-write-api-documentation/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/blog/how-to-write-api-documentation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/blog/how-to-write-api-documentation/"/>
+  </url>
+  <url>
+    <loc>https://rytdocs.com/he/blog/how-to-write-api-documentation/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/blog/how-to-write-api-documentation/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/blog/how-to-write-api-documentation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/blog/how-to-write-api-documentation/"/>
+  </url>
+  <url>
     <loc>https://rytdocs.com/blog/what-does-a-technical-writer-do/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>

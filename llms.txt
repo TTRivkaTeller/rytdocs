@@ -24,6 +24,7 @@
 - [Technical Writer in Israel for Israeli Tech Companies](https://rytdocs.com/for/israeli-tech-companies/): A technical writing and documentation team in Israel for Israeli high-tech companies: English documentation for global customers, written close to your team.
 
 ## Articles (English)
+- [How to Write API Documentation Developers Actually Use](https://rytdocs.com/blog/how-to-write-api-documentation/): How to write API documentation: what to include, how to write a quickstart, document errors and keep it accurate as your API changes.
 - [What Does a Technical Writer Do? A Guide for Software Companies](https://rytdocs.com/blog/what-does-a-technical-writer-do/): What technical writers do for software companies: user guides, API docs, release notes and more, how they work with developers, and when your team needs one.
 - [Types of Software Documentation: A Complete List for Product Teams](https://rytdocs.com/blog/types-of-software-documentation/): Every type of software documentation in one list: user guides, API docs, release notes, admin guides, internal docs and more, with who writes each and when.
 - [How to Get Software Documentation for Your Startup Without a Technical Writer](https://rytdocs.com/blog/documentation-for-startups-without-a-technical-writer/): Five steps to software documentation for startups with no technical writer: real questions, a getting-started guide, a simple home, owners and release notes.
@@ -56,6 +57,7 @@
 - [כותב טכני בישראל לחברות הייטק ישראליות](https://rytdocs.com/he/for/israeli-tech-companies/): צוות כתיבה טכנית ותיעוד בישראל לחברות הייטק ישראליות: תיעוד באנגלית ללקוחות גלובליים, שנכתב קרוב לצוות שלכם.
 
 ## Articles (Hebrew (עברית))
+- [איך לכתוב תיעוד API שמפתחים באמת משתמשים בו](https://rytdocs.com/he/blog/how-to-write-api-documentation/): מדריך מעשי לכתיבת תיעוד API: מה לכלול, איך לבנות אותו, איך לכתוב Quickstart, איך לתעד שגיאות ואיך לשמור עליו מדויק כשה-API משתנה.
 - [מה עושה כותב טכני? מדריך לחברות תוכנה](https://rytdocs.com/he/blog/what-does-a-technical-writer-do/): מה כותבים טכניים עושים בחברות תוכנה: מדריכי משתמש, תיעוד API, Release Notes ועוד, איך הם עובדים עם מפתחים, ומתי הצוות שלכם צריך כזה.
 - [סוגי תיעוד תוכנה: רשימה מלאה לצוותי מוצר](https://rytdocs.com/he/blog/types-of-software-documentation/): כל סוגי תיעוד התוכנה ברשימה אחת: מדריכי משתמש, תיעוד API, Release Notes, מדריכים למנהלי מערכת, תיעוד פנימי ועוד, ומי כותב כל אחד ומתי.
 - [איך מקבלים תיעוד תוכנה לסטארטאפ בלי כותב טכני](https://rytdocs.com/he/blog/documentation-for-startups-without-a-technical-writer/): חמישה שלבים לתיעוד תוכנה בסטארטאפים בלי כותב טכני: שאלות אמיתיות, מדריך התחלה, בית פשוט, אחראים ו-Release Notes.
