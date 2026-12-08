@@ -1,5 +1,80 @@
 # English articles added to POSTS (see content_blog.py): written for the searches software teams actually type. Voice: "we". No invented statistics.
 NEW_POSTS = [
+dict(slug='ai-and-documentation-human-in-the-loop', date='2026-12-09', mins=7,
+ title='The Future of AI and Documentation: Why You Need a Human in the Loop',
+ seo='AI and Documentation: The Human in the Loop',
+ h1='The future of AI and documentation: why you need a strong human in the loop',
+ desc='AI can draft documentation in seconds, but someone must set up the process and check the result. Why a human in the loop matters, and what that person does.',
+ kw='AI documentation human in the loop',
+ body="""
+<p>AI has changed how documentation gets written. A first draft that once took a day now takes minutes, and that is real progress. But a draft is not a finished documentation site. Between the two sits a long list of decisions, checks and fixes, and AI does not make them reliably on its own. The future of documentation is not AI instead of people. It is AI working under a strong human in the loop.</p>
+
+<h2>What AI does well</h2>
+<ul>
+<li><strong>Drafting</strong> a first version from notes, code or a specification.</li>
+<li><strong>Rewriting</strong> for tone, length or reading level.</li>
+<li><strong>Summarising</strong> long material and generating variations.</li>
+<li><strong>Checking</strong> for consistency, broken patterns and style issues, when it is given clear rules.</li>
+<li><strong>Translating</strong> a draft into another language, as a starting point.</li>
+</ul>
+<p>Used well, it removes the slow, repetitive part of the work, so people can spend their time on the parts that need judgement.</p>
+
+<h2>Where AI goes wrong without a person</h2>
+<ul>
+<li><strong>It states wrong things confidently.</strong> A step that sounds right but does not match the current product still reads as fluent, correct-looking text.</li>
+<li><strong>It has not used your product.</strong> It cannot tell that a button was renamed last week, or that a setting behaves differently on one plan.</li>
+<li><strong>It does not know what your readers need.</strong> It can write about every feature, but not decide which five matter most to a new customer.</li>
+<li><strong>It drifts.</strong> Across hundreds of pages, terms, tone and structure slowly stop matching.</li>
+<li><strong>It cannot be held accountable.</strong> When documentation is wrong, someone has to own the fix.</li>
+</ul>
+<p>None of this means "do not use AI". It means somebody has to stay responsible for the result.</p>
+
+<h2>What a human in the loop actually does</h2>
+<p>The phrase can sound like someone who glances at AI output at the end. A strong human in the loop does much more, and does most of it <em>before</em> any text is generated.</p>
+<ol>
+<li><strong>Sets up the process.</strong> Decides what is documented, for whom, in which structure, with which templates, terminology and style rules.</li>
+<li><strong>Chooses the tools.</strong> Picks the authoring platform, the way AI is used and the places where it should not be.</li>
+<li><strong>Feeds AI the right material.</strong> Good input (accurate notes, the real product, approved terminology) is what separates useful drafts from plausible nonsense.</li>
+<li><strong>Verifies every claim.</strong> Uses the product, runs the steps and the code samples, and checks them with the people who built it.</li>
+<li><strong>Manages the workflow.</strong> Reviews, approvals, updates when the product changes and retirement of outdated pages.</li>
+<li><strong>Checks the finished site against real needs.</strong> Can a new customer find the answer? Does it work on a phone? Is it correct in every language? Can search engines and AI assistants read it?</li>
+</ol>
+
+<h2>The finished site is the real test</h2>
+<p>It is easy to measure how fast content was produced. It is harder, and more important, to ask whether the finished documentation does its job. A person responsible for the whole result checks things that no single draft shows:</p>
+<ul>
+<li><strong>Coverage:</strong> are the most common tasks and questions all answered?</li>
+<li><strong>Accuracy:</strong> does every step match the product as it is today?</li>
+<li><strong>Navigation and search:</strong> can people find what they need without knowing your terms?</li>
+<li><strong>Consistency:</strong> the same words, the same structure, the same tone, throughout.</li>
+<li><strong>Accessibility and speed:</strong> readable by everyone, quick on a phone.</li>
+<li><strong>Discoverability:</strong> structured so that search engines and AI assistants can quote it correctly. See <a href="/blog/make-documentation-ready-for-ai/">how to make documentation ready for AI</a>.</li>
+</ul>
+
+<h2>Why this matters more as AI improves</h2>
+<p>As AI drafts get better, they get harder to check, because errors become subtler and the writing more convincing. At the same time, more of your readers arrive through an AI assistant that summarises your documentation. If the source is wrong or unclear, the wrong answer spreads further and faster. Reliable, well-structured documentation becomes more valuable, and the person who guarantees it becomes more important, not less.</p>
+
+<h2>What to look for in that person or team</h2>
+<ul>
+<li>Experience writing and structuring documentation, not only prompting an AI tool.</li>
+<li>Enough technical skill to run the product, read the code or API and test the steps.</li>
+<li>Comfort with the tooling: authoring platforms, docs-as-code, automation and AI workflows. See <a href="/blog/automation-for-documentation-teams/">documentation automation</a>.</li>
+<li>A habit of checking the final result from the reader's side.</li>
+<li>Willingness to work with your developers, support and product people.</li>
+</ul>
+<p>It can be a hire, a member of your documentation team who grows into the role, or an outside specialist. See <a href="/blog/in-house-outsourced-and-ai/">how in-house writers, outside support and AI work together</a>.</p>
+
+<h2>A simple way to start</h2>
+<ol>
+<li>Pick one product area and write down who reads it and what they need to do.</li>
+<li>Agree the style, terminology and structure the content must follow.</li>
+<li>Let AI draft within those rules, and have one person own the review.</li>
+<li>Test every step against the real product before publishing.</li>
+<li>Review the finished pages as a new reader would, then repeat for the next area.</li>
+</ol>
+
+<div class="callout"><strong>Need someone to own the process?</strong> We use AI to move fast and stay accountable for the result: we set up the workflow, verify the content and check that the finished site meets your needs. We work alongside documentation teams or on our own. See <a href="/services/ai-ready-documentation/">AI-ready documentation</a>, <a href="/services/documentation-development/">documentation development and tooling</a> or <a href="/contact/">get in touch</a>.</div>
+"""),
 dict(slug='how-to-write-api-documentation', date='2026-12-08', mins=8,
  title='How to Write API Documentation Developers Actually Use',
  seo='How to Write API Documentation: A Practical Guide',
