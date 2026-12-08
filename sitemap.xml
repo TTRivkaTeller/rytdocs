@@ -337,6 +337,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/blog/"/>
   </url>
   <url>
+    <loc>https://rytdocs.com/blog/resources-for-technical-writers/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/blog/resources-for-technical-writers/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/blog/resources-for-technical-writers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/blog/resources-for-technical-writers/"/>
+  </url>
+  <url>
+    <loc>https://rytdocs.com/he/blog/resources-for-technical-writers/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rytdocs.com/blog/resources-for-technical-writers/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://rytdocs.com/he/blog/resources-for-technical-writers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rytdocs.com/blog/resources-for-technical-writers/"/>
+  </url>
+  <url>
     <loc>https://rytdocs.com/blog/ai-and-documentation-human-in-the-loop/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>

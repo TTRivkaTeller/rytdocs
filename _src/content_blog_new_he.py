@@ -1,6 +1,69 @@
 # -*- coding: utf-8 -*-
 # Hebrew twins of the two new articles (same slugs as content_blog_new.py). Written directly in Hebrew; please have a native speaker read them.
 NEW_POSTS = [
+dict(slug='resources-for-technical-writers', date='2026-12-10', mins=7,
+ title="המשאבים המובילים לכותבים טכניים שרוצים להישאר רלוונטיים",
+ seo="משאבים מובילים לכותבים טכניים להישאר רלוונטיים",
+ h1="המשאבים המובילים לכותבים טכניים שרוצים להישאר רלוונטיים",
+ desc="הקהילות, מדריכי הסגנון, המסגרות, הכלים והמיומנויות הטובים ביותר לכותבים טכניים ללמוד: מ-Docs-as-code ו-API ועד עבודה עם AI.",
+ kw="משאבים לכותבים טכניים",
+ body="""
+<p>הכתיבה הטכנית משתנה במהירות. התיעוד חי עכשיו לצד הקוד, ממשקי API נמצאים בכל מקום, וה-AI כותב טקסט בשניות. כותבים שממשיכים ללמוד נעשים יקרי ערך יותר, כי העבודה נעה לכיוון מבנה, דיוק ושיקול דעת. זו רשימה קצרה ומעשית של מקומות ללמוד בהם, מקובצת לפי מה שרוצים לשפר.</p>
+
+<h2>קהילות וכנסים</h2>
+<ul>
+<li><a href="https://www.writethedocs.org/" rel="noopener">Write the Docs</a>: קהילה עולמית לכותבי תיעוד, עם מדריך למתחילים, קהילת Slack גדולה, מפגשים מקומיים וכנסים. תחנה ראשונה טובה.</li>
+<li><a href="https://www.stc.org/" rel="noopener">Society for Technical Communication (STC)</a>: גוף מקצועי ותיק עם אירועים, פרסומים והסמכה.</li>
+<li><a href="https://thegooddocsproject.dev/" rel="noopener">The Good Docs Project</a>: תבניות תיעוד בקוד פתוח ומקום ידידותי להתאמן בו על פרויקטים אמיתיים.</li>
+</ul>
+
+<h2>בלוגים וספרים</h2>
+<ul>
+<li><a href="https://idratherbewriting.com/" rel="noopener">I'd Rather Be Writing</a>: הבלוג הוותיק של Tom Johnson, העוסק בתיעוד API, Docs-as-code, כלים והמקצוע.</li>
+<li><strong>Docs for Developers</strong>: ספר על תכנון, כתיבה ופרסום של תיעוד לתוכנה, שנכתב בידי כותבים טכניים מנוסים.</li>
+<li><strong>Docs Like Code</strong>: ספר על ניהול תיעוד באותם כלים והרגלים של פיתוח תוכנה.</li>
+</ul>
+
+<h2>מדריכי סגנון שכדאי להכיר</h2>
+<ul>
+<li><a href="https://developers.google.com/style" rel="noopener">Google developer documentation style guide</a>: כללים ברורים ומעשיים לכתיבה על תוכנה.</li>
+<li><a href="https://learn.microsoft.com/en-us/style-guide/welcome/" rel="noopener">Microsoft Writing Style Guide</a>: מקור עזר לטון, מינוח ונגישות.</li>
+<li><a href="https://www.plainlanguage.gov/" rel="noopener">Plainlanguage.gov</a>: הנחיות לכתיבה שהקוראים מבינים בקריאה ראשונה.</li>
+</ul>
+<p>אין חובה ללכת לפי אחד מהם במדויק. הם שימושיים בעיקר כדי לראות איך נבנה סגנון עקבי ומנומק, כדי שתוכלו לכתוב סגנון משלכם.</p>
+
+<h2>מסגרות לבניית תוכן</h2>
+<ul>
+<li><a href="https://diataxis.fr/" rel="noopener">Diátaxis</a>: מסגרת שמחלקת תיעוד למדריכי לימוד, מדריכי "איך לעשות", עזר והסבר. דרך ברורה להחליט מה דף צריך להיות.</li>
+<li><a href="https://developer.mozilla.org/" rel="noopener">MDN Web Docs</a>: דוגמה לתוכן עזר ומדריכים מאורגן היטב ללמוד ממנו.</li>
+</ul>
+
+<h2>מיומנויות ששומרות על הרלוונטיות שלכם</h2>
+<p>אלה התחומים שבהם כותבים שנשארים מבוקשים ממשיכים להשקיע:</p>
+<ol>
+<li><strong>Docs-as-code.</strong> למדו Markdown, Git ו-Pull Requests, ואיך תיעוד נבנה ומתפרסם אוטומטית. ראו <a href="/he/blog/docs-as-code-or-help-center/">Docs-as-code או מרכז עזרה</a>.</li>
+<li><strong>תיעוד API.</strong> למדו איך ממשקי REST עובדים, איך לקרוא מפרט OpenAPI ואיך לכתוב Quickstart. ראו <a href="/he/blog/how-to-write-api-documentation/">איך לכתוב תיעוד API</a>.</li>
+<li><strong>אוטומציה ובדיקת סגנון.</strong> כלים כמו <a href="https://vale.sh/" rel="noopener">Vale</a> בודקים את כללי הסגנון שלכם אוטומטית. ראו <a href="/he/blog/automation-for-documentation-teams/">אוטומציה לתיעוד</a>.</li>
+<li><strong>עבודה עם AI.</strong> למדו לתת ל-AI קלט טוב, לבדוק את הפלט שלו ולקבוע כללים שהוא פועל לפיהם. כאן בן האדם בלולאה חשוב ביותר. ראו <a href="/he/blog/ai-and-documentation-human-in-the-loop/">AI ותיעוד</a> ו<a href="/he/blog/make-documentation-ready-for-ai/">איך להכין תיעוד ל-AI</a>.</li>
+<li><strong>ארכיטקטורת מידע.</strong> למדו לבנות תוכן כך שאנשים מוצאים תשובות. מיומנות זו קשה לאוטומציה.</li>
+<li><strong>פלטפורמות כתיבה.</strong> הכירו לפחות אחת היטב, כמו MadCap Flare, Document360 או ClickHelp. ראו <a href="/he/blog/choosing-a-documentation-platform/">בחירת פלטפורמת תיעוד</a>.</li>
+<li><strong>הבנת המוצר.</strong> שימוש בתוכנה, קריאת הקוד או ה-API שלה ושיחה עם מפתחים הם מה שהופך את הכתיבה שלכם למדויקת.</li>
+</ol>
+
+<h2>איך ממשיכים ללמוד בלי להישחק</h2>
+<ul>
+<li>בחרו מיומנות <strong>אחת</strong> בכל רבעון, לא את כולן.</li>
+<li>למדו על פרויקט אמיתי: תרמו לתיעוד בקוד פתוח או שפרו דף בעבודה.</li>
+<li>שמרו תיק עבודות קטן של דוגמאות לפני ואחרי.</li>
+<li>הצטרפו לקהילה ושאלו שאלות. רוב הכותבים שמחים לעזור.</li>
+<li>קראו את יומן השינויים של הכלים שאתם משתמשים בהם. זו דרך מהירה להבחין בשינוי.</li>
+</ul>
+
+<h2>המיומנות ש-AI לא מחליף</h2>
+<p>ה-AI ימשיך להשתלט על כתיבת טיוטות שגרתית. הכותבים שמצליחים הם אלה שמחליטים מה לכתוב, בודקים שזה נכון ומוודאים שהתיעוד המוגמר עונה על צורכי הקורא. שיקול הדעת הזה, שנבנה על הבנת המוצר והקורא, ראוי להשקעה.</p>
+
+<div class="callout"><strong>חלק מצוות תיעוד שצריך ידיים נוספות או כלים?</strong> אנו עובדים לצד כותבים: קיבולת נוספת, אוטומציה, כלים ופיתוח. ראו <a href="/he/for/documentation-teams/">תמיכה בצוותי תיעוד</a> או <a href="/he/contact/">צרו קשר</a>.</div>
+"""),
 dict(slug='ai-and-documentation-human-in-the-loop', date='2026-12-09', mins=7,
  title="עתיד ה-AI והתיעוד: למה צריך בן אדם חזק בלולאה",
  seo="AI ותיעוד: בן האדם בלולאה",

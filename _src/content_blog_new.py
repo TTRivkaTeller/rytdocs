@@ -1,5 +1,68 @@
 # English articles added to POSTS (see content_blog.py): written for the searches software teams actually type. Voice: "we". No invented statistics.
 NEW_POSTS = [
+dict(slug='resources-for-technical-writers', date='2026-12-10', mins=7,
+ title='Top Resources for Technical Writers Who Want to Stay Relevant',
+ seo='Top Resources for Technical Writers to Stay Relevant',
+ h1='Top resources for technical writers who want to stay relevant',
+ desc='The best communities, style guides, frameworks, tools and skills for technical writers to learn, from docs-as-code and APIs to working with AI.',
+ kw='technical writer resources',
+ body="""
+<p>Technical writing is changing quickly. Documentation now lives next to code, APIs are everywhere, and AI drafts text in seconds. Writers who keep learning become more valuable, because the job moves toward structure, accuracy and judgement. This is a short, practical list of where to learn, grouped by what you want to improve.</p>
+
+<h2>Communities and conferences</h2>
+<ul>
+<li><a href="https://www.writethedocs.org/" rel="noopener">Write the Docs</a>: a worldwide community for people who write documentation, with a guide for beginners, a large Slack community, local meetups and conferences. A good first stop.</li>
+<li><a href="https://www.stc.org/" rel="noopener">Society for Technical Communication (STC)</a>: a long-established professional body with events, publications and certification.</li>
+<li><a href="https://thegooddocsproject.dev/" rel="noopener">The Good Docs Project</a>: open-source documentation templates and a friendly place to practise on real projects.</li>
+</ul>
+
+<h2>Blogs and books</h2>
+<ul>
+<li><a href="https://idratherbewriting.com/" rel="noopener">I'd Rather Be Writing</a>: Tom Johnson's long-running blog covering API documentation, docs-as-code, tools and the profession.</li>
+<li><strong>Docs for Developers</strong>: a book on planning, writing and publishing documentation for software, written by practising technical writers.</li>
+<li><strong>Docs Like Code</strong>: a book on managing documentation with the same tools and habits as software development.</li>
+</ul>
+
+<h2>Style guides worth knowing</h2>
+<ul>
+<li><a href="https://developers.google.com/style" rel="noopener">Google developer documentation style guide</a>: clear, practical rules for writing about software.</li>
+<li><a href="https://learn.microsoft.com/en-us/style-guide/welcome/" rel="noopener">Microsoft Writing Style Guide</a>: a reference for voice, terminology and accessibility.</li>
+<li><a href="https://www.plainlanguage.gov/" rel="noopener">Plainlanguage.gov</a>: guidance on writing that readers can understand the first time.</li>
+</ul>
+<p>You do not have to follow any of these exactly. They are most useful for seeing how a consistent, well-reasoned style is built, so you can write your own.</p>
+
+<h2>Frameworks for structuring content</h2>
+<ul>
+<li><a href="https://diataxis.fr/" rel="noopener">Diátaxis</a>: a framework that divides documentation into tutorials, how-to guides, reference and explanation. It is a clear way to decide what a page should be.</li>
+<li><a href="https://developer.mozilla.org/" rel="noopener">MDN Web Docs</a>: a model of well-organised reference and guide content to study.</li>
+</ul>
+
+<h2>Skills that keep you relevant</h2>
+<p>These are the areas where writers who stay in demand keep investing:</p>
+<ol>
+<li><strong>Docs-as-code.</strong> Learn Markdown, Git and pull requests, and how documentation is built and published automatically. See <a href="/blog/docs-as-code-or-help-center/">docs-as-code or a help center</a>.</li>
+<li><strong>API documentation.</strong> Learn how REST APIs work, how to read an OpenAPI specification and how to write a quickstart. See <a href="/blog/how-to-write-api-documentation/">how to write API documentation</a>.</li>
+<li><strong>Automation and linting.</strong> Tools such as <a href="https://vale.sh/" rel="noopener">Vale</a> check your style rules automatically. See <a href="/blog/automation-for-documentation-teams/">documentation automation</a>.</li>
+<li><strong>Working with AI.</strong> Learn to give AI good input, check its output and set rules it follows. This is where the human in the loop matters most. See <a href="/blog/ai-and-documentation-human-in-the-loop/">AI and documentation</a> and <a href="/blog/make-documentation-ready-for-ai/">how to make documentation ready for AI</a>.</li>
+<li><strong>Information architecture.</strong> Learn to structure content so people can find answers. This skill is hard to automate.</li>
+<li><strong>Authoring platforms.</strong> Know at least one well, such as MadCap Flare, Document360 or ClickHelp. See <a href="/blog/choosing-a-documentation-platform/">choosing a documentation platform</a>.</li>
+<li><strong>Understanding the product.</strong> Using the software, reading its code or API, and talking to developers is what makes your writing accurate.</li>
+</ol>
+
+<h2>How to keep learning without burning out</h2>
+<ul>
+<li>Pick <strong>one</strong> skill each quarter, not all of them.</li>
+<li>Learn on a real project: contribute to an open-source documentation set or improve a page at work.</li>
+<li>Keep a small portfolio of before-and-after examples.</li>
+<li>Join a community and ask questions. Most writers are glad to help.</li>
+<li>Read the changelog of the tools you use. It is a fast way to notice change.</li>
+</ul>
+
+<h2>The skill AI does not replace</h2>
+<p>AI will keep taking over routine drafting. The writers who thrive are the ones who decide what to write, check that it is true and make sure the finished documentation meets the reader's needs. That judgement, built on understanding the product and the reader, is worth investing in.</p>
+
+<div class="callout"><strong>Part of a documentation team that needs extra hands or tooling?</strong> We work alongside writers: extra capacity, automation, tooling and development. See <a href="/for/documentation-teams/">support for documentation teams</a> or <a href="/contact/">get in touch</a>.</div>
+"""),
 dict(slug='ai-and-documentation-human-in-the-loop', date='2026-12-09', mins=7,
  title='The Future of AI and Documentation: Why You Need a Human in the Loop',
  seo='AI and Documentation: The Human in the Loop',
