@@ -7,7 +7,7 @@ dict(slug='resources-for-technical-writers', date='2026-12-10', mins=7,
  desc='The best communities, style guides, frameworks, tools and skills for technical writers to learn, from docs-as-code and APIs to working with AI.',
  kw='technical writer resources',
  body="""
-<p>Technical writing is changing quickly. Documentation now lives next to code, APIs are everywhere, and AI drafts text in seconds. Writers who keep learning become more valuable, because the job moves toward structure, accuracy and judgement. This is a short, practical list of where to learn, grouped by what you want to improve.</p>
+<p><a href="/services/technical-writing/">Technical writing</a> is changing quickly. Documentation now lives next to code, APIs are everywhere, and AI drafts text in seconds. Writers who keep learning become more valuable, because the job moves toward structure, accuracy and judgement. This is a short, practical list of where to learn, grouped by what you want to improve.</p>
 
 <h2>Communities and conferences</h2>
 <ul>
@@ -18,7 +18,7 @@ dict(slug='resources-for-technical-writers', date='2026-12-10', mins=7,
 
 <h2>Blogs and books</h2>
 <ul>
-<li><a href="https://idratherbewriting.com/" rel="noopener">I'd Rather Be Writing</a>: Tom Johnson's long-running blog covering API documentation, docs-as-code, tools and the profession.</li>
+<li><a href="https://idratherbewriting.com/" rel="noopener">I'd Rather Be Writing</a>: Tom Johnson's long-running blog covering <a href="/services/api-developer-documentation/">API documentation</a>, docs-as-code, tools and the profession.</li>
 <li><strong>Docs for Developers</strong>: a book on planning, writing and publishing documentation for software, written by practising technical writers.</li>
 <li><strong>Docs Like Code</strong>: a book on managing documentation with the same tools and habits as software development.</li>
 </ul>
@@ -42,10 +42,10 @@ dict(slug='resources-for-technical-writers', date='2026-12-10', mins=7,
 <ol>
 <li><strong>Docs-as-code.</strong> Learn Markdown, Git and pull requests, and how documentation is built and published automatically. See <a href="/blog/docs-as-code-or-help-center/">docs-as-code or a help center</a>.</li>
 <li><strong>API documentation.</strong> Learn how REST APIs work, how to read an OpenAPI specification and how to write a quickstart. See <a href="/blog/how-to-write-api-documentation/">how to write API documentation</a>.</li>
-<li><strong>Automation and linting.</strong> Tools such as <a href="https://vale.sh/" rel="noopener">Vale</a> check your style rules automatically. See <a href="/blog/automation-for-documentation-teams/">documentation automation</a>.</li>
+<li><strong><a href="/services/documentation-development/">Automation</a> and linting.</strong> Tools such as <a href="https://vale.sh/" rel="noopener">Vale</a> check your style rules automatically. See <a href="/blog/automation-for-documentation-teams/">documentation automation</a>.</li>
 <li><strong>Working with AI.</strong> Learn to give AI good input, check its output and set rules it follows. This is where the human in the loop matters most. See <a href="/blog/ai-and-documentation-human-in-the-loop/">AI and documentation</a> and <a href="/blog/make-documentation-ready-for-ai/">how to make documentation ready for AI</a>.</li>
 <li><strong>Information architecture.</strong> Learn to structure content so people can find answers. This skill is hard to automate.</li>
-<li><strong>Authoring platforms.</strong> Know at least one well, such as MadCap Flare, Document360 or ClickHelp. See <a href="/blog/choosing-a-documentation-platform/">choosing a documentation platform</a>.</li>
+<li><strong>Authoring platforms.</strong> Know at least one well, such as <a href="/services/authoring-tool-support/">MadCap Flare</a>, Document360 or ClickHelp. See <a href="/blog/choosing-a-documentation-platform/">choosing a documentation platform</a>.</li>
 <li><strong>Understanding the product.</strong> Using the software, reading its code or API, and talking to developers is what makes your writing accurate.</li>
 </ol>
 
@@ -70,7 +70,7 @@ dict(slug='ai-and-documentation-human-in-the-loop', date='2026-12-09', mins=7,
  desc='AI can draft documentation in seconds, but someone must set up the process and check the result. Why a human in the loop matters, and what that person does.',
  kw='AI documentation human in the loop',
  body="""
-<p>AI has changed how documentation gets written. A first draft that once took a day now takes minutes, and that is real progress. But a draft is not a finished documentation site. Between the two sits a long list of decisions, checks and fixes, and AI does not make them reliably on its own. The future of documentation is not AI instead of people. It is AI working under a strong human in the loop.</p>
+<p>AI has changed how documentation gets written. A first draft that once took a day now takes minutes, and that is real progress. But a draft is not a finished <a href="/services/documentation-websites/">documentation site</a>. Between the two sits a long list of decisions, checks and fixes, and AI does not make them reliably on its own. The future of documentation is not AI instead of people. It is AI working under a strong human in the loop.</p>
 
 <h2>What AI does well</h2>
 <ul>
@@ -121,11 +121,11 @@ dict(slug='ai-and-documentation-human-in-the-loop', date='2026-12-09', mins=7,
 <ul>
 <li>Experience writing and structuring documentation, not only prompting an AI tool.</li>
 <li>Enough technical skill to run the product, read the code or API and test the steps.</li>
-<li>Comfort with the tooling: authoring platforms, docs-as-code, automation and AI workflows. See <a href="/blog/automation-for-documentation-teams/">documentation automation</a>.</li>
+<li>Comfort with the tooling: authoring platforms, docs-as-code, <a href="/services/documentation-development/">automation</a> and AI workflows. See <a href="/blog/automation-for-documentation-teams/">documentation automation</a>.</li>
 <li>A habit of checking the final result from the reader's side.</li>
 <li>Willingness to work with your developers, support and product people.</li>
 </ul>
-<p>It can be a hire, a member of your documentation team who grows into the role, or an outside specialist. See <a href="/blog/in-house-outsourced-and-ai/">how in-house writers, outside support and AI work together</a>.</p>
+<p>It can be a hire, a member of your <a href="/for/documentation-teams/">documentation team</a> who grows into the role, or an outside specialist. See <a href="/blog/in-house-outsourced-and-ai/">how in-house writers, outside support and AI work together</a>.</p>
 
 <h2>A simple way to start</h2>
 <ol>
@@ -145,7 +145,7 @@ dict(slug='how-to-write-api-documentation', date='2026-12-08', mins=8,
  desc='How to write API documentation: what to include, how to write a quickstart, document errors and keep it accurate as your API changes.',
  kw='how to write API documentation',
  body="""
-<p>Good API documentation gets a developer from "what is this?" to a working request in minutes. Poor documentation sends them to your support team, or to a competitor. This guide covers what to include, how to structure it and how to keep it accurate.</p>
+<p>Good <a href="/services/api-developer-documentation/">API documentation</a> gets a developer from "what is this?" to a working request in minutes. Poor documentation sends them to your support team, or to a competitor. This guide covers what to include, how to structure it and how to keep it accurate.</p>
 
 <h2>What good API documentation contains</h2>
 <p>Developers use API documentation in three different ways, and each needs its own content:</p>
@@ -240,13 +240,13 @@ dict(slug='what-does-a-technical-writer-do', date='2026-12-01', mins=6,
 <p>A technical writer turns how a software product works into clear instructions that other people can follow. If your customers, developers or colleagues ever need to understand your software without asking you, a technical writer is the person who makes that possible.</p>
 
 <h2>What technical writers produce</h2>
-<p>For a software company, technical writing usually covers some or all of these:</p>
+<p>For a software company, <a href="/services/technical-writing/">technical writing</a> usually covers some or all of these:</p>
 <ul>
-<li><strong>User guides and how-to articles</strong>, so customers can complete real tasks.</li>
+<li><strong><a href="/services/user-guides-help-content/">User guides</a> and how-to articles</strong>, so customers can complete real tasks.</li>
 <li><strong>Getting-started guides and tutorials</strong>, so new users reach their first success quickly.</li>
-<li><strong>API documentation</strong>: reference, quickstarts and code samples for developers.</li>
+<li><strong><a href="/services/api-developer-documentation/">API documentation</a></strong>: reference, quickstarts and code samples for developers.</li>
 <li><strong>Release notes</strong>, so users know what changed.</li>
-<li><strong>Help center and knowledge base articles</strong>, including FAQs and troubleshooting.</li>
+<li><strong><a href="/services/documentation-websites/">Help center</a> and knowledge base articles</strong>, including FAQs and troubleshooting.</li>
 <li><strong>In-app text</strong>: tooltips, empty states and onboarding messages.</li>
 <li><strong>Internal documentation</strong>: process guides, onboarding material and a style guide.</li>
 </ul>
@@ -298,12 +298,12 @@ dict(slug='types-of-software-documentation', date='2026-12-01', mins=6,
 <h2>For users</h2>
 <ul>
 <li><strong>Getting-started guide:</strong> the path from sign-up or install to a first success.</li>
-<li><strong>User guide or manual:</strong> task-by-task instructions for the product.</li>
+<li><strong><a href="/services/user-guides-help-content/">User guide</a> or manual:</strong> task-by-task instructions for the product.</li>
 <li><strong>Tutorials and how-to articles:</strong> short, goal-focused lessons.</li>
 <li><strong>FAQs and troubleshooting:</strong> answers to common questions and problems.</li>
 <li><strong>In-app help:</strong> tooltips, empty states and onboarding messages.</li>
 <li><strong>Release notes:</strong> what changed in each version.</li>
-<li><strong>Help center or knowledge base:</strong> the searchable home for all of the above.</li>
+<li><strong><a href="/services/documentation-websites/">Help center</a> or knowledge base:</strong> the searchable home for all of the above.</li>
 </ul>
 
 <h2>For administrators and IT</h2>
@@ -343,7 +343,7 @@ dict(slug='types-of-software-documentation', date='2026-12-01', mins=6,
 </tbody></table>
 
 <h2>Which do you need first?</h2>
-<p>For most software startups: a <strong>getting-started guide</strong>, answers to your <strong>ten most common support questions</strong>, <strong>release notes</strong> and, if you have an API, a <strong>quickstart</strong>. Everything else can follow. See <a href="/blog/documentation-for-startups-without-a-technical-writer/">software documentation for startups</a>.</p>
+<p>For most software <a href="/for/startups/">startups</a>: a <strong>getting-started guide</strong>, answers to your <strong>ten most common support questions</strong>, <strong>release notes</strong> and, if you have an API, a <strong>quickstart</strong>. Everything else can follow. See <a href="/blog/documentation-for-startups-without-a-technical-writer/">software documentation for startups</a>.</p>
 
 <div class="callout">We write every type on this list, for software companies and alongside documentation teams. See <a href="/services/technical-writing/">technical writing services</a>, <a href="/services/api-developer-documentation/">API and developer documentation</a> and <a href="/services/user-guides-help-content/">user guides and in-app help</a>.</div>
 """),

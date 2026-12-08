@@ -7,7 +7,7 @@ dict(slug='documentation-for-startups-without-a-technical-writer', date='2026-12
  desc='Five steps to software documentation for startups with no technical writer: real questions, a getting-started guide, a simple home, owners and release notes.',
  kw='software documentation for startups',
  body='''
-<p>Most software startups do not have a technical writer, and most do not need a full-time one yet. What they do need is software documentation that stops the founders and engineers from answering the same ten questions every week. Here is a plan that fits a small team, and a look at when it is worth bringing in a technical writer.</p>
+<p>Most software <a href="/for/startups/">startups</a> do not have a technical writer, and most do not need a full-time one yet. What they do need is software documentation that stops the founders and engineers from answering the same ten questions every week. Here is a plan that fits a small team, and a look at when it is worth bringing in a technical writer.</p>
 
 <h2>1. Start from real questions, not from features</h2>
 <p>Open your support inbox, your chat history and your sales-call notes. Write down every question a customer has asked in the last month, then group them. The ten biggest groups are your first ten articles. This is more useful than documenting every menu and button, because it targets the questions that cost you time.</p>
@@ -18,7 +18,7 @@ dict(slug='documentation-for-startups-without-a-technical-writer', date='2026-12
 <h2>3. Pick a simple home for it</h2>
 <p>You do not need a heavyweight tool. Two sensible options for a small team:</p>
 <ul>
-<li><strong>A hosted help center</strong> (such as Document360 or ClickHelp) if non-developers will write and update the content.</li>
+<li><strong>A hosted <a href="/services/documentation-websites/">help center</a></strong> (such as Document360 or ClickHelp) if non-developers will write and update the content.</li>
 <li><strong>Docs in your code repository</strong>, published with a static site generator, if your engineers will maintain it. See <a href="/blog/docs-as-code-or-help-center/">docs-as-code or a help center</a>.</li>
 </ul>
 <p>Either way, choose something with search and a clean URL for every page. Both help customers, and both help search engines.</p>
@@ -42,7 +42,7 @@ dict(slug='docs-as-code-or-help-center', date='2026-12-01', mins=6,
  desc='Docs-as-code or a help center for your software documentation? How to choose based on who writes it, how you release and what technical writers prefer.',
  kw='docs as code vs help center',
  body='''
-<p>There are two common ways to publish software documentation. In <strong>docs-as-code</strong>, the content lives as Markdown (or similar) files in a Git repository and a static site generator builds the website. In a <strong>help center platform</strong>, writers work in a hosted editor and the platform publishes the site. Neither is better in general. The right choice depends on your team: your technical writers, your developers and how often you ship software.</p>
+<p>There are two common ways to publish software documentation. In <strong>docs-as-code</strong>, the content lives as Markdown (or similar) files in a Git repository and a static site generator builds the website. In a <strong><a href="/services/documentation-websites/">help center</a> platform</strong>, writers work in a hosted editor and the platform publishes the site. Neither is better in general. The right choice depends on your team: your technical writers, your developers and how often you ship software.</p>
 
 <h2>Quick comparison</h2>
 <table>
@@ -71,7 +71,7 @@ dict(slug='docs-as-code-or-help-center', date='2026-12-01', mins=6,
 </ul>
 
 <h2>A third option: dedicated authoring tools</h2>
-<p>Tools such as MadCap Flare suit teams that publish the same content to several outputs (online help, PDF, printed manuals) with a lot of reuse and conditional content. They have a steeper learning curve, and they pay off when content reuse is a real need.</p>
+<p>Tools such as <a href="/services/authoring-tool-support/">MadCap Flare</a> suit teams that publish the same content to several outputs (online help, PDF, printed manuals) with a lot of reuse and conditional content. They have a steeper learning curve, and they pay off when content reuse is a real need.</p>
 
 <h2>Whichever you choose</h2>
 <ul>
@@ -143,7 +143,7 @@ dict(slug='make-documentation-ready-for-ai', date='2026-12-01', mins=6,
  desc='AI assistants are only as accurate as the software documentation behind them. How technical writers structure content, add llms.txt and prepare a knowledge base.',
  kw='AI software documentation',
  body='''
-<p>More and more of your customers ask an AI assistant before they open your help center. If your own support chatbot is built on your software documentation, its answers can be no better than that content. The good news: the same habits that make documentation good for people also make it good for AI.</p>
+<p>More and more of your customers ask an AI assistant before they open your <a href="/services/documentation-websites/">help center</a>. If your own support chatbot is built on your software documentation, its answers can be no better than that content. The good news: the same habits that make documentation good for people also make it good for AI.</p>
 
 <h2>1. Write small, self-contained topics</h2>
 <p>AI systems usually retrieve a short passage of text, not a whole manual. A topic that depends on three earlier pages to make sense will be misunderstood out of context. Give each article one clear purpose, a specific title and enough context in its first paragraph to stand alone.</p>
@@ -184,7 +184,7 @@ dict(slug='in-house-outsourced-and-ai', date='2026-12-01', mins=5,
 
 <h2>In-house technical writers</h2>
 <p><strong>Best at</strong> product knowledge, ownership and standards. They know the product, the readers and the history behind every decision, they sit close to engineering, and they decide what good looks like.</p>
-<p><strong>Typical pressure points:</strong> peak release weeks, a backlog nobody has time for, an open role, and development work (tooling, automation, site changes) that the team cannot get to.</p>
+<p><strong>Typical pressure points:</strong> peak release weeks, a backlog nobody has time for, an open role, and development work (tooling, <a href="/services/documentation-development/">automation</a>, site changes) that the team cannot get to.</p>
 
 <h2>Outside technical writing support</h2>
 <p><strong>Best at</strong> adding capacity and specialist skills exactly when needed: extra writers for a launch, someone to clear a backlog, an audit with fresh eyes, or developers who build the documentation tooling and sites. It scales up for a release and back down afterwards.</p>
@@ -218,12 +218,12 @@ dict(slug='choosing-a-documentation-platform', date='2026-12-01', mins=6,
  desc='How to choose a documentation platform for software. Compare MadCap Flare, Document360, ClickHelp and docs-as-code, for technical writers and developers.',
  kw='software documentation tools',
  body='''
-<p>The best documentation platform for your software is the one your technical writers and developers will actually keep using. This guide helps you choose between the main types, with MadCap Flare, Document360 and ClickHelp as typical examples. Check each vendor\'s current features and pricing before deciding.</p>
+<p>The best documentation platform for your software is the one your technical writers and developers will actually keep using. This guide helps you choose between the main types, with <a href="/services/authoring-tool-support/">MadCap Flare</a>, Document360 and ClickHelp as typical examples. Check each vendor\'s current features and pricing before deciding.</p>
 
 <h2>Start with five questions</h2>
 <ol>
 <li><strong>Who will write and update the content?</strong> Writers, support staff, engineers, or all three?</li>
-<li><strong>Where does it need to be published?</strong> A web help center only, or also PDF, printed manuals or in-product help?</li>
+<li><strong>Where does it need to be published?</strong> A web <a href="/services/documentation-websites/">help center</a> only, or also PDF, printed manuals or in-product help?</li>
 <li><strong>How much content is reused?</strong> Do the same paragraphs appear in many places, or for different products and editions?</li>
 <li><strong>Do you need versions, languages or roles?</strong> For example one site per release, translations, or approval workflows.</li>
 <li><strong>What is the budget, including time?</strong> A cheaper tool that nobody can configure is not cheap.</li>
@@ -255,7 +255,7 @@ dict(slug='automation-for-documentation-teams', date='2026-12-01', mins=6,
  desc='Seven practical automations for technical writers on software teams: link checks, style rules, publishing pipelines, release-note helpers and AI drafts.',
  kw='documentation automation for technical writers',
  body='''
-<p>Technical writers and documentation teams on software products spend a lot of time on work that a script could do: checking links, applying the same style rule for the hundredth time, publishing a build. Automating the routine frees writers for the part only people can do. Here are seven automations worth considering, roughly in order of effort.</p>
+<p>Technical writers and <a href="/for/documentation-teams/">documentation teams</a> on software products spend a lot of time on work that a script could do: checking links, applying the same style rule for the hundredth time, publishing a build. Automating the routine frees writers for the part only people can do. Here are seven <a href="/services/documentation-development/">automation</a>s worth considering, roughly in order of effort.</p>
 
 <h2>1. Broken-link checking</h2>
 <p>Run a link checker on every build, and fail the build (or open a ticket) when a link breaks. This is quick to set up and pays off immediately, because broken links are the most visible sign of neglected documentation.</p>
@@ -264,7 +264,7 @@ dict(slug='automation-for-documentation-teams', date='2026-12-01', mins=6,
 <p>Prose linters can check your style guide automatically: banned words, preferred terms, heading capitalisation, sentence length. Writers still make the judgement calls, but the repetitive checks run themselves.</p>
 
 <h2>3. A publishing pipeline</h2>
-<p>When a reviewed change is merged, the documentation site rebuilds and publishes without manual steps. This works for docs-as-code sites, and many hosted platforms and authoring tools can be driven by scripts or build servers too.</p>
+<p>When a reviewed change is merged, the <a href="/services/documentation-websites/">documentation site</a> rebuilds and publishes without manual steps. This works for docs-as-code sites, and many hosted platforms and authoring tools can be driven by scripts or build servers too.</p>
 
 <h2>4. Release-notes helpers</h2>
 <p>Pull the list of resolved issues for a release from your issue tracker into a draft, grouped by feature. A writer then edits it into clear release notes. The draft saves the collecting; the writer provides the clarity.</p>

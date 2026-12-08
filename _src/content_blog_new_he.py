@@ -19,7 +19,7 @@ dict(slug='resources-for-technical-writers', date='2026-12-10', mins=7,
 
 <h2>בלוגים וספרים</h2>
 <ul>
-<li><a href="https://idratherbewriting.com/" rel="noopener">I'd Rather Be Writing</a>: הבלוג הוותיק של Tom Johnson, העוסק בתיעוד API, Docs-as-code, כלים והמקצוע.</li>
+<li><a href="https://idratherbewriting.com/" rel="noopener">I'd Rather Be Writing</a>: הבלוג הוותיק של Tom Johnson, העוסק ב<a href="/he/services/api-developer-documentation/">תיעוד API</a>, Docs-as-code, כלים והמקצוע.</li>
 <li><strong>Docs for Developers</strong>: ספר על תכנון, כתיבה ופרסום של תיעוד לתוכנה, שנכתב בידי כותבים טכניים מנוסים.</li>
 <li><strong>Docs Like Code</strong>: ספר על ניהול תיעוד באותם כלים והרגלים של פיתוח תוכנה.</li>
 </ul>
@@ -43,10 +43,10 @@ dict(slug='resources-for-technical-writers', date='2026-12-10', mins=7,
 <ol>
 <li><strong>Docs-as-code.</strong> למדו Markdown, Git ו-Pull Requests, ואיך תיעוד נבנה ומתפרסם אוטומטית. ראו <a href="/he/blog/docs-as-code-or-help-center/">Docs-as-code או מרכז עזרה</a>.</li>
 <li><strong>תיעוד API.</strong> למדו איך ממשקי REST עובדים, איך לקרוא מפרט OpenAPI ואיך לכתוב Quickstart. ראו <a href="/he/blog/how-to-write-api-documentation/">איך לכתוב תיעוד API</a>.</li>
-<li><strong>אוטומציה ובדיקת סגנון.</strong> כלים כמו <a href="https://vale.sh/" rel="noopener">Vale</a> בודקים את כללי הסגנון שלכם אוטומטית. ראו <a href="/he/blog/automation-for-documentation-teams/">אוטומציה לתיעוד</a>.</li>
+<li><strong><a href="/he/services/documentation-development/">אוטומציה</a> ובדיקת סגנון.</strong> כלים כמו <a href="https://vale.sh/" rel="noopener">Vale</a> בודקים את כללי הסגנון שלכם אוטומטית. ראו <a href="/he/blog/automation-for-documentation-teams/">אוטומציה לתיעוד</a>.</li>
 <li><strong>עבודה עם AI.</strong> למדו לתת ל-AI קלט טוב, לבדוק את הפלט שלו ולקבוע כללים שהוא פועל לפיהם. כאן בן האדם בלולאה חשוב ביותר. ראו <a href="/he/blog/ai-and-documentation-human-in-the-loop/">AI ותיעוד</a> ו<a href="/he/blog/make-documentation-ready-for-ai/">איך להכין תיעוד ל-AI</a>.</li>
 <li><strong>ארכיטקטורת מידע.</strong> למדו לבנות תוכן כך שאנשים מוצאים תשובות. מיומנות זו קשה לאוטומציה.</li>
-<li><strong>פלטפורמות כתיבה.</strong> הכירו לפחות אחת היטב, כמו MadCap Flare, Document360 או ClickHelp. ראו <a href="/he/blog/choosing-a-documentation-platform/">בחירת פלטפורמת תיעוד</a>.</li>
+<li><strong>פלטפורמות כתיבה.</strong> הכירו לפחות אחת היטב, כמו <a href="/he/services/authoring-tool-support/">MadCap Flare</a>, Document360 או ClickHelp. ראו <a href="/he/blog/choosing-a-documentation-platform/">בחירת פלטפורמת תיעוד</a>.</li>
 <li><strong>הבנת המוצר.</strong> שימוש בתוכנה, קריאת הקוד או ה-API שלה ושיחה עם מפתחים הם מה שהופך את הכתיבה שלכם למדויקת.</li>
 </ol>
 
@@ -71,7 +71,7 @@ dict(slug='ai-and-documentation-human-in-the-loop', date='2026-12-09', mins=7,
  desc="AI כותב טיוטת תיעוד בשניות, אבל מישהו חייב להקים את התהליך ולבדוק את התוצאה. למה בן אדם בלולאה חשוב, ומה האדם הזה עושה.",
  kw="AI תיעוד בן אדם בלולאה",
  body="""
-<p>ה-AI שינה את הדרך שבה כותבים תיעוד. טיוטה ראשונה שלקחה פעם יום לוקחת עכשיו דקות, וזו התקדמות אמיתית. אבל טיוטה איננה אתר תיעוד מוגמר. בין השניים יש רשימה ארוכה של החלטות, בדיקות ותיקונים, וה-AI לא מקבל אותם בעצמו באופן אמין. עתיד התיעוד אינו AI במקום אנשים. הוא AI שעובד תחת בן אדם חזק בלולאה.</p>
+<p>ה-AI שינה את הדרך שבה כותבים תיעוד. טיוטה ראשונה שלקחה פעם יום לוקחת עכשיו דקות, וזו התקדמות אמיתית. אבל טיוטה איננה <a href="/he/services/documentation-websites/">אתר תיעוד</a> מוגמר. בין השניים יש רשימה ארוכה של החלטות, בדיקות ותיקונים, וה-AI לא מקבל אותם בעצמו באופן אמין. עתיד התיעוד אינו AI במקום אנשים. הוא AI שעובד תחת בן אדם חזק בלולאה.</p>
 
 <h2>במה ה-AI טוב</h2>
 <ul>
@@ -122,7 +122,7 @@ dict(slug='ai-and-documentation-human-in-the-loop', date='2026-12-09', mins=7,
 <ul>
 <li>ניסיון בכתיבה ובבניית תיעוד, לא רק בהפעלת כלי AI.</li>
 <li>מיומנות טכנית מספקת כדי להריץ את המוצר, לקרוא את הקוד או ה-API ולבדוק את השלבים.</li>
-<li>נוחות עם הכלים: פלטפורמות כתיבה, Docs-as-code, אוטומציה ותהליכי AI. ראו <a href="/he/blog/automation-for-documentation-teams/">אוטומציה לתיעוד</a>.</li>
+<li>נוחות עם הכלים: פלטפורמות כתיבה, Docs-as-code, <a href="/he/services/documentation-development/">אוטומציה</a> ותהליכי AI. ראו <a href="/he/blog/automation-for-documentation-teams/">אוטומציה לתיעוד</a>.</li>
 <li>הרגל לבדוק את התוצאה הסופית מצד הקורא.</li>
 <li>נכונות לעבוד עם המפתחים, התמיכה ואנשי המוצר שלכם.</li>
 </ul>
@@ -146,7 +146,7 @@ dict(slug='how-to-write-api-documentation', date='2026-12-08', mins=8,
  desc="מדריך מעשי לכתיבת תיעוד API: מה לכלול, איך לבנות אותו, איך לכתוב Quickstart, איך לתעד שגיאות ואיך לשמור עליו מדויק כשה-API משתנה.",
  kw="איך לכתוב תיעוד API",
  body="""
-<p>תיעוד API טוב מוביל מפתח מ"מה זה?" לבקשה עובדת תוך דקות. תיעוד חלש שולח אותו לצוות התמיכה שלכם, או למתחרה. המדריך הזה מסביר מה לכלול, איך לבנות את התיעוד ואיך לשמור עליו מדויק.</p>
+<p><a href="/he/services/api-developer-documentation/">תיעוד API</a> טוב מוביל מפתח מ"מה זה?" לבקשה עובדת תוך דקות. תיעוד חלש שולח אותו לצוות התמיכה שלכם, או למתחרה. המדריך הזה מסביר מה לכלול, איך לבנות את התיעוד ואיך לשמור עליו מדויק.</p>
 
 <h2>מה כולל תיעוד API טוב</h2>
 <p>מפתחים משתמשים בתיעוד API בשלוש דרכים שונות, וכל אחת דורשת תוכן אחר:</p>
@@ -241,11 +241,11 @@ dict(slug='what-does-a-technical-writer-do', date='2026-12-01', mins=6,
 <p>כותב טכני הופך את הדרך שבה מוצר תוכנה עובד להוראות ברורות שאחרים יכולים ליישם. אם הלקוחות, המפתחים או העמיתים שלכם צריכים להבין את התוכנה בלי לשאול אתכם, כותב טכני הוא מי שמאפשר את זה.</p>
 
 <h2>מה כותבים טכניים מפיקים</h2>
-<p>בחברת תוכנה, כתיבה טכנית כוללת בדרך כלל חלק מהדברים האלה או את כולם:</p>
+<p>בחברת תוכנה, <a href="/he/services/technical-writing/">כתיבה טכנית</a> כוללת בדרך כלל חלק מהדברים האלה או את כולם:</p>
 <ul>
-<li><strong>מדריכי משתמש ומאמרי “איך עושים”</strong>, כדי שלקוחות יוכלו להשלים משימות אמיתיות.</li>
+<li><strong><a href="/he/services/user-guides-help-content/">מדריכי משתמש</a> ומאמרי “איך עושים”</strong>, כדי שלקוחות יוכלו להשלים משימות אמיתיות.</li>
 <li><strong>מדריכי התחלה ומדריכים מעשיים</strong>, כדי שמשתמשים חדשים יגיעו להצלחה הראשונה מהר.</li>
-<li><strong>תיעוד API</strong>: מסמכי עזר, התחלה מהירה ודוגמאות קוד למפתחים.</li>
+<li><strong><a href="/he/services/api-developer-documentation/">תיעוד API</a></strong>: מסמכי עזר, התחלה מהירה ודוגמאות קוד למפתחים.</li>
 <li><strong>Release Notes</strong>, כדי שמשתמשים ידעו מה השתנה.</li>
 <li><strong>מאמרים ב-Help Center וב-Knowledge Base</strong>, כולל שאלות נפוצות ופתרון תקלות.</li>
 <li><strong>טקסטים בתוך המוצר</strong>: הסברים קצרים, מסכים ריקים והודעות היכרות.</li>
@@ -268,7 +268,7 @@ dict(slug='what-does-a-technical-writer-do', date='2026-12-01', mins=6,
 <li>לכתוב בבהירות לקורא מסוים, ולהוריד מה שהוא לא צריך.</li>
 <li>סקרנות לגבי איך התוכנה עובדת, וסבלנות לבדוק אותה כמו שצריך.</li>
 <li>ארגון מידע כך שאנשים ימצאו תשובה במהירות.</li>
-<li>עבודה עם מפתחים וכלים: פלטפורמות כתיבה כמו MadCap Flare, Document360 ו-ClickHelp, או docs-as-code עם Markdown ו-Git.</li>
+<li>עבודה עם מפתחים וכלים: פלטפורמות כתיבה כמו <a href="/he/services/authoring-tool-support/">MadCap Flare</a>, Document360 ו-ClickHelp, או docs-as-code עם Markdown ו-Git.</li>
 </ul>
 
 <h2>מתי חברת תוכנה צריכה כותב טכני?</h2>
@@ -344,7 +344,7 @@ dict(slug='types-of-software-documentation', date='2026-12-01', mins=6,
 </tbody></table>
 
 <h2>במה צריך להתחיל?</h2>
-<p>ברוב סטארטאפי התוכנה: <strong>מדריך התחלה</strong>, תשובות ל<strong>עשר שאלות התמיכה הנפוצות ביותר</strong>, <strong>Release Notes</strong> ואם יש לכם API, <strong>התחלה מהירה</strong>. כל השאר יכול לבוא אחר כך. ראו <a href="/he/blog/documentation-for-startups-without-a-technical-writer/">תיעוד תוכנה לסטארטאפים</a>.</p>
+<p>ברוב <a href="/he/for/startups/">סטארטאפי</a> התוכנה: <strong>מדריך התחלה</strong>, תשובות ל<strong>עשר שאלות התמיכה הנפוצות ביותר</strong>, <strong>Release Notes</strong> ואם יש לכם API, <strong>התחלה מהירה</strong>. כל השאר יכול לבוא אחר כך. ראו <a href="/he/blog/documentation-for-startups-without-a-technical-writer/">תיעוד תוכנה לסטארטאפים</a>.</p>
 
 <div class="callout">אנחנו כותבים כל סוג ברשימה הזו, לחברות תוכנה ולצד צוותי תיעוד. ראו <a href="/he/services/technical-writing/">שירותי כתיבה טכנית</a>, <a href="/he/services/api-developer-documentation/">תיעוד API ותיעוד למפתחים</a> ו<a href="/he/services/user-guides-help-content/">מדריכי משתמש ועזרה בתוך המוצר</a>.</div>
 """),
