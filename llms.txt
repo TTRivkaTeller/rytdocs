@@ -24,6 +24,7 @@
 - [Technical Writer in Israel for Tech Companies](https://rytdocs.com/for/israeli-tech-companies/): A technical writer in Israel for Israeli tech companies: clear English documentation for global customers, written close to your engineering team.
 
 ## Articles (English)
+- [Built Your Product With AI? The Documentation Gap Nobody Talks About](https://rytdocs.com/blog/documentation-for-ai-built-software/): AI coding tools build products fast but leave the documentation behind. What goes missing, why it matters to customers, hires and investors, and how to fix it.
 - [How to Make a Documentation Site User Friendly: Feedback, Search, Analytics and SEO](https://rytdocs.com/blog/user-friendly-documentation-site/): Practical ways to improve a documentation site: feedback buttons, better search, analytics that show what readers need, and SEO so customers find the answers.
 - [Top Resources for Technical Writers Who Want to Stay Relevant](https://rytdocs.com/blog/resources-for-technical-writers/): The best communities, style guides, frameworks, tools and skills for technical writers to learn, from docs-as-code and APIs to working with AI.
 - [The Future of AI and Documentation: Why You Need a Human in the Loop](https://rytdocs.com/blog/ai-and-documentation-human-in-the-loop/): AI can draft documentation in seconds, but someone must set up the process and check the result. Why a human in the loop matters, and what that person does.
@@ -60,6 +61,7 @@
 - [כותב טכני בישראל לחברות הייטק ישראליות](https://rytdocs.com/he/for/israeli-tech-companies/): צוות כתיבה טכנית ותיעוד בישראל לחברות הייטק ישראליות: תיעוד באנגלית ללקוחות גלובליים, שנכתב קרוב לצוות שלכם.
 
 ## Articles (Hebrew (עברית))
+- [בניתם את המוצר עם AI? פער התיעוד שאף אחד לא מדבר עליו](https://rytdocs.com/he/blog/documentation-for-ai-built-software/): כלי AI לכתיבת קוד בונים מוצרים מהר, אבל משאירים את התיעוד מאחור. מה חסר, למה זה חשוב ללקוחות, לעובדים ולמשקיעים, ואיך מתקנים.
 - [איך הופכים אתר תיעוד לידידותי למשתמש: משוב, חיפוש, אנליטיקה ו-SEO](https://rytdocs.com/he/blog/user-friendly-documentation-site/): דרכים מעשיות לשפר אתר תיעוד: כפתורי משוב, חיפוש טוב יותר, אנליטיקה שמראה מה הקוראים צריכים, ו-SEO כדי שלקוחות ימצאו תשובות.
 - [המשאבים המובילים לכותבים טכניים שרוצים להישאר רלוונטיים](https://rytdocs.com/he/blog/resources-for-technical-writers/): הקהילות, מדריכי הסגנון, המסגרות, הכלים והמיומנויות הטובים ביותר לכותבים טכניים ללמוד: מ-Docs-as-code ו-API ועד עבודה עם AI.
 - [עתיד ה-AI והתיעוד: למה צריך בן אדם חזק בלולאה](https://rytdocs.com/he/blog/ai-and-documentation-human-in-the-loop/): AI כותב טיוטת תיעוד בשניות, אבל מישהו חייב להקים את התהליך ולבדוק את התוצאה. למה בן אדם בלולאה חשוב, ומה האדם הזה עושה.

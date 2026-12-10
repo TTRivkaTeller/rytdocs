@@ -1,5 +1,69 @@
 # English articles added to POSTS (see content_blog.py): written for the searches software teams actually type. Voice: "we". No invented statistics.
 NEW_POSTS = [
+dict(slug='documentation-for-ai-built-software', date='2026-12-12', mins=7,
+ title='Built Your Product With AI? The Documentation Gap Nobody Talks About',
+ seo='Documentation for AI-Built Software: The Hidden Gap',
+ h1='Built your product with AI? The documentation gap nobody talks about',
+ desc='AI coding tools build products fast but leave the documentation behind. What goes missing, why it matters to customers, hires and investors, and how to fix it.',
+ kw='documentation for AI-built software',
+ body="""
+<p>AI coding tools have changed how software gets built. A founder can describe a product and have a working version in days. What these tools rarely produce is the documentation around it: how the product works, how to use it, why it was built that way and how to run it. The code ships. The knowledge stays in a chat history, or in nobody's head at all.</p>
+
+<p>That gap is easy to ignore while the product is small. It becomes expensive the moment someone new arrives: a customer, a developer, an investor or even the next AI session.</p>
+
+<h2>What goes missing when AI writes the code</h2>
+<ul>
+<li><strong>The "why".</strong> Decisions were made in prompts and discarded drafts. Nobody wrote down why the data model looks the way it does, or which shortcuts were deliberate.</li>
+<li><strong>How to run it.</strong> Setup steps, environment variables, deployment and what to do when it breaks.</li>
+<li><strong>How to use it.</strong> Getting-started guides, help articles and answers to the questions customers already ask.</li>
+<li><strong>How to build on it.</strong> API documentation, integration guides and a clear description of what each part of the system does.</li>
+<li><strong>What it does not do.</strong> Limits, known issues and unsupported cases, which AI-generated code and text tend to leave out.</li>
+</ul>
+
+<h2>Why it matters sooner than you think</h2>
+<ul>
+<li><strong>Customers.</strong> Without a help center, every question goes to the founders. Support becomes the job.</li>
+<li><strong>New developers.</strong> Code written quickly by AI can be hard to read. Without an overview, a new hire spends weeks working out what a few pages could have explained.</li>
+<li><strong>Investors and buyers.</strong> Technical due diligence asks how the system works and how risky it is. "We would have to ask the AI" is not a reassuring answer.</li>
+<li><strong>Your AI tools themselves.</strong> Coding assistants work far better with good context: a clear architecture note, conventions and a list of what not to touch. Many teams now keep context files such as <code>AGENTS.md</code> for exactly this. Documentation is how you stop each new session from starting from scratch.</li>
+<li><strong>Your own memory.</strong> Six months from now, you will not remember why it works the way it does.</li>
+</ul>
+
+<h2>Can't the AI just write the documentation too?</h2>
+<p>It can draft it, and that is genuinely useful. But AI documentation of AI-written code has a specific risk: the model describes what the code <em>looks like</em> it does, not what the product actually does for a user. It fills gaps with plausible guesses, and it does not know which features matter to your customers. Someone has to run the product, check every step and decide what readers need. See <a href="/blog/ai-and-documentation-human-in-the-loop/">why you need a strong human in the loop</a>.</p>
+
+<h2>The minimum documentation an AI-built product needs</h2>
+<table>
+<thead><tr><th>For</th><th>Document</th><th>What it answers</th></tr></thead>
+<tbody>
+<tr><td>Customers</td><td>Getting-started guide and top questions</td><td>How do I get my first result? What do people ask most?</td></tr>
+<tr><td>Customers</td><td>Release notes</td><td>What changed, and does it affect me?</td></tr>
+<tr><td>Developers</td><td>Architecture overview</td><td>What are the parts, and how do they fit together?</td></tr>
+<tr><td>Developers</td><td>Setup and runbook</td><td>How do I run, deploy and fix it?</td></tr>
+<tr><td>Developers and AI tools</td><td>Decisions and conventions</td><td>Why is it built this way? What must not change?</td></tr>
+<tr><td>Partners</td><td>API quickstart and reference</td><td>How do I integrate with it?</td></tr>
+</tbody></table>
+<p>That is a small set, and it covers most of what customers, new hires and investors will ask. See <a href="/blog/types-of-software-documentation/">types of software documentation</a> for the full list, and <a href="/blog/how-to-write-api-documentation/">how to write API documentation</a> if you have an API.</p>
+
+<h2>How to close the gap</h2>
+<ol>
+<li><strong>Capture the knowledge now</strong>, while the people who built it still remember. A few short interviews or a recorded walkthrough is enough to start.</li>
+<li><strong>Use AI to draft</strong> from the code, the chat history and those notes.</li>
+<li><strong>Verify everything against the running product.</strong> Follow each step yourself. Fix what does not match.</li>
+<li><strong>Publish where people will look</strong>: a simple help center for customers, and documentation next to the code for developers.</li>
+<li><strong>Make updates part of shipping.</strong> When the AI changes the code, the documentation changes in the same pull request.</li>
+</ol>
+
+<h2>Signs you have this gap</h2>
+<ul>
+<li>Only one person can explain how the system works.</li>
+<li>Customers ask the same questions every week.</li>
+<li>A new developer, contractor or AI session keeps rediscovering the same things.</li>
+<li>You are preparing to raise money, sell or hire, and the technical story lives in your head.</li>
+</ul>
+
+<div class="callout"><strong>Built fast with AI, and need the documentation to catch up?</strong> We work with startups and product teams to document AI-built software: we use the product, interview the builders, draft with AI and verify every step. See <a href="/for/startups/">documentation for startups</a>, <a href="/services/technical-writing/">technical writing</a> and <a href="/services/documentation-development/">documentation development</a>, or <a href="/contact/">get in touch</a>.</div>
+"""),
 dict(slug='user-friendly-documentation-site', date='2026-12-11', mins=8,
  title='How to Make a Documentation Site User Friendly: Feedback, Search, Analytics and SEO',
  seo='User-Friendly Documentation Site: Search, Feedback, SEO',
