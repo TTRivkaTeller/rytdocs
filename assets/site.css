@@ -101,7 +101,7 @@ body.dark .theme .knob::before{content:"\263E"}
 .side span{padding:5px 8px;border-radius:8px}
 .side span.on{background:rgba(192,132,252,.18);color:#f5d0fe}
 .doc{padding:20px 22px;display:grid;gap:10px;align-content:start}
-.doc h4{font-size:20px;color:#fff}
+.doc .h4{font-family:var(--head);font-size:20px;font-weight:700;line-height:1.15;color:#fff}
 .ln{height:8px;border-radius:4px;background:rgba(255,255,255,.14);transform-origin:left;animation:grow 1.2s var(--ease) both}
 @keyframes grow{from{transform:scaleX(0);opacity:0}}
 .code{margin-top:6px;border-radius:12px;background:rgba(5,8,22,.7);border:1px solid rgba(255,255,255,.08);padding:12px 14px;font-family:var(--mono);font-size:12px;line-height:1.7;color:#c7d2fe;white-space:pre;overflow:hidden}
@@ -166,14 +166,14 @@ a.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hi)}
 body.dark .card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),var(--card)}
 .card .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 10px 22px -8px rgba(219,39,119,.6);margin-bottom:18px;flex:none}
 .card .ico svg{width:22px;height:22px}
-.card h3{font-size:19px;margin-bottom:8px}
+.card h3,.card h2{font-size:19px;margin-bottom:8px}
 .card p{color:var(--muted);font-size:15px;margin:0 0 16px;flex:1}
 .card .more{margin-top:auto}
 .card .tag,.post .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 [dir="rtl"] .card .tag,[dir="rtl"] .post .tag{letter-spacing:.02em}
 .card.feature{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;background:linear-gradient(135deg,var(--navy2),var(--navy));border-color:transparent;color:#e7e9f7}
 .card.feature::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(400px 160px at 90% 0%,rgba(236,72,153,.3),transparent 70%);pointer-events:none}
-.card.feature h3{color:#fff;font-size:22px}.card.feature p{color:#aab1cc;margin:0}.card.feature .more{color:#f0abfc;margin:0;flex:none}
+.card.feature h3,.card.feature h2{color:#fff;font-size:22px}.card.feature p{color:#aab1cc;margin:0}.card.feature .more{color:#f0abfc;margin:0;flex:none}
 .card.feature .ico{margin:0}
 .card.feature .fx{display:flex;gap:18px;align-items:center}
 /* guide cards */
@@ -182,7 +182,7 @@ body.dark .card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255
 body.dark .post{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),var(--card)}
 .post .top{height:6px;background:var(--grad)}
 .post .pb{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.post h3{font-size:19px;line-height:1.3}
+.post h3,.post h2{font-size:19px;line-height:1.3}
 .post p{color:var(--muted);font-size:14.5px;flex:1}
 .post .more{margin-top:6px}
 .center{text-align:center;margin-top:36px}

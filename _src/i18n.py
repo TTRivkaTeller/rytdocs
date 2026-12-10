@@ -35,7 +35,7 @@ T = {
        ('How is the work priced?', 'Projects are quoted individually, tool support is charged by the hour, and ongoing support can be arranged monthly. After a short conversation we will propose a scope and a price.'),
        ('Can you also build the website or app?', 'Yes. We develop custom websites, web apps and Android apps, and we write the documentation alongside, so nothing ships undocumented.')],
   contact_t='Tell us about your project', contact_s='A few lines are enough. We will reply with questions or a suggested next step.',
-  svc_idx_title='Technical Writing & Documentation Services in Israel', svc_idx_desc='Technical writing, documentation websites and development, API docs, user guides, audits, AI-ready documentation, tool support and app development.',
+  svc_idx_title='Documentation Services in Israel', svc_idx_desc='Technical writing, documentation websites and development, API docs, user guides, audits, AI-ready documentation, tool support and app development.',
   svc_idx_h1='Technical writing, documentation development and apps', svc_idx_lead='Everything your product needs to be understood and used: written, structured, published and maintained. Choose one service or the whole journey, on our own or alongside your team.',
   for_idx_title='Documentation for Teams, Startups and Tech Companies', for_idx_desc='Documentation services for documentation teams, startups with none, teams short on writers, and Israeli tech companies writing for global customers.',
   for_idx_h1='Documentation for teams like yours', for_idx_lead='Different teams need different starting points. Find the one closest to yours.', for_cta='Get a documentation plan',

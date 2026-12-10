@@ -105,7 +105,7 @@ def header(lang, current, path):
 
 def footer(lang):
     t = T[lang]; c = C[lang]
-    sv = ''.join(f'<a href="{u(lang, "/services/" + s["slug"] + "/")}">{esc(s["short"])}</a>' for s in c['S'] if not s.get('tool'))
+    sv = ''.join(f'<a href="{u(lang, "/services/" + s["slug"] + "/")}">{esc(s["short"])}</a>' for s in c['S'])
     au = ''.join(f'<a href="{u(lang, "/for/" + a["slug"] + "/")}">{esc(a["short"])}</a>' for a in c['A'])
     bl = ''.join(f'<a href="{u(lang, "/blog/" + p["slug"] + "/")}">{esc(cap(lang, p["h1"]))}</a>' for p in c['P'][:4])
     return f'''<footer class="site"><div class="container"><div class="cols">
@@ -215,24 +215,24 @@ def band(lang, h=None, p=None, b=None):
 def checks(items): return '<ul class="checks">' + ''.join(f'<li>{esc(i)}</li>' for i in items) + '</ul>'
 
 
-def cards(lang, items, base, feature=False):
+def cards(lang, items, base, feature=False, hl='h3'):
     """Icon cards linking to services or audiences. feature=True turns the websites-and-apps card into the wide navy one at the end."""
     t = T[lang]; out = []; feat = ''
     for i, x in enumerate(items):
         href = u(lang, base + x['slug'] + '/')
         if feature and x['slug'] == FEATURE:
-            feat = f'<a class="card feature rv" href="{href}"><div class="fx">{icon(x["slug"])}<div><h3>{esc(x["short"])}</h3><p>{esc(x["card"])}</p></div></div><span class="more">{t["learn_more"]} {ar(lang)}</span></a>'
+            feat = f'<a class="card feature rv" href="{href}"><div class="fx">{icon(x["slug"])}<div><{hl}>{esc(x["short"])}</{hl}><p>{esc(x["card"])}</p></div></div><span class="more">{t["learn_more"]} {ar(lang)}</span></a>'
             continue
-        out.append(f'<a class="card rv" href="{href}"{delay(i)}>{icon(x["slug"])}<h3>{esc(x["short"])}</h3><p>{esc(x["card"])}</p><span class="more">{t["learn_more"]} {ar(lang)}</span></a>')
+        out.append(f'<a class="card rv" href="{href}"{delay(i)}>{icon(x["slug"])}<{hl}>{esc(x["short"])}</{hl}><p>{esc(x["card"])}</p><span class="more">{t["learn_more"]} {ar(lang)}</span></a>')
     n = len(out)
     cls = ' four' if n == 4 and base == '/for/' and not feature else (' two' if n == 2 or n == 4 else '')
     return f'<div class="grid{cls}">' + ''.join(out) + feat + '</div>'
 
 
-def post_card(lang, p, i=0, desc=True):
+def post_card(lang, p, i=0, desc=True, hl='h3'):
     t = T[lang]
     return (f'<a class="post rv" href="{u(lang, "/blog/" + p["slug"] + "/")}"{delay(i)}><span class="top"></span><div class="pb">'
-            f'<span class="tag">{t["guide"]} &middot; <bdi>{p["mins"]}</bdi> {t["min_read"]}</span><h3>{esc(p["title"])}</h3>'
+            f'<span class="tag">{t["guide"]} &middot; <bdi>{p["mins"]}</bdi> {t["min_read"]}</span><{hl}>{esc(p["title"])}</{hl}>'
             + (f'<p>{esc(p["desc"])}</p>' if desc else '') + f'<span class="more">{t["read"]} {ar(lang)}</span></div></a>')
 
 
@@ -288,7 +288,7 @@ def home_hero(lang):
 <div class="wbody">
 <div class="side"><b>Docs</b><span class="on">Getting started</span><span>Guides</span><span>API reference</span><span>Release notes</span><b>Help</b><span>FAQ</span><span>Troubleshooting</span></div>
 <div class="doc">
-<h4>Getting started</h4>
+<div class="h4">Getting started</div>
 <div class="ln" style="width:92%;animation-delay:.3s"></div><div class="ln" style="width:78%;animation-delay:.45s"></div><div class="ln" style="width:85%;animation-delay:.6s"></div>
 <div class="code"><span class="c"># Install and sign in</span>
 <span class="k">npm</span> install @yourproduct/cli
@@ -352,7 +352,7 @@ def build_lang(lang):
     # ---------------- services
     crh, crld = cr([(t['nav_services'], '/services/')])
     body = f'''{phero(f'{crh}<h1>{t["svc_idx_h1"]}</h1><p class="lead">{t["svc_idx_lead"]}</p>')}
-<section class="block"><div class="container">{cards(lang, main_svc, '/services/', feature=True)}{band(lang)}</div></section>'''
+<section class="block"><div class="container">{cards(lang, main_svc, '/services/', feature=True, hl='h2')}{band(lang)}</div></section>'''
     page(lang, '/services/', t['svc_idx_title'], t['svc_idx_desc'], body, current='services', ld=[crld], priority='0.9')
     for s in c['S']:
         crh, crld = cr([(t['nav_services'], '/services/'), (s['short'], f'/services/{s["slug"]}/')])
@@ -374,7 +374,7 @@ def build_lang(lang):
     # ---------------- audiences
     crh, crld = cr([(t['nav_who'], '/for/')])
     body = f'''{phero(f'{crh}<h1>{t["for_idx_h1"]}</h1><p class="lead">{t["for_idx_lead"]}</p>')}
-<section class="block"><div class="container">{cards(lang, c['A'], '/for/').replace('class="grid four"', 'class="grid two"')}{band(lang)}</div></section>'''
+<section class="block"><div class="container">{cards(lang, c['A'], '/for/', hl='h2').replace('class="grid four"', 'class="grid two"')}{band(lang)}</div></section>'''
     page(lang, '/for/', t['for_idx_title'], t['for_idx_desc'], body, current='for', ld=[crld], priority='0.8')
     for a in c['A']:
         crh, crld = cr([(t['nav_who'], '/for/'), (a['short'], f'/for/{a["slug"]}/')])
@@ -390,7 +390,7 @@ def build_lang(lang):
 
     # ---------------- blog
     crh, crld = cr([(t['nav_blog'], '/blog/')])
-    items = ''.join(post_card(lang, p, i) for i, p in enumerate(c['P']))
+    items = ''.join(post_card(lang, p, i, hl='h2') for i, p in enumerate(c['P']))
     body = f'''{phero(f'{crh}<h1>{t["blog_idx_h1"]}</h1><p class="lead">{t["blog_idx_lead"]}</p>')}
 <section class="block"><div class="container"><div class="grid">{items}</div>{band(lang)}</div></section>'''
     page(lang, '/blog/', t['blog_idx_title'], t['blog_idx_desc'], body, current='blog', ld=[crld], priority='0.8')

@@ -138,9 +138,9 @@ dict(slug='end-user-documentation-checklist', date='2026-12-01', mins=5,
 
 dict(slug='make-documentation-ready-for-ai', date='2026-12-01', mins=6,
  title='How to Make Your Software Documentation Ready for AI Assistants and Chatbots',
- seo='Make Software Docs Ready for AI Assistants & Chatbots',
+ seo='Make Software Docs Ready for AI Assistants',
  h1='How to make your software documentation ready for AI assistants and chatbots',
- desc='AI assistants are only as accurate as the software documentation behind them. How technical writers structure content, add llms.txt and prepare a knowledge base.',
+ desc='AI assistants are only as accurate as the docs behind them. How technical writers structure content, add llms.txt and prepare a knowledge base.',
  kw='AI software documentation',
  body='''
 <p>More and more of your customers ask an AI assistant before they open your <a href="/services/documentation-websites/">help center</a>. If your own support chatbot is built on your software documentation, its answers can be no better than that content. The good news: the same habits that make documentation good for people also make it good for AI.</p>

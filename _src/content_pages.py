@@ -2,7 +2,7 @@
 # Voice: "we" (a documentation and development practice). Tone: we work WITH documentation teams and cover gaps; we never position ourselves as replacing writers.
 
 SERVICES = [
- dict(slug='technical-writing', title='Technical Writing Services in Israel for Software Companies', short='Technical writing',
+ dict(slug='technical-writing', title='Technical Writing Services for Software Companies', short='Technical writing',
   desc='Technical writing in Israel for software products: user guides, tutorials, release notes and online help. AI-native speed, human expert review.',
   kw='technical writing services Israel', h1='Technical writing services in Israel for software companies',
   lead='Documentation that explains your product the way your customers think about it. We research the product, write the content, and check every statement against the real thing.',
@@ -24,7 +24,7 @@ SERVICES = [
        ('Can you migrate our existing documentation?','Yes. We can move content from Word, PDFs, wikis or other tools, and clean it up on the way.'),
        ('Will the site be found on Google?','The structure and metadata are built for search from day one. Rankings also depend on the quality and freshness of the content, which is why writing and building belong together.')],
   related=['documentation-development','authoring-tool-support','ai-ready-documentation']),
- dict(slug='documentation-development', title='Documentation Development & Tooling for Documentation Teams', short='Documentation development',
+ dict(slug='documentation-development', title='Documentation Development & Tooling Services', short='Documentation development',
   desc='Development for documentation teams: publishing pipelines, automation, custom themes, migration scripts and AI workflows that give your writers more time.',
   kw='documentation development', h1='Documentation development and tooling, for documentation teams',
   lead='Your writers know the content. We build the tooling around it: publishing pipelines, automation, custom sites and AI workflows, so your team spends its time on the documentation itself.',
@@ -66,7 +66,7 @@ SERVICES = [
        ('Do we have to hire you for the fixes afterwards?','No. The plan is yours, and your team can carry it out. We are happy to help if you want that.')],
   related=['technical-writing','ongoing-documentation-support','documentation-websites']),
  dict(slug='ai-ready-documentation', title='AI-Ready Documentation for Chatbots & Search', short='AI-ready documentation',
-  desc='Documentation structured so AI assistants, chatbots and search can use it accurately: clean structure, consistent terminology, llms.txt and knowledge-base content.',
+  desc='Documentation structured so AI assistants, chatbots and search can use it accurately: clean structure, consistent terms, llms.txt and knowledge-base content.',
   kw='AI documentation', h1='AI-ready documentation for chatbots, assistants and search',
   lead='Your customers increasingly ask an AI assistant before they open your help center. If your documentation is vague or inconsistent, the answers will be too.',
   card='Documentation structured so AI assistants and search give accurate answers.',
@@ -85,7 +85,7 @@ SERVICES = [
   faq=[('How do you work with our team day to day?','In whatever channel you already use: your issue tracker, Slack or email. We join release planning when it helps, so documentation is not an afterthought.'),
        ('Is there a minimum commitment?','Terms are agreed individually. Tell us what you need and we will propose something fair.')],
   related=['technical-writing','documentation-audit-strategy','authoring-tool-support']),
- dict(slug='authoring-tool-support', title='MadCap Flare, Document360 & ClickHelp Support in Israel', short='Authoring tool support',
+ dict(slug='authoring-tool-support', title='MadCap Flare, Document360 & ClickHelp Support', short='Authoring tool support',
   desc='Documentation tool support in Israel: MadCap Flare, Document360, ClickHelp and more. Setup, templates, migration, troubleshooting and training.',
   kw='MadCap Flare consultant Israel', h1='Authoring tool support in Israel: MadCap Flare, Document360, ClickHelp and more',
   lead='The right tool, set up properly, saves your writers hours every week. We help teams in Israel and abroad configure, customise, fix and get the most out of their documentation platforms, including MadCap Flare, ClickHelp and Document360.',
@@ -136,7 +136,7 @@ SERVICES = [
 
 AUDIENCES = [
  dict(slug='documentation-teams', title='Support & Development for Documentation Teams', short='Documentation teams',
-  desc='We work with documentation teams: extra capacity for busy releases, development and automation, AI workflows and documentation sites, always alongside your writers.',
+  desc='We work with documentation teams: extra capacity for busy releases, development, automation, AI workflows and docs sites, always alongside your writers.',
   kw='documentation team support', h1='For documentation teams: more capacity and better tooling, alongside your writers',
   lead='You know your product and your readers. We help your team do more of what it does best: extra hands when releases pile up, and the development and automation that documentation teams rarely have time for.',
   card='Extra capacity, development and AI workflows, alongside your writers.',
