@@ -36,8 +36,8 @@ dict(slug='documentation-for-startups-without-a-technical-writer', date='2026-12
 '''),
 
 dict(slug='docs-as-code-or-help-center', date='2026-12-01', mins=6,
- title='Docs-as-Code or a Help Center Platform? How to Choose',
- seo='Docs-as-Code or a Help Center? How to Choose',
+ title='Docs vs Help Center: Docs-as-Code or a Help Center Platform?',
+ seo='Docs vs Help Center: Docs-as-Code or a Help Center?',
  h1='Docs-as-code or a help center platform? How to choose',
  desc='Docs-as-code or a help center for your software documentation? How to choose based on who writes it, how you release and what technical writers prefer.',
  kw='docs as code vs help center',
@@ -83,9 +83,9 @@ dict(slug='docs-as-code-or-help-center', date='2026-12-01', mins=6,
 '''),
 
 dict(slug='end-user-documentation-checklist', date='2026-12-01', mins=5,
- title='End-User Documentation for Software: A Checklist of What to Include',
- seo='End-User Documentation Checklist for Software',
- h1='End-user documentation for software: a checklist of what to include',
+ title='End-User Documentation: A Checklist and Examples for Software',
+ seo='End-User Documentation: Checklist and Examples',
+ h1='End-user documentation for software: a checklist and examples',
  desc='A checklist for software end-user documentation: getting started, task guides, FAQs, troubleshooting and release notes. A starting point for technical writers.',
  kw='end user documentation for software',
  body='''
@@ -131,6 +131,19 @@ dict(slug='end-user-documentation-checklist', date='2026-12-01', mins=5,
 <li>A clear title and short description for every page</li>
 <li>Consistent terminology across all articles</li>
 </ul>
+
+<h2>End-user documentation examples</h2>
+<p>What each type looks like in practice, for an imaginary invoicing app:</p>
+<ul>
+<li><strong>Getting-started guide:</strong> "Send your first invoice in five minutes". Three steps: add a customer, create the invoice, send it. It ends by showing the sent invoice.</li>
+<li><strong>Task guide:</strong> "How to set up recurring invoices". One goal, numbered steps, one screenshot where the screen is confusing.</li>
+<li><strong>Concept article:</strong> "How invoice statuses work". It explains draft, sent, paid and overdue, and what moves an invoice between them.</li>
+<li><strong>Troubleshooting article:</strong> "Customer did not receive the invoice email". Likely causes, in order, with a fix for each.</li>
+<li><strong>FAQ entry:</strong> "Can I change an invoice after sending it?" A direct answer in the first sentence, then the detail.</li>
+<li><strong>Release note:</strong> "You can now attach PDFs to invoices". What changed, who it affects and where to find it.</li>
+<li><strong>In-app help:</strong> a tooltip on the "Due date" field: "Customers see this date on the invoice and in reminders."</li>
+</ul>
+<p>Notice the pattern: each title describes what the reader wants to do or know, in their own words.</p>
 
 <h2>How to use this list</h2>
 <p>Go through it with a printed copy and mark each line as done, partly done or missing. The missing items that match your most common support questions are your first priorities. If you would like a second pair of eyes, that is exactly what a <a href="/services/documentation-audit-strategy/">documentation audit</a> is. And if you need the content written by technical writers, see <a href="/services/user-guides-help-content/">user guides, manuals and in-app help</a> and our <a href="/services/technical-writing/">technical writing services</a>.</p>

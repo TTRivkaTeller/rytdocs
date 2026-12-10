@@ -365,9 +365,9 @@ dict(slug='what-does-a-technical-writer-do', date='2026-12-01', mins=6,
 """),
 
 dict(slug='types-of-software-documentation', date='2026-12-01', mins=6,
- title='Types of Software Documentation: A Complete List for Product Teams',
- seo='Types of Software Documentation: A Complete List',
- h1='Types of software documentation: a complete list',
+ title='Types of Software and Technical Documentation: A Complete List',
+ seo='Types of Software & Technical Documentation',
+ h1='Types of software and technical documentation: a complete list',
  desc='Every type of software documentation in one list: user guides, API docs, release notes, admin guides, internal docs and more, with who writes each and when.',
  kw='types of software documentation',
  body="""
@@ -408,6 +408,18 @@ dict(slug='types-of-software-documentation', date='2026-12-01', mins=6,
 <li><strong>Onboarding material for new team members</strong></li>
 <li><strong>A style guide and terminology list</strong>, so everyone writes consistently</li>
 </ul>
+
+<h2>Technical documentation types, grouped by category</h2>
+<p>"Technical documentation" is the wider term. It covers software documentation and the documents around it. Most of it falls into four categories:</p>
+<table>
+<thead><tr><th>Category</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Product or user documentation</td><td>User guides, help center articles, tutorials, release notes, in-app help</td></tr>
+<tr><td>Developer documentation</td><td>API reference, quickstarts, SDK guides, code samples, integration guides</td></tr>
+<tr><td>System and IT documentation</td><td>Installation and admin guides, architecture overviews, runbooks, network and system documentation</td></tr>
+<tr><td>Process and project documentation</td><td>Requirements, specifications, design documents, test plans, internal process guides</td></tr>
+</tbody></table>
+<p>Customers mostly see the first two. The last two keep your own team working, and are often where documentation is weakest.</p>
 
 <h2>Who usually writes what</h2>
 <table>

@@ -49,7 +49,8 @@ T = {
   about_where='Where we work', about_where_p='We are based in Israel and work with software companies remotely, writing documentation in English.',
   about_band_h='Want to work together?', about_band_p='Tell us about your product and what you need from your documentation.', about_band_b='Contact us',
   contact_title='Contact: Start Your Documentation Project', contact_desc='Contact rytdocs to discuss documentation, a documentation website, tooling for your documentation team, or a custom website or app. Get a suggested next step.',
-  contact_h1='Tell us about your project', contact_lead='Describe your product and what you need. We will reply with questions or a suggested next step.',
+  contact_h1='Tell us about your project', contact_lead='Describe your product and what you need. We will reply with questions or a suggested next step. Not sure yet? Ask for a free documentation review: send a link to one page and we will tell you the three changes that would help most.',
+  mid_cta_h='Free documentation review', mid_cta_t='Send us a link to one page of your documentation, and we will reply with the three changes that would help your readers most. No obligation.', mid_cta_b='Ask for a free review',
   contact_steps=[('You write', 'A few lines about your product and what you need.'), ('We reply', 'With questions or a suggested next step.'), ('We agree a scope', 'Price and timeline before any work starts.')],
   priv_title='Privacy Policy', priv_desc='How rytdocs.com handles your data: contact form messages, anonymous visit counts, and analytics cookies only with your consent. No advertising trackers.', priv_h1='Privacy policy', updated='Last updated: 1 December 2026',
   priv_body='''<h2>Who we are</h2><p>This website is run by rytdocs. You can contact us through the <a href="{contact}">contact form</a>.</p>
@@ -114,7 +115,8 @@ T = {
   about_where='איפה אנחנו עובדים', about_where_p='אנחנו יושבים בישראל ועובדים עם חברות תוכנה מרחוק, וכותבים תיעוד באנגלית.',
   about_band_h='רוצים לעבוד יחד?', about_band_p='ספרו לנו על המוצר שלכם ועל מה שאתם צריכים מהתיעוד.', about_band_b='צרו קשר',
   contact_title='צור קשר: מתחילים פרויקט תיעוד', contact_desc='צרו קשר עם rytdocs כדי לדבר על תיעוד, אתר תיעוד, כלים לצוות התיעוד שלכם, או אתר ואפליקציה בהתאמה אישית. קבלו הצעה לצעד הבא.',
-  contact_h1='ספרו לנו על הפרויקט', contact_lead='תארו את המוצר שלכם ומה שאתם צריכים. נחזור אליכם עם שאלות או עם הצעה לצעד הבא.',
+  contact_h1='ספרו לנו על הפרויקט', contact_lead='תארו את המוצר שלכם ומה שאתם צריכים. נחזור אליכם עם שאלות או עם הצעה לצעד הבא. עדיין לא בטוחים? בקשו סקירת תיעוד חינם: שלחו קישור לדף אחד, ונגיד לכם אילו שלושה שינויים יעזרו הכי הרבה.',
+  mid_cta_h='סקירת תיעוד חינם', mid_cta_t='שלחו לנו קישור לדף אחד מהתיעוד שלכם, ונחזור אליכם עם שלושת השינויים שיעזרו לקוראים שלכם הכי הרבה. ללא התחייבות.', mid_cta_b='בקשו סקירה חינם',
   contact_steps=[('אתם כותבים', 'כמה שורות על המוצר ועל מה שאתם צריכים.'), ('אנחנו עונים', 'עם שאלות או עם הצעה לצעד הבא.'), ('מסכמים היקף', 'מחיר ולוח זמנים לפני שמתחילה עבודה.')],
   priv_title='מדיניות פרטיות', priv_desc='איך rytdocs.com מטפל במידע שלכם: הודעות מטופס יצירת קשר, ספירת ביקורים אנונימית, ועוגיות אנליטיקה רק בהסכמתכם. בלי מעקב פרסומי.', priv_h1='מדיניות פרטיות', updated='עודכן לאחרונה: 1 בדצמבר 2026',
   priv_body='''<h2>מי אנחנו</h2><p>האתר הזה מנוהל בידי rytdocs. אפשר ליצור איתנו קשר דרך <a href="{contact}">טופס יצירת הקשר</a>.</p>

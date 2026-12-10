@@ -229,6 +229,14 @@ def cards(lang, items, base, feature=False, hl='h3'):
     return f'<div class="grid{cls}">' + ''.join(out) + feat + '</div>'
 
 
+def mid_cta(lang, body):
+    """Puts a short free-review offer before the third section of an article, where most readers still are."""
+    t = T[lang]; parts = body.split('<h2>')
+    if len(parts) < 4: return body
+    box = f'<div class="callout"><strong>{esc(t["mid_cta_h"])}.</strong> {esc(t["mid_cta_t"])} <a href="{u(lang, "/contact/")}">{esc(t["mid_cta_b"])} {ar(lang)}</a></div>\n\n'
+    return '<h2>'.join(parts[:3]) + box + '<h2>' + '<h2>'.join(parts[3:])
+
+
 def post_card(lang, p, i=0, desc=True, hl='h3'):
     t = T[lang]
     return (f'<a class="post rv" href="{u(lang, "/blog/" + p["slug"] + "/")}"{delay(i)}><span class="top"></span><div class="pb">'
@@ -403,7 +411,7 @@ def build_lang(lang):
         more = ''.join(post_card(lang, q, i, desc=False) for i, q in enumerate([q for q in c['P'] if q['slug'] != p['slug']][:3]))
         hero = f'{crh}<h1>{esc(h1)}</h1><p class="meta"><span>{t["guide"]}</span><span>{t["by"]} <bdi>rytdocs</bdi></span><span><bdi>{p["mins"]}</bdi> {t["min_read"]}</span></p>'
         body = f'''<article>{phero(hero, narrow=True)}
-<div class="narrow prose">{p['body']}</div></article>
+<div class="narrow prose">{mid_cta(lang, p['body'])}</div></article>
 <section class="block alt"><div class="container">{shead(t['more_guides'], t['nav_blog'])}<div class="grid">{more}</div></div></section>
 <div class="container">{band(lang)}</div>'''
         page(lang, f'/blog/{p["slug"]}/', p['seo'], p['desc'], body, current='blog', ld=[crld, art], og_type='article', priority='0.7', lastmod=p['date'], progress=True)
