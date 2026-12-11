@@ -258,6 +258,15 @@ button.sg-h{cursor:pointer}
 .modebar .seg button{white-space:nowrap;padding:0 12px;font-size:15px;min-height:36px;position:relative}
 @media (max-width:359px){.modebar .seg button{padding:0 8px;font-size:13.5px}}
 .modebar .seg button::before{content:'';position:absolute;inset:-4px 0}
+/* text switches (Leiner Trainer): two half-width outline buttons, on = soft accent tint + tick, off = faint outline + empty circle; only the Down button below is filled */
+.tgl{display:flex;gap:10px;width:100%;direction:rtl}   /* ניקוד on the right, טעמים on the left, in both UI languages */
+.tgl button{flex:1 1 0;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;direction:ltr;min-height:46px;padding:0 12px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--muted);font-size:16px;font-weight:500;transition:transform .12s cubic-bezier(.2,.8,.3,1),background-color .15s,color .15s,border-color .15s}
+.tgl button::before{content:'';position:absolute;inset:-4px -2px}
+.tgl button:active{transform:scale(.96)}
+.tgl button::after{content:'';order:-1;flex:none;width:17px;height:17px;box-sizing:border-box;border-radius:50%;border:2px solid currentColor;opacity:.55}
+.tgl button[aria-pressed="true"]{background:rgba(var(--accent-rgb),.14);border-color:rgba(var(--accent-rgb),.5);color:var(--accent);font-weight:600}
+.tgl button[aria-pressed="true"]::after{opacity:1;border:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Ccircle cx='12' cy='12' r='12' fill='white'/%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8' stroke='black' stroke-width='2.6' fill='none'/%3E%3C/mask%3E%3Ccircle cx='12' cy='12' r='12' mask='url(%23m)'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Ccircle cx='12' cy='12' r='12' fill='white'/%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8' stroke='black' stroke-width='2.6' fill='none'/%3E%3C/mask%3E%3Ccircle cx='12' cy='12' r='12' mask='url(%23m)'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:359px){.tgl{gap:8px}.tgl button{font-size:14.5px;padding:0 8px}}
 
 .kq{position:relative;display:inline-block;margin:.08em 0 .8em;padding:.12em .24em;line-height:1.55;background:var(--accent-soft);border-radius:14px;cursor:pointer;touch-action:manipulation;transition:background-color .15s}
 .kq::after{content:attr(data-lbl);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;font:600 12px/1 var(--ui);letter-spacing:.01em;color:var(--muted);white-space:nowrap;direction:ltr;unicode-bidi:plaintext;pointer-events:none}
@@ -635,10 +644,9 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
   </main>
   </div>
   <div class="modebar" id="modebar">
-    <div class="seg" role="group" aria-label="Text on screen" data-ta="modeGroupAria" data-key="mode">
-      <button data-v="full" data-t="modeFull" data-ta="modeFullAria">Full</button>
-      <button data-v="nikud" data-t="modeNikud" data-ta="modeNikudAria">Nikud</button>
-      <button data-v="plain" data-t="modePlain" data-ta="modePlainAria">Without nikud</button>
+    <div class="tgl" id="modeTgl" role="group" aria-label="Text on screen" data-ta="modeGroupAria">
+      <button data-part="n" aria-pressed="true" data-ta="togNikudAria"><span data-t="togNikud">Nikud</span></button>
+      <button data-part="t" aria-pressed="true" data-ta="togTaamimAria"><span data-t="togTaamim">Taamim</span></button>
     </div>
   </div>
   <div class="navdown" id="navdown">
@@ -839,13 +847,17 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
       <span class="lbl"><span data-i="shareApp"></span><small data-i="shareSub"></small></span>
       <button class="btn" id="shareBtn" data-i="shareBtn"></button>
     </div>
+    <div class="row sub-row" id="mailRow" hidden>
+      <span class="lbl"><span data-i="mailApp"></span><small data-i="mailSub"></small></span>
+      <button class="btn" id="mailBtn" data-i="mailBtn"></button>
+    </div>
     <div class="row lic">
       <div class="lbl" data-i="access"></div>
       <p class="note" id="licTxt"></p>
       <button class="btn" id="licBtn" data-i="enterCode"></button>
     </div>
     <p class="about" id="about"></p>
-    <p class="about build" id="buildTxt">Build 2026-12-06 10:36 UTC</p>
+    <p class="about build" id="buildTxt">Build 2026-12-11 10:34 UTC</p>
   </div>
 </section>
 
@@ -864,7 +876,7 @@ if (PRACTICE) document.documentElement.classList.add('practice');
 if (CFG.label === 'he') document.documentElement.classList.add('he-ui');
 var lastNavAt = 0, liveReady = false;   /* no double-tap guards: the green tick and the end-of-parsha button answer at once */
 /* cfg.modes / cfg.fonts: which text modes and fonts the app offers. A single choice is fixed and its control is hidden; saved values outside the list are ignored. */
-var MODES = CFG.modes || ['full','nikud','plain'], FONTS = CFG.fonts || ['torah','print'];
+var MODES = CFG.modes || ['full','nikud','taamim','plain'], FONTS = CFG.fonts || ['torah','print'];
 var KEY = CFG.key, OLD_KEY = CFG.legacy || '';
 function detectLang(){ try{ var l = (navigator.languages && navigator.languages[0]) || navigator.language || ''; return /^(he|iw)(-|$)/i.test(l) ? 'he' : 'en'; }catch(e){ return 'en'; } }   /* first launch only: a Hebrew phone starts in Hebrew; a saved choice always wins */
 var DEFAULTS = Object.assign({mode:'full', font:'torah', size:34, theme:'auto', wake:true, lang:detectLang(), accent:'blue', kq:false, vnum:true, fb:true, navdir:'v', pkview:'all', where:detectIsrael() ? 'il' : 'dia'}, CFG.defaults || {});
@@ -914,6 +926,7 @@ var I18N = {
 Object.assign(I18N.en, {exitTitle:'Leave the app?', exitRec:'Your recording will be saved first.', exitYes:'Leave', exitNo:'Stay',
   rateTitle:'Enjoying {name}?', rateText:'A rating helps other readers find the app.', rateYes:'Rate the app', rateLater:'Not now',
   rateApp:'Rate the app', rateSub:'Opens the Play Store', rateBtn:'Rate', shareApp:'Share the app', shareSub:'Send it to someone who would like it', shareBtn:'Share',
+  mailApp:'Send feedback', mailSub:'Opens your email app. Nothing is sent until you press Send.', mailBtn:'Email us', mailSubject:'{name} feedback', mailNote:'Please write above this line',
   shareCopied:'Link copied',
   tourStepN:'{i} of {n}',
   tourHelloT:'Welcome to {name}', tourHello:'Here\'s a quick look around. It takes less than a minute.', tourShow:'Show me around',
@@ -929,6 +942,7 @@ Object.assign(I18N.en, {exitTitle:'Leave the app?', exitRec:'Your recording will
 Object.assign(I18N.he, {exitTitle:'לצאת מהאפליקציה?', exitRec:'ההקלטה תישמר לפני היציאה.', exitYes:'יציאה', exitNo:'נשארים',
   rateTitle:'האפליקציה עוזרת לכם?', rateText:'דירוג עוזר לקוראים אחרים למצוא את האפליקציה.', rateYes:'דרגו את האפליקציה', rateLater:'לא עכשיו',
   rateApp:'דרגו את האפליקציה', rateSub:'נפתח בחנות Play', rateBtn:'דירוג', shareApp:'שתפו את האפליקציה', shareSub:'שלחו למי שיכול להתעניין בה', shareBtn:'שיתוף',
+  mailApp:'שליחת משוב', mailSub:'נפתחת אפליקציית המייל. שום דבר לא נשלח עד שלוחצים על שליחה.', mailBtn:'שלחו מייל', mailSubject:'משוב על {name}', mailNote:'אפשר לכתוב מעל השורה הזאת',
   shareCopied:'הקישור הועתק',
   tourStepN:'{i} מתוך {n}',
   tourHelloT:'ברוכים הבאים ל-{name}', tourHello:'הנה סיור קצר באפליקציה. זה לוקח פחות מדקה.', tourShow:'הראו לי',
@@ -1103,14 +1117,18 @@ function totalDone(){
 var TAAMIM = /[֑-ֽׅ֯ׄ]/g;   /* teamim, plus silluk and meteg */
 var PASEQ = /׀/g;
 var NIKUD = /[ְ-ׇּֿׁׂ]/g;
+var VOWELS = /[\u05B0-\u05BC\u05BF\u05C1\u05C2\u05C7]/g;   /* nikud only (vowels, dagesh, shin/sin dots): what "taamim without nikud" removes, keeping meteg, maqaf and sof pasuq */
+function hasNikud(){ return settings.mode === 'full' || settings.mode === 'nikud'; }
+function hasTaamim(){ return settings.mode === 'full' || settings.mode === 'taamim'; }
 function fmtSeg(t){     /* like fmt but keeps the spaces at the edges (verse pieces around a marked word) */
   if (settings.mode === 'full') return t;
+  if (settings.mode === 'taamim') return t.replace(VOWELS, '');
   t = t.replace(TAAMIM, '').replace(PASEQ, '');
   if (settings.mode === 'plain') t = t.replace(NIKUD, '');
   return t;
 }
 var kqFlip = false, kqKey = '', lastPosKey = '';   /* kqFlip: the reader tapped to see the other version of this verse's marked words */
-function kqWritten(){ return (!!settings.kq || settings.mode === 'plain') !== kqFlip; }
+function kqWritten(){ return (!!settings.kq || !hasNikud()) !== kqFlip; }   /* without nikud the word shows as written, like the sefer Torah */
 function buildVerse(pv){     /* verse text with its written/read words marked; returns a fragment, or null when there are none */
   var pairs = pv[3];
   if (!CFG.kq || !pairs || !pairs.length) return null;
@@ -1120,7 +1138,7 @@ function buildVerse(pv){     /* verse text with its written/read words marked; r
     if (i > cur) frag.appendChild(document.createTextNode(fmtSeg(raw.slice(cur, i))));
     var sp = document.createElement('span'); sp.className = 'kq'; sp.tabIndex = 0; sp.setAttribute('role', 'button');
     var rd = pr[2] || pr[0];   /* pr[2]: the read form when it differs from the text itself (perpetual qere: הִוא read הִיא) */
-    sp.textContent = wr ? pr[1] : (settings.mode === 'plain' ? rd.replace(TAAMIM, '').replace(PASEQ, '') : fmtSeg(rd));   /* read form keeps its nikud even in Plain mode: that is what the tap is for */
+    sp.textContent = wr ? pr[1] : (settings.mode === 'plain' ? rd.replace(TAAMIM, '').replace(PASEQ, '') : (settings.mode === 'taamim' ? rd : fmtSeg(rd)));   /* read form keeps its nikud even in Plain mode: that is what the tap is for */
     sp.dataset.lbl = I(wr ? 'kqWritten' : 'kqRead'); sp.setAttribute('aria-label', sp.textContent + ', ' + sp.dataset.lbl + '. ' + I('kqAria'));
     frag.appendChild(sp); cur = i + pr[0].length; any = true;
   });
@@ -1130,6 +1148,7 @@ function buildVerse(pv){     /* verse text with its written/read words marked; r
 }
 function fmt(t){
   if (settings.mode === 'full') return t;
+  if (settings.mode === 'taamim') return t.replace(VOWELS, '');
   t = t.replace(TAAMIM, '').replace(PASEQ, '').replace(/\s{2,}/g, ' ');
   if (settings.mode === 'plain') t = t.replace(NIKUD, '');
   return t.trim();
@@ -2163,6 +2182,7 @@ function applySettings(){
     seg.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === settings[key])); });
   });
   document.querySelectorAll('#swatches button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === settings.accent)); });
+  var tg = $('#modeTgl'); if (tg){ tg.querySelector('[data-part="n"]').setAttribute('aria-pressed', String(hasNikud())); tg.querySelector('[data-part="t"]').setAttribute('aria-pressed', String(hasTaamim())); }
   $('#size').value = settings.size;
   $('#wake').setAttribute('aria-checked', String(settings.wake));
   $('#navRow').hidden = !CFG.navdir; r.setAttribute('data-nav', CFG.navdir && settings.navdir === 'h' ? 'h' : 'v');
@@ -2222,6 +2242,13 @@ function bind(){
       else applySettings();
       render(false);
     });
+  });
+  $('#modeTgl').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var n = hasNikud(), t = hasTaamim(); if (b.dataset.part === 'n') n = !n; else t = !t;
+    var m = n ? (t ? 'full' : 'nikud') : (t ? 'taamim' : 'plain');
+    if (MODES.indexOf(m) < 0) return;
+    settings.mode = m; save(); applySettings(); render(false);
   });
   $('#size').addEventListener('input', function(e){ settings.size = parseInt(e.target.value, 10); save(); applySettings(); });
   $('#selToggle').addEventListener('click', function(){ setSelecting(!selecting); });
@@ -2405,7 +2432,7 @@ var TOUR_STEPS = {                                 /* sheet: the step opens the 
   next:     {sel:'#next', k:'tourNext', pre:tourHome},
   tick:     {sel:'#next', k:'tourTick', pre:tourHome},
   back:     {sel:'#back, #backH', k:'tourBack', pre:tourHome},
-  mode:     {sel:'[data-key="mode"]', k:'tourMode', pre:tourHome},
+  mode:     {sel:'#modeTgl', k:'tourMode', pre:tourHome},
   random:   {sel:'#randomBtn', k:'tourRandom', pre:tourHome},
   rec:      {sel:'#recBtn', k:'tourRec', pre:tourHome},
   recs:     {sel:'#recsBtn', k:'tourRecs', pre:tourHome},
@@ -2464,6 +2491,11 @@ function maybeRate(){
   showDlg(I('rateTitle', {name: appName()}), I('rateText'), I('rateYes'), I('rateLater'), openRate);
 }
 
+function sendFeedback(){                              /* opens the phone's email app with the support address, subject and a build line filled in; the app itself sends nothing and needs no permission */
+  if (!CFG.supportEmail) return;
+  var body = '\n\n\n-- ' + I('mailNote') + ' --\n' + appName() + ' · ' + ($('#buildTxt').textContent || '') + ' · ' + lang();
+  location.href = 'mailto:' + CFG.supportEmail + '?subject=' + encodeURIComponent(I('mailSubject', {name: appName()})) + '&body=' + encodeURIComponent(body);
+}
 function shareApp(){
   var text = (tx(null, 'shareText') || appName()) + (CFG.storeUrl ? '\n' + CFG.storeUrl : ''), S = plugin('Share');
   if (S){ S.share({title: appName(), text: text, dialogTitle: I('shareApp')}).catch(function(){}); return; }
@@ -2557,9 +2589,10 @@ function extrasCheck(){ maybeTour(); maybeRate(); }
 function extrasSoon(){ clearTimeout(checkT); checkT = setTimeout(extrasCheck, 400); }   /* after a tap, swipe or key, once its own handler has run */
 function extrasInit(){
   metaRead(); META.opens = (META.opens || 0) + 1; rateState(); metaSave();
-  $('#rateRow').hidden = !(RATE && CFG.storeUrl); $('#shareRow').hidden = !CFG.share;
+  $('#rateRow').hidden = !(RATE && CFG.storeUrl); $('#shareRow').hidden = !CFG.share; $('#mailRow').hidden = !CFG.supportEmail;
   $('#rateBtn').addEventListener('click', openRate);
   $('#shareBtn').addEventListener('click', shareApp);
+  $('#mailBtn').addEventListener('click', sendFeedback);
   $('#dlgOk').addEventListener('click', function(){ dlgAnswer(true); });
   $('#dlgNo').addEventListener('click', function(){ dlgAnswer(false); });
   $('#tourSkip').addEventListener('click', tourEnd);
@@ -2598,7 +2631,7 @@ extrasInit();
    no reading history, no cookies. Skipped if the browser says Do Not Track, on localhost, or after visiting any page of the site once with ?notrack. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 10:36 UTC';
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-11 10:34 UTC';
     if (!U || U.indexOf('__') === 0) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
@@ -2633,7 +2666,7 @@ extrasInit();
    platform, browser family, installed-or-tab, language, build. Nothing else, and only when the tester presses Send. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-06 10:36 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-11 10:34 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
     if (!U || U.indexOf('__') === 0) return;
     if (!BUNDLE && /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
     var T = {
