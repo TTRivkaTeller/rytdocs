@@ -860,7 +860,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
       <button class="btn" id="licBtn" data-i="enterCode"></button>
     </div>
     <p class="about" id="about"></p>
-    <p class="about build" id="buildTxt">Build 2026-12-11 10:48 UTC</p>
+    <p class="about build" id="buildTxt">Build 2026-12-11 10:54 UTC</p>
   </div>
 </section>
 
@@ -1867,7 +1867,7 @@ function setRef(p, ch, v){   /* 'במדבר ט״ז:כ״ד': Hebrew sefer name wi
   if (CFG.ref === 'none') return;
   if (CFG.ref === 'perek'){      /* Simple Tehillim: 'פרק י״ח: פסוק ג׳', and in the English interface 'Perek 18: Passuk 3' under it */
     var l1 = document.createElement('bdi'); l1.className = 'ref-he'; l1.dir = 'rtl'; l1.lang = 'he';
-    l1.textContent = 'פרק ' + p.he + ': פסוק ' + heNum(v); r.appendChild(l1);
+    l1.textContent = 'פרק ' + p.he + ' : פסוק ' + heNum(v); r.appendChild(l1);
     if (lang() !== 'he'){ var l2 = document.createElement('bdi'); l2.className = 'ref-en'; l2.dir = 'ltr'; l2.lang = 'en'; l2.textContent = 'Perek ' + p.num + ': Passuk ' + v; r.appendChild(l2); }
     return;
   }
@@ -2633,7 +2633,7 @@ extrasInit();
    no reading history, no cookies. Skipped if the browser says Do Not Track, on localhost, or after visiting any page of the site once with ?notrack. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-11 10:48 UTC';
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-11 10:54 UTC';
     if (!U || U.indexOf('__') === 0) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
@@ -2668,7 +2668,7 @@ extrasInit();
    platform, browser family, installed-or-tab, language, build. Nothing else, and only when the tester presses Send. */
 (function () {
   try {
-    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-11 10:48 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
+    var U = 'https://script.google.com/macros/s/AKfycbwHbWHsi_5iI2fcLBXtmANmWJo4HqAZkuiVmUp30mFOFeuaIi_OmPDaD0qQg2D5N9zJ6A/exec', BUILD = '2026-12-11 10:54 UTC', APP = '__APP__', BUNDLE = '__BUNDLE__' === '1';      // BUNDLE: the tester build of the Android app (not the test site)
     if (!U || U.indexOf('__') === 0) return;
     if (!BUNDLE && /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
     var T = {
